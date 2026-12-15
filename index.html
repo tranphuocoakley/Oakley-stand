@@ -2,17 +2,14 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Giá đỡ kính Oakley 3 tầng – Đặt hàng</title>
+<title>Kệ Trưng Bày Kính Mát Oakley 3 Tầng – Đặt hàng</title>
 <meta name="claude:search" content="Trang đặt hàng giá đỡ kính Oakley 3 tầng, chọn màu trắng hoặc đen. Khách điền tên, số điện thoại, địa chỉ, nhận mã đơn rồi quét QR đặt cọc. Có trang quản lý đơn hàng cho admin. Giao diện tối giản, dùng được trên điện thoại.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1b1b1b;--mut:#6b6b66;--line:#e2e0da;--acc:#c8102e;--acc-ink:#fff;--ok:#1a7f45;--warn:#a8650a;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1e1e1c;--ink:#f2f1ee;--mut:#9d9c96;--line:#333330;--ok:#4cc27f;--warn:#e0a24a}}
-:root[data-theme="dark"]{--bg:#141413;--card:#1e1e1c;--ink:#f2f1ee;--mut:#9d9c96;--line:#333330;--ok:#4cc27f;--warn:#e0a24a}
-html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#09090a;--card:#141416;--ink:#f4f3f0;--mut:#a3a29d;--line:#2d2d32;--acc:#e0182d;--acc-ink:#fff;--ok:#4cc27f;--warn:#e0a24a;--gold:#d4af37;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:dark;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body{margin:0;background:radial-gradient(ellipse 90% 380px at 50% -40px,#3a0c12 0,rgba(58,12,18,0) 100%) no-repeat,var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
 main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.01em}
 h2{font-size:1.1rem;margin:0 0 12px}
@@ -36,8 +33,9 @@ input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);bor
 input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 textarea{min-height:80px;resize:vertical}
 .colors,.opts{display:flex;gap:10px}
-.colors button,.opts button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:11px;cursor:pointer}
-.colors button,.opts button[aria-pressed="true"]{border-color:var(--acc)}
+.colors button,.opts button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid #3b3b41;border-radius:10px;padding:11px;cursor:pointer}
+.colors button[aria-pressed="true"],.opts button[aria-pressed="true"]{border-color:var(--acc);background:rgba(224,24,45,.12);box-shadow:0 0 0 3px rgba(224,24,45,.28)}
+.colors button[aria-pressed="true"]::after{content:"✓";color:var(--acc);font-weight:800}
 .dot{width:16px;height:16px;border-radius:50%;border:1px solid #888}
 .qty{display:flex;align-items:center;gap:12px}
 .qty button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.2rem;cursor:pointer}
@@ -68,6 +66,33 @@ select{font:inherit;font-size:.85rem;color:var(--ink);background:var(--bg);borde
 .stats b{display:block;font-size:1.3rem}
 .stats span{font-size:.75rem;color:var(--mut)}
 [hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--gold);font-size:.72rem;letter-spacing:.35em;font-weight:700;margin:6px 0 14px}
+.brand i{flex:0 0 36px;height:1px;background:var(--gold);opacity:.6}
+h1{background:linear-gradient(180deg,#fff,#c9c8c4);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.25}
+.sub{letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips span{font-size:.75rem;font-weight:600;color:var(--gold);border:1px solid rgba(212,175,55,.45);border-radius:99px;padding:4px 12px;background:rgba(212,175,55,.07)}
+.card{box-shadow:0 10px 30px rgba(0,0,0,.45);border-color:#26262b}
+.hero .main{box-shadow:0 0 40px rgba(224,24,45,.18)}
+.price{background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:linear-gradient(180deg,#f0243a,#b80f22);box-shadow:0 6px 18px rgba(224,24,45,.35);letter-spacing:.02em}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn:disabled{box-shadow:none}
+.desc p{margin:0 0 10px;color:#d6d5d1;font-size:.95rem}
+.desc ul{margin:0;padding-left:18px;color:#d6d5d1;font-size:.93rem}
+.desc li{margin:0 0 9px}
+.desc li b{color:#fff}
+.desc ul ul{margin-top:8px;list-style:square}
+.desc ul ul li::marker{color:var(--gold)}
+.cdbox{text-align:center;margin:0 0 14px}
+.cdbox .t{font-size:2.2rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold);line-height:1.1}
+.cdbox .l{color:var(--mut);font-size:.85rem}
+.bar{height:5px;background:#26262b;border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--gold));transition:width 1s linear}
+.thanks{text-align:center;padding:40px 16px}
+.thanks .ck{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:var(--gold);box-shadow:0 0 40px rgba(212,175,55,.25)}
+.foot{text-align:center;color:#6f6e6a;font-size:.75rem;margin-top:22px;letter-spacing:.2em}
+
 </style>
 </head>
 <body>
@@ -75,12 +100,30 @@ select{font:inherit;font-size:.85rem;color:var(--ink);background:var(--bg);borde
 
 <!-- TRANG 1: FORM ĐẶT HÀNG -->
 <section id="v-order">
-  <h1>Giá đỡ kính Oakley 3 tầng</h1>
-  <p class="sub">Trưng bày gọn gàng 3 chiếc kính trong một bộ.</p>
+  <div class="brand"><i></i><span>OAKLEY</span><i></i></div>
+  <h1>Kệ Trưng Bày Kính Mát Oakley 3 Tầng Chính Hãng</h1>
+  <p class="sub">Oakley 3-Tier Display Stand</p>
+  <div class="chips"><span>3 tầng</span><span>Trắng · Đen</span><span>Giao tận nhà</span></div>
   <div class="card">
     <div class="hero" id="hero"></div>
     <div class="price">700.000đ <small>/ bộ (đựng 3 kính)</small></div>
     <ul class="feat"><li>3 tầng, mỗi tầng 1 kính</li><li>2 màu: trắng (trong suốt) hoặc đen</li><li>Giao tận nhà sau 10–14 ngày</li><li>Cước vận chuyển 30–50k tuỳ khu vực, thu hộ (COD)</li><li><b>Thanh toán đủ trước: miễn phí vận chuyển</b></li></ul>
+  </div>
+
+  <div class="card desc">
+    <h2>Mô tả sản phẩm</h2>
+    <p>Nâng tầm không gian trưng bày bộ sưu tập kính mắt của bạn với mẫu Kệ trưng bày kính Oakley 3 tầng thiết kế chuyên dụng. Sản phẩm sở hữu kết cấu xếp tầng hiện đại, giúp tối ưu diện tích và tôn lên trọn vẹn đường nét khí động học của từng mẫu kính.</p>
+    <ul>
+      <li><b>Thiết kế 3 tầng tối ưu:</b> Trưng bày cùng lúc 3 chiếc kính theo chiều dọc gọn gàng, tạo góc nhìn thoáng và nổi bật từng chi tiết tròng kính lẫn gọng kính.</li>
+      <li><b>Cố định chắc chắn:</b> Mỗi tầng đều được trang bị chốt đỡ đệm mũi (nose-bridge rest) và ngàm giữ càng kính chuyên biệt, giúp kính đứng vững, hạn chế trơn trượt hay trầy xước.</li>
+      <li><b>Chất liệu bền bỉ, hoàn thiện sắc nét:</b>
+        <ul>
+          <li><b>Phiên bản Trong suốt (Clear):</b> Chất liệu nhựa acrylic trong suốt cao cấp, khắc chìm biểu tượng chữ O và dòng chữ OAKLEY tinh tế ở phần chân đế.</li>
+          <li><b>Phiên bản Đen nhám (Matte Black):</b> Tông đen mạnh mẽ, nổi bật với logo OAKLEY ánh kim sang trọng ở đế và tích hợp thêm thanh kẹp bảng tên/bảng giá trên đỉnh kệ.</li>
+        </ul>
+      </li>
+      <li><b>Ứng dụng đa dạng:</b> Lý tưởng cho tủ kính sưu tầm cá nhân, góc làm việc hoặc quầy trưng bày tại các cửa hàng mắt kính thể thao.</li>
+    </ul>
   </div>
 
   <form class="card" id="f" novalidate>
@@ -112,13 +155,15 @@ select{font:inherit;font-size:.85rem;color:var(--ink);background:var(--bg);borde
     <div class="row"><span>Trả khi nhận hàng (COD)</span><b id="remain"></b></div>
     <button class="btn" id="submit" type="submit">Đặt hàng và nhận mã QR cọc</button>
   </form>
-  <p class="sub" style="text-align:center"><a href="#admin" style="color:var(--mut)">Trang quản lý</a></p>
+  <div class="foot">OAKLEY · DISPLAY STAND</div>
+  <p class="sub" style="text-align:center;font-size:.7rem"><a href="#admin" style="color:#55544f">Quản lý</a></p>
 </section>
 
 <!-- TRANG 2: QR ĐẶT CỌC -->
 <section id="v-pay" hidden>
   <h1>Đặt hàng thành công</h1>
   <p class="sub" id="p-sub">Quét mã QR để thanh toán giữ đơn.</p>
+  <div class="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">01:00</div><div class="bar"><i id="cdBar"></i></div></div>
   <div class="card">
     <div class="row"><span>Mã đơn hàng</span></div>
     <div class="code" id="p-code"></div>
@@ -132,6 +177,15 @@ select{font:inherit;font-size:.85rem;color:var(--ink);background:var(--bg);borde
     <div class="row"><span>Người nhận</span><b id="p-who"></b></div>
     <div class="row"><span>Địa chỉ</span><b id="p-addr"></b></div>
     <button class="btn ghost" id="again">Đặt thêm đơn khác</button>
+  </div>
+</section>
+
+<section id="v-thanks" hidden>
+  <div class="thanks">
+    <div class="ck">✓</div>
+    <h1>Cảm ơn bạn đã tin dùng dịch vụ!</h1>
+    <p class="sub">Đơn hàng <b id="t-code" style="color:var(--gold)"></b> đã được ghi nhận.<br>Chúng tôi sẽ liên hệ xác nhận qua số điện thoại bạn đã cung cấp.</p>
+    <button class="btn ghost" id="again2">Đặt thêm đơn khác</button>
   </div>
 </section>
 
@@ -266,13 +320,23 @@ function showPay(o){
   $("p-qr").innerHTML = dyn
     ? '<div style="text-align:center"><img alt="Mã QR chuyển khoản đã gắn số tiền và nội dung" src="'+dyn+'" style="width:min(300px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"><div class="sub" style="font-size:.85rem;margin:8px 0 0">'+BANK.label+' · '+BANK.acc+' · '+BANK.name+'<br>QR đã gắn sẵn số tiền và nội dung <b>'+esc(o.code)+'</b>. Nếu app không tự điền, vui lòng nhập tay.</div></div>'
     : (QR_IMAGE ? '<img alt="Mã QR đặt cọc" src="'+esc(QR_IMAGE)+'">' : '<div class="ph">Không tạo được mã QR</div>');
-  go("pay");
+  go("pay"); startCountdown(o);
 }
+var cdTimer=null;
+function startCountdown(o){
+  clearInterval(cdTimer); var t=60;
+  function draw(){ $("cd").textContent="00:"+String(t).padStart(2,"0"); $("cdBar").style.width=(t/60*100)+"%"; }
+  $("cdBar").style.transition="none"; $("cdBar").style.width="100%"; draw();
+  setTimeout(function(){ $("cdBar").style.transition="width 1s linear"; },50);
+  cdTimer=setInterval(function(){ t--; draw(); if(t<=0){ clearInterval(cdTimer); $("t-code").textContent=o.code; go("thanks"); } },1000);
+}
+$("again2").onclick = function(){ $("again").onclick(); };
 $("again").onclick = function(){ $("f").reset(); qty=1; refresh(); loadStock(); location.hash=""; go("order"); };
 
 // ----- admin -----
 $("go").onclick = function(){ sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){ if(r.error){ $("e-pw").textContent="Sai email hoặc mật khẩu"; } else { $("e-pw").textContent=""; authed=true; loadOrders(); } }); };
-function loadOrders(){ sb.from("orders").select("*").order("created_at",{ascending:false}).then(function(r){ if(!r.error&&r.data){ orders=r.data.map(function(o){ o.at=Date.parse(o.created_at); return o; }); } renderAdmin(); }); }
+var loadErr="";
+function loadOrders(){ sb.from("orders").select("*").order("created_at",{ascending:false}).then(function(r){ if(r.error){ loadErr="Không tải được đơn: "+r.error.message; } else { loadErr=""; orders=r.data.map(function(o){ o.at=Date.parse(o.created_at); return o; }); } renderAdmin(); }); }
 $("out").onclick = function(){ sb.auth.signOut().then(function(){ authed=false; orders=[]; $("pw").value=""; renderAdmin(); }); };
 $("pw").onkeydown = function(e){ if(e.key==="Enter") $("go").click(); };
 $("search").oninput = renderAdmin;
@@ -284,7 +348,7 @@ function renderAdmin(){
   $("s-all").textContent = orders.length;
   $("s-coc").textContent = orders.filter(function(o){return o.status==="coc"}).length;
   $("s-cho").textContent = orders.filter(function(o){return o.status==="cho"}).length;
-  $("empty").hidden = list.length>0;
+  $("empty").hidden = list.length>0 && !loadErr; $("empty").textContent = loadErr || "Chưa có đơn nào.";
   $("tb").innerHTML = list.map(function(o){
     var opts = Object.keys(STATUS).map(function(k){return '<option value="'+k+'"'+(k===o.status?" selected":"")+'>'+STATUS[k]+'</option>'}).join("");
     return '<tr><td><b>'+esc(o.code)+'</b><br><span class="sub" style="font-size:.75rem">'+new Date(o.at).toLocaleString("vi-VN")+'</span></td>'+
@@ -294,17 +358,18 @@ function renderAdmin(){
       '<td><button class="mini" data-d="'+esc(o.code)+'">Xoá</button></td></tr>';
   }).join("");
 }
-$("tb").onchange = function(e){ var c=e.target.dataset.s; if(!c) return; sb.from("orders").update({status:e.target.value}).eq("code",c).then(function(){ loadOrders(); loadStock(); }); };
+$("tb").onchange = function(e){ var c=e.target.dataset.s; if(!c) return; sb.from("orders").update({status:e.target.value}).eq("code",c).then(function(r){ if(r.error) alert("Lỗi: "+r.error.message); loadOrders(); loadStock(); }); };
 $("tb").onclick = function(e){ var c=e.target.dataset.d; if(!c) return;
   if(e.target.dataset.sure!=="1"){ e.target.dataset.sure="1"; e.target.textContent="Chắc chắn?"; return; }
-  sb.from("orders").delete().eq("code",c).then(function(){ loadOrders(); loadStock(); }); };
+  sb.from("orders").delete().eq("code",c).then(function(r){ if(r.error) alert("Lỗi: "+r.error.message); loadOrders(); loadStock(); }); };
 
 // ----- điều hướng -----
-function go(v){ ["order","pay","admin"].forEach(function(x){ $("v-"+x).hidden = x!==v }); window.scrollTo(0,0); if(v==="admin"){ renderAdmin(); if(authed) loadOrders(); } if(v==="order") refresh(); }
+function go(v){ if(v!=="pay") clearInterval(cdTimer);
+  ["order","pay","thanks","admin"].forEach(function(x){ $("v-"+x).hidden = x!==v }); window.scrollTo(0,0); if(v==="admin"){ renderAdmin(); if(authed) loadOrders(); } if(v==="order") refresh(); }
 function route(){ go(location.hash==="#admin" ? "admin" : "order"); }
 window.addEventListener("hashchange", route);
 refresh(); route(); loadStock();
-sb.auth.getSession().then(function(r){ if(r.data&&r.data.session){ authed=true; if(location.hash==="#admin") loadOrders(); } });
+sb.auth.getSession().then(function(r){ if(r.data&&r.data.session){ authed=true; if(!$("v-admin").hidden) loadOrders(); } });
 </script>
 </body>
 </html>
