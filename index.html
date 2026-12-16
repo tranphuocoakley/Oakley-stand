@@ -139,6 +139,16 @@ details.card{padding:4px 14px}
 .bundle b{color:var(--gold)}
 .thanks .logo{width:140px;height:70px;margin:0 auto 14px;padding:4px 8px;border-radius:14px}
 
+.topbar .rt{display:flex;gap:8px;align-items:center}
+.topbar .cb{background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;padding:6px 11px;border:1px solid #3b3b41;border-radius:99px}
+.topbar .lg .logo{width:54px}
+.topbar .lg span{letter-spacing:.2em}
+.ctpop{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:6;height:0}
+.ctpop .ctin{position:absolute;right:0;width:min(300px,100%);background:#17171a;border:1px solid #3b3b41;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.ctpop .ctin span{color:var(--mut,#a8a7a1);font-size:.82rem;line-height:1.4}
+.ctpop .fbl{display:flex;align-items:center;justify-content:center;gap:8px;background:#1877f2;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px}
+.foot .fcontact{color:var(--gold);display:inline-block;margin-top:6px}
+
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .pc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid #26262b;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .pc .pi{position:relative;aspect-ratio:1/1;background:#1b1b1e}
@@ -184,13 +194,14 @@ details.card{padding:4px 14px}
 <main>
 
 
-<div class="topbar" id="topbar"><a class="lg" href="#home"><img class="logo" src="img/logo.png" alt="BGR"><span>BGR</span></a><a class="cb" href="#cart">🛒 Giỏ hàng<b id="cartN">0</b></a></div>
+<div class="topbar" id="topbar"><a class="lg" href="#home"><img class="logo" src="img/logo.png" alt="BGR"><span>BGR</span></a><span class="rt"><button type="button" class="cb ct" id="ctBtn" aria-expanded="false" aria-controls="ctPop">💬 Liên hệ</button><a class="cb" href="#cart">🛒 Giỏ<b id="cartN">0</b></a></span></div>
+<div class="ctpop" id="ctPop" hidden><div class="ctin"><b>Cần tư vấn? Nhắn tin cho BGR</b><span>Bấm vào để mở trang Facebook và nhắn tin trực tiếp.</span><a class="fbl" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook BGR</a></div></div>
 
 <!-- TRANG CHỦ -->
 <section id="v-home">
   <div class="hero-brand"><img class="logo" src="img/logo.png" alt="BGR"><h1>BGR</h1><p>Phụ kiện Oakley chính hãng</p></div>
   <div class="grid" id="grid"></div>
-  <div class="foot">BGR · PHỤ KIỆN OAKLEY CHÍNH HÃNG</div>
+  <div class="foot">BGR · PHỤ KIỆN OAKLEY CHÍNH HÃNG<br><a class="fcontact" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Liên hệ qua Facebook</a></div>
   <p class="sub" style="text-align:center;font-size:.7rem"><a href="#admin" style="color:#55544f">Quản lý</a></p>
 </section>
 
@@ -370,7 +381,10 @@ const saveCart=()=>{ try{ localStorage.setItem("bgr_cart_v1",JSON.stringify(cart
 const findP=id=>catalog.find(x=>x.id===id);
 const inCartQty=(pid,vn)=>(cart.find(c=>c.pid===pid&&c.vn===vn)||{qty:0}).qty;
 const VIEWS=["home","product","cart","pay","thanks","admin"];
-const show=v=>{ curView=v; if(v!=="pay") clearInterval(cdTimer); VIEWS.forEach(x=>$("v-"+x).hidden=x!==v); $("topbar").hidden=!["home","product","cart"].includes(v); window.scrollTo(0,0); };
+const closeCt=()=>{ $("ctPop").hidden=true; $("ctBtn").setAttribute("aria-expanded","false"); };
+const show=v=>{ closeCt(); curView=v; if(v!=="pay") clearInterval(cdTimer); VIEWS.forEach(x=>$("v-"+x).hidden=x!==v); $("topbar").hidden=!["home","product","cart"].includes(v); window.scrollTo(0,0); };
+$("ctBtn").onclick=e=>{ e.stopPropagation(); const h=$("ctPop").hidden; $("ctPop").hidden=!h; $("ctBtn").setAttribute("aria-expanded",String(h)); };
+document.addEventListener("click",e=>{ if(!e.target.closest("#ctPop")&&!e.target.closest("#ctBtn")) closeCt(); });
 const go=h=>{ if(location.hash==="#"+h) route(); else location.hash=h; };
 const fetchCatalog=async()=>{ const r=await sb.rpc("get_catalog"); if(r.data){ catalog=r.data; if(P){ const n=findP(P.id); if(n) P=n; } if(curView==="product"&&P) refreshProduct(); if(curView==="cart") renderCart(); } };
 const renderHome=()=>{
