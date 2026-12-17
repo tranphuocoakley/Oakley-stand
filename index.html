@@ -105,6 +105,10 @@ input,textarea,select{font:inherit;color:var(--ink)}
 input,textarea{width:100%;background:#fff;border:1px solid #C9CBCF;border-radius:10px;padding:11px 12px}
 input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
 textarea{min-height:80px;resize:vertical}
+select.fsel{display:block;width:100%;font-size:1rem;border:1px solid #C9CBCF;padding:11px 36px 11px 12px;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2362656C' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;color:var(--ink)}
+select.fsel:disabled{background-color:var(--soft);color:var(--mut)}
+select.fsel:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.addr-note{margin:6px 0 0;font-size:.78rem;color:var(--mut)}
 .err{color:var(--bad);font-size:.84rem;margin-top:4px;min-height:1em}
 .btn{display:block;width:100%;font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;margin-top:16px;cursor:pointer;text-align:center;text-decoration:none}
 .btn:hover{background:var(--acc-d)}
@@ -329,7 +333,14 @@ table:has(#tb){min-width:640px}
     <h2>Thông tin giao hàng</h2>
     <label for="k-name" style="margin-top:0">Họ và tên</label><input id="k-name" autocomplete="name" placeholder="Nguyễn Văn A"><div class="err" id="ke-name"></div>
     <label for="k-phone">Số điện thoại</label><input id="k-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"><div class="err" id="ke-phone"></div>
-    <label for="k-addr">Địa chỉ nhận hàng</label><textarea id="k-addr" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea><div class="err" id="ke-addr"></div>
+    <div id="k-addrsel">
+      <label for="k-prov">Tỉnh / Thành phố</label><select id="k-prov" class="fsel" autocomplete="address-level1"><option value="">Chọn tỉnh / thành phố</option></select>
+      <label for="k-ward">Phường / Xã</label><select id="k-ward" class="fsel" autocomplete="address-level2" disabled><option value="">Chọn tỉnh / thành phố trước</option></select>
+      <label for="k-street">Số nhà, tên đường</label><input id="k-street" autocomplete="address-line1" maxlength="200" placeholder="Ví dụ: 12 Nguyễn Huệ">
+      <p class="addr-note">Theo địa chỉ hành chính mới, không còn quận / huyện.</p>
+    </div>
+    <div id="k-addr-wrap" hidden><label for="k-addr">Địa chỉ nhận hàng</label><textarea id="k-addr" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành"></textarea></div>
+    <div class="err" id="ke-addr"></div>
     <label>Hình thức thanh toán</label>
     <div class="opts" id="pays2"></div>
     <div class="row tot"><span>Tổng đơn</span><b id="k-sum"></b></div>
@@ -485,7 +496,10 @@ const EN={
 "Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"Delivered to your door 10–14 days after payment is confirmed.",
 "Người nhận":"Recipient","Địa chỉ":"Address","Về trang chủ":"Back to home","← Về trang chủ":"← Back to home",
 "Nhập mã đơn và số điện thoại bạn đã dùng khi đặt hàng.":"Enter the order code and the phone number you used when ordering.",
-"Tra cứu":"Look up","Lưu ảnh QR vào máy":"Save QR image",
+"Tra cứu":"Look up","Tỉnh / Thành phố":"Province / City","Phường / Xã":"Ward / Commune","Số nhà, tên đường":"House number, street","Ví dụ: 12 Nguyễn Huệ":"e.g. 12 Nguyen Hue",
+"Theo địa chỉ hành chính mới, không còn quận / huyện.":"Uses Vietnam's new address format, without districts.","Chọn tỉnh / thành phố":"Select province / city","Chọn phường / xã":"Select ward / commune",
+"Chọn tỉnh / thành phố trước":"Select a province / city first","Vui lòng chọn tỉnh / thành phố":"Please select a province / city","Vui lòng chọn phường / xã":"Please select a ward / commune","Vui lòng nhập số nhà, tên đường":"Please enter your house number and street",
+"Số nhà, đường, phường/xã, tỉnh/thành":"House no., street, ward/commune, province/city","Lưu ảnh QR vào máy":"Save QR image",
 "Cảm ơn bạn đã tin dùng dịch vụ!":"Thank you for choosing us!","Đơn hàng":"Order","đã được ghi nhận.":"has been received.",
 "Chúng tôi sẽ liên hệ xác nhận qua số điện thoại bạn đã cung cấp.":"We will contact you to confirm using the phone number you provided.",
 "Theo dõi đơn hàng này":"Track this order",
@@ -893,6 +907,17 @@ $("v-product").onclick=e=>{ const b=e.target.closest("button"); if(!b||!P) retur
 
 // --- Giỏ hàng
 const cartTotals=()=>{ let total=0,dep=0,bad=false; cart.forEach(c=>{ const p=findP(c.pid),v=p&&p.variants.find(x=>x.name===c.vn); if(!v||v.remaining<=0){ bad=true; return; } total+=p.price*c.qty; dep+=p.deposit*c.qty; }); return {total,dep,bad}; };
+// --- Địa chỉ: chọn tỉnh/thành và phường/xã (đơn vị hành chính mới, 2 cấp). Không tải được dữ liệu thì quay về ô nhập tay.
+let DV=null, dvLoad=null;
+const loadDV=()=>dvLoad||(dvLoad=Promise.resolve().then(()=>fetch("data/dvhc.json?v=1")).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d=>{ DV=d; fillProv(); }).catch(()=>{ $("k-addrsel").hidden=true; $("k-addr-wrap").hidden=false; }));
+const fillProv=()=>{ if(!DV) return; const s=$("k-prov"), v=s.value;
+  s.innerHTML=`<option value="">${tx("Chọn tỉnh / thành phố")}</option>`+DV.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join(""); s.value=v; fillWard(); };
+const fillWard=()=>{ if(!DV) return; const i=$("k-prov").value, s=$("k-ward"), v=s.value, ws=i===""?[]:DV[+i][1];
+  s.innerHTML=`<option value="">${tx(i===""?"Chọn tỉnh / thành phố trước":"Chọn phường / xã")}</option>`+ws.map(w=>`<option>${esc(w)}</option>`).join("");
+  s.disabled=i===""; s.value=ws.includes(v)?v:""; };
+$("k-prov").onchange=()=>{ $("k-ward").value=""; fillWard(); $("ke-addr").textContent=""; };
+$("k-ward").onchange=()=>{ $("ke-addr").textContent=""; };
 const renderCart=()=>{
   cart=cart.filter(c=>{ const p=findP(c.pid); return p&&p.variants.some(x=>x.name===c.vn)&&c.qty>0; });
   const rows=cart.map((c,i)=>{ const p=findP(c.pid), v=p.variants.find(x=>x.name===c.vn), rem=v.remaining;
@@ -901,7 +926,7 @@ const renderCart=()=>{
     return `<div class="crow"><img alt="" src="${img}"><div class="ct"><b>${esc(pfull(p))}</b><span>${p.variants.length>1?esc(tx(c.vn))+" · ":""}${fmt(p.price)}</span>${rem<=0?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':`<div class="qty sm"><button type="button" data-cm="${i}">−</button><span>${c.qty}</span><button type="button" data-cp="${i}">+</button></div>`}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; });
   saveCart();
   $("cartList").innerHTML=rows.join("")||'<p class="sub" style="padding:12px 0">'+tx("Giỏ hàng đang trống.")+' <a href="#home" style="color:var(--gold)">'+tx("Xem sản phẩm")+'</a></p>';
-  $("cf").hidden=!cart.length;
+  $("cf").hidden=!cart.length; if(cart.length){ loadDV(); fillProv(); }
   const {total,dep,bad}=cartTotals(), now=pay==="full"?total:dep;
   $("k-sum").textContent=fmt(total); $("k-payNow").textContent=fmt(now);
   $("k-remain").textContent=pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(total-now)});
@@ -915,16 +940,20 @@ $("v-cart").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
   else if(b.dataset.p){ pay=b.dataset.p; renderCart(); } };
 $("cf").onsubmit=async e=>{
   e.preventDefault();
-  const n=$("k-name").value.trim(), ph=$("k-phone").value.replace(/[\s.\-]/g,""), a=$("k-addr").value.trim(); let ok=true;
+  const n=$("k-name").value.trim(), ph=$("k-phone").value.replace(/[\s.\-]/g,""); let ok=true, a, aerr="";
+  if(!$("k-addrsel").hidden){ const st=$("k-street").value.trim().replace(/\s+/g," "), pi=$("k-prov").value, w=$("k-ward").value;
+    if(!DV||pi==="") aerr=tx("Vui lòng chọn tỉnh / thành phố"); else if(!w) aerr=tx("Vui lòng chọn phường / xã"); else if(st.length<3) aerr=tx("Vui lòng nhập số nhà, tên đường");
+    a=aerr?"":[st,w,DV[+pi][0]].join(", "); }
+  else { a=$("k-addr").value.trim(); if(a.length<8) aerr=tx("Vui lòng nhập địa chỉ đầy đủ"); }
   $("ke-name").textContent=n.length<2?(ok=false,tx("Vui lòng nhập họ tên")):"";
   $("ke-phone").textContent=/^(\+84|0)\d{9,10}$/.test(ph)?"":(ok=false,tx("Số điện thoại chưa đúng"));
-  $("ke-addr").textContent=a.length<8?(ok=false,tx("Vui lòng nhập địa chỉ đầy đủ")):"";
+  $("ke-addr").textContent=aerr; if(aerr) ok=false;
   if(!ok) return;
   const btn=$("cartSubmit"); btn.disabled=true; btn.textContent=tx("Đang gửi...");
   const r=await sb.rpc("place_order",{p_items:cart.map(c=>({product_id:c.pid,variant:c.vn,qty:c.qty})),p_pay:pay,p_name:n,p_phone:ph,p_addr:a});
   btn.textContent=tx("Đặt hàng và nhận mã QR");
   if(r.error){ $("ke-addr").textContent=r.error.message.includes("sold_out")?tx("Rất tiếc, có sản phẩm vừa hết hoặc không đủ số lượng. Vui lòng kiểm tra lại giỏ hàng."):tx("Có lỗi, vui lòng thử lại."); await fetchCatalog(); renderCart(); return; }
-  cart=[]; saveCart(); $("cf").reset(); showPay(r.data); fetchCatalog();
+  cart=[]; saveCart(); $("cf").reset(); fillWard(); showPay(r.data); fetchCatalog();
 };
 
 // --- Thanh toán
