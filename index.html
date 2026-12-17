@@ -251,13 +251,22 @@ details.card{padding:4px 14px}
 
 table:has(#tb){min-width:640px}
 
+/* VI/EN */
+.lsw{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;flex:none}
+.lsw button{font:inherit;font-weight:700;font-size:.78rem;letter-spacing:.04em;color:var(--mut);background:transparent;border:0;padding:8px 10px;cursor:pointer;min-width:38px}
+.lsw button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lsw button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.lrow{display:flex;justify-content:flex-end;padding:10px 0 4px}
+.topbar .rt{gap:6px}
+@media(max-width:430px){.topbar .cb{padding:8px 9px;gap:5px}.topbar .lg span{display:none}.lsw button{padding:8px 8px;min-width:34px}}
+
 </style>
 </head>
 <body>
 <main>
 
 
-<div class="topbar" id="topbar"><a class="lg" href="#home"><img class="logo" src="img/logo.png" alt="BGR"><span>BGR</span></a><span class="rt"><button type="button" class="cb ct" id="ctBtn" aria-expanded="false" aria-controls="ctPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Liên hệ</button><a class="cb" href="#cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Giỏ<b id="cartN">0</b></a></span></div>
+<div class="topbar" id="topbar"><a class="lg" href="#home"><img class="logo" src="img/logo.png" alt="BGR"><span>BGR</span></a><span class="rt"><span class="lsw" data-lsw></span><button type="button" class="cb ct" id="ctBtn" aria-expanded="false" aria-controls="ctPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Liên hệ</button><a class="cb" href="#cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Giỏ<b id="cartN">0</b></a></span></div>
 <div class="ctpop" id="ctPop" hidden><div class="ctin"><b>Cần tư vấn? Nhắn tin cho BGR</b><span>Bấm vào để mở trang Facebook và nhắn tin trực tiếp.</span><a class="fbl" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook BGR</a></div></div>
 
 <!-- TRANG CHỦ -->
@@ -275,7 +284,7 @@ table:has(#tb){min-width:640px}
   </ul>
   <div class="cats" id="cats" role="group" aria-label="Loại sản phẩm"></div>
   <div class="grid" id="grid"></div>
-  <div class="foot"><b>BGR</b>Phụ kiện Oakley <a href="#admin" class="sec" aria-label="BGR">chính hãng</a><br><a class="fcontact" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Liên hệ qua Facebook</a></div>
+  <div class="foot" data-h="foot"><b>BGR</b>Phụ kiện Oakley <a href="#admin" class="sec" aria-label="BGR">chính hãng</a><br><a class="fcontact" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Liên hệ qua Facebook</a></div>
 </section>
 
 <!-- TRANG SẢN PHẨM -->
@@ -324,13 +333,14 @@ table:has(#tb){min-width:640px}
 
 <!-- THANH TOÁN -->
 <section id="v-pay" hidden>
+  <div class="lrow"><span class="lsw" data-lsw></span></div>
   <h1>Đặt hàng thành công</h1>
   <p class="sub" id="p-sub"></p>
   <div class="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">01:00</div><div class="bar"><i id="cdBar"></i></div></div>
   <div class="card">
     <div class="row"><span>Mã đơn hàng</span></div>
     <div class="code" id="p-code"></div>
-    <div class="note">Khi chuyển khoản, vui lòng ghi <b>đúng mã đơn hàng</b> ở trên vào nội dung chuyển khoản. Mã bắt đầu bằng <b>chữ O</b>, không phải số 0.</div>
+    <div class="note" data-h="note">Khi chuyển khoản, vui lòng ghi <b>đúng mã đơn hàng</b> ở trên vào nội dung chuyển khoản. Mã bắt đầu bằng <b>chữ O</b>, không phải số 0.</div>
     <div class="qr" id="p-qr"></div>
     <div class="row"><span id="p-lbl"></span><b id="p-dep"></b></div>
     <div class="row"><span>Trả khi nhận hàng</span><b id="p-rem"></b></div>
@@ -345,6 +355,7 @@ table:has(#tb){min-width:640px}
 
 <!-- TRA CỨU ĐƠN -->
 <section id="v-track" hidden>
+  <div class="lrow"><span class="lsw" data-lsw></span></div>
   <a class="back" href="#home">← Về trang chủ</a>
   <h1>Tra cứu đơn hàng</h1>
   <p class="sub">Nhập mã đơn và số điện thoại bạn đã dùng khi đặt hàng.</p>
@@ -359,6 +370,7 @@ table:has(#tb){min-width:640px}
 </section>
 
 <section id="v-thanks" hidden>
+  <div class="lrow"><span class="lsw" data-lsw></span></div>
   <div class="thanks">
     <img class="logo" src="img/logo.png" alt="BGR"><div class="ck">✓</div>
     <h1>Cảm ơn bạn đã tin dùng dịch vụ!</h1>
@@ -437,6 +449,343 @@ const BANK={bin:"970423",acc:"00003928800",name:"DANG DIEM QUYNH",label:"TPBank"
 const POLICY=["Giao tận nhà sau 10–14 ngày","Cước vận chuyển 30–50k tuỳ khu vực, thu hộ (COD)","<b>Thanh toán đủ trước: miễn phí vận chuyển</b>"];
 const PAY_SECS=60;
 
+// ===== TIẾNG ANH (EN) =====
+const EN={
+"Liên hệ":"Contact","Giỏ":"Cart",
+"Cần tư vấn? Nhắn tin cho BGR":"Need advice? Message BGR",
+"Bấm vào để mở trang Facebook và nhắn tin trực tiếp.":"Tap to open our Facebook page and chat with us directly.",
+"Phụ kiện Oakley":"Genuine Oakley","chính hãng":"accessories",
+"Kệ trưng bày, hộp đựng kính, mũ và phụ kiện. Đặt online, thanh toán bằng mã QR.":"Display stands, glasses cases, caps and accessories. Order online and pay with a QR code.",
+"Tra cứu đơn hàng":"Track your order","Nhắn tin tư vấn":"Message us",
+"Hàng chính hãng":"Genuine products","Sản phẩm Oakley chính hãng":"Authentic Oakley products",
+"Giao tận nhà":"Home delivery","10–14 ngày, miễn phí khi trả đủ":"10–14 days, free when paid in full",
+"Thanh toán bằng QR":"Pay by QR","Đặt cọc hoặc trả đủ":"Deposit or full payment",
+"Hỗ trợ trực tiếp":"Direct support","Nhắn tin qua Facebook":"Message us on Facebook",
+"Loại sản phẩm":"Product category",
+"← Tất cả sản phẩm":"← All products","Mô tả sản phẩm":"Product description","Ứng dụng thực tế":"In use",
+"Phiên bản này đã hết hàng. Vui lòng chọn phiên bản khác.":"This version is sold out. Please choose another one.",
+"Tạm tính":"Subtotal","Giảm":"Decrease","Tăng":"Increase","Thêm vào giỏ":"Add to cart","Mua ngay":"Buy now",
+"← Tiếp tục xem sản phẩm":"← Keep shopping","Giỏ hàng":"Cart","Thông tin giao hàng":"Delivery details",
+"Họ và tên":"Full name","Nguyễn Văn A":"Nguyen Van A","Số điện thoại":"Phone number",
+"Địa chỉ nhận hàng":"Delivery address","Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành":"House no., street, ward, district, city/province",
+"Hình thức thanh toán":"Payment method","Tổng đơn":"Order total","Chuyển khoản ngay":"Pay now by transfer",
+"Trả khi nhận hàng (COD)":"Pay on delivery (COD)","Đặt hàng và nhận mã QR":"Place order and get QR code",
+"Đặt hàng thành công":"Order placed","Vui lòng hoàn tất thanh toán trong":"Please complete payment within",
+"Mã đơn hàng":"Order code",
+"Trả khi nhận hàng":"Pay on delivery","Sản phẩm":"Items",
+"Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"Delivered to your door 10–14 days after payment is confirmed.",
+"Người nhận":"Recipient","Địa chỉ":"Address","Về trang chủ":"Back to home","← Về trang chủ":"← Back to home",
+"Nhập mã đơn và số điện thoại bạn đã dùng khi đặt hàng.":"Enter the order code and the phone number you used when ordering.",
+"Tra cứu":"Look up",
+"Cảm ơn bạn đã tin dùng dịch vụ!":"Thank you for choosing us!","Đơn hàng":"Order","đã được ghi nhận.":"has been received.",
+"Chúng tôi sẽ liên hệ xác nhận qua số điện thoại bạn đã cung cấp.":"We will contact you to confirm using the phone number you provided.",
+"Theo dõi đơn hàng này":"Track this order",
+// --- động
+"Tất cả":"All","Kệ trưng bày":"Display stands","Hộp đựng kính":"Glasses cases","Mũ":"Caps","Phụ kiện":"Accessories",
+"Sắp hết":"Low stock","Hết hàng":"Sold out","{n} lựa chọn":"{n} options","Chưa có sản phẩm.":"No products yet.",
+"Còn {n}":"{n} left","Chỉ còn {n}":"Only {n} left","Đi kèm:":"Includes:","Ảnh {n}":"Photo {n}",
+"Giao tận nhà sau 10–14 ngày":"Delivered to your door in 10–14 days",
+"Cước vận chuyển 30–50k tuỳ khu vực, thu hộ (COD)":"Shipping 30–50k VND depending on area, collected on delivery (COD)",
+"<b>Thanh toán đủ trước: miễn phí vận chuyển</b>":"<b>Pay in full upfront: free shipping</b>",
+"Đã thêm {n} vào giỏ hàng":"{n} added to cart","Giỏ hàng đã có tối đa số lượng còn lại":"Your cart already has the maximum available quantity",
+"Hết hàng, vui lòng xoá khỏi giỏ":"Sold out, please remove from cart","Xoá":"Remove",
+"Giỏ hàng đang trống.":"Your cart is empty.","Xem sản phẩm":"Browse products",
+"0đ (miễn phí vận chuyển)":"0đ (free shipping)","{a} + cước 30–50k":"{a} + shipping 30–50k VND",
+"Đặt cọc":"Deposit","Thanh toán đủ":"Pay in full","Miễn phí vận chuyển":"Free shipping",
+"Vui lòng nhập họ tên":"Please enter your full name","Số điện thoại chưa đúng":"The phone number is not valid",
+"Số điện thoại chưa đúng.":"The phone number is not valid.","Vui lòng nhập địa chỉ đầy đủ":"Please enter your full address",
+"Đang gửi...":"Sending...","Rất tiếc, có sản phẩm vừa hết hoặc không đủ số lượng. Vui lòng kiểm tra lại giỏ hàng.":"Sorry, an item just sold out or there isn't enough stock. Please check your cart.",
+"Có lỗi, vui lòng thử lại.":"Something went wrong. Please try again.",
+"Số tiền cần chuyển (thanh toán đủ)":"Amount to transfer (pay in full)","Số tiền đặt cọc":"Deposit amount",
+"Quét mã QR để thanh toán đủ, được miễn phí vận chuyển.":"Scan the QR code to pay in full and get free shipping.",
+"Quét mã QR để đặt cọc giữ đơn.":"Scan the QR code to pay the deposit and secure your order.",
+"Mã QR chuyển khoản":"Bank transfer QR code","Không tạo được mã QR":"Could not create the QR code",
+"QR đã gắn sẵn số tiền và nội dung":"The QR already includes the amount and the memo",
+"Nếu app không tự điền, vui lòng nhập tay.":"If your app doesn't fill them in, please enter them manually.",
+"Đã đặt hàng":"Ordered","Đã nhận tiền":"Payment received","Đang giao":"On the way","Đã giao":"Delivered","Đơn đã huỷ":"Order cancelled",
+"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","thanh toán":"payment","đặt cọc":"deposit",
+"Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.":"We haven't received your {kind} yet. Please transfer <b>{amt}</b> and enter the exact order code <b>{code}</b> as the transfer memo.",
+"BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"BGR has received your payment. Your order is being prepared and will be delivered 10–14 days after payment is confirmed.",
+"Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng.":"Your order is on its way. Please have the remaining amount ready to pay on delivery.",
+"Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!":"Your order has been delivered. Thank you for choosing BGR!",
+"Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé.":"This order has been cancelled. If you need help, contact BGR on Facebook.",
+"Ngày đặt":"Order date","Tiền đặt cọc":"Deposit","Nhắn tin cho BGR":"Message BGR",
+"Mã đơn gồm chữ O và 6 số, ví dụ O123456.":"The order code is the letter O followed by 6 digits, e.g. O123456.",
+"Đang tra cứu...":"Looking up...","Có lỗi xảy ra, bạn thử lại sau nhé.":"Something went wrong. Please try again later.",
+"Không tìm thấy đơn. Bạn kiểm tra lại mã đơn và số điện thoại đã đặt hàng.":"Order not found. Please check the order code and the phone number you ordered with.",
+// --- tên phiên bản
+"Trắng (Trong suốt)":"White (Clear)","Đen (Đen nhám)":"Black (Matte)","Bạc":"Silver","Đen carbon":"Carbon black","Đen":"Black",
+"Đen (Black)":"Black","Đen / Xám (Black / Grey)":"Black / Grey","Terrain (Nâu)":"Terrain (Brown)","Night Clouds (Đen / Xám)":"Night Clouds (Black / Grey)","Falcon (Nâu)":"Falcon (Brown)","Aviator Green (Xanh Aviator)":"Aviator Green","Đen / Đỏ (Pitch Black / Flame Red)":"Pitch Black / Flame Red","Xám (Uniform Grey)":"Uniform Grey","Nâu cát (Tan)":"Tan (Sand)","Xám than (Charcoal)":"Charcoal","Be (Khaki)":"Khaki","Mặc định":"Default"
+};
+const HEN={note:"When transferring, enter <b>the exact order code</b> above as the transfer memo. The code starts with the <b>letter O</b>, not the number 0.",foot:"<b>BGR</b><a href=\"#admin\" class=\"sec\" aria-label=\"BGR\">Authentic</a> Oakley accessories<br><a class=\"fcontact\" href=\"https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr\" target=\"_blank\" rel=\"noopener noreferrer\">Contact us on Facebook</a>"};
+const PEN={
+p1:{name:"Oakley 3-Tier Sunglasses Display Stand",bundle:"",
+desc:["Elevate the display of your eyewear collection with the purpose-built Oakley 3-tier sunglasses display stand. Its modern tiered structure saves space and shows off the aerodynamic lines of every pair.",
+"- Optimized 3-tier design: shows 3 pairs of glasses neatly at the same time, one above the other.",
+"- Secure hold: each tier has a nose-pad rest and temple grips that reduce slipping and scratches.",
+"- Clear version: premium acrylic with the OAKLEY logo engraved on the base.",
+"- Matte Black version: metallic OAKLEY logo on the base, plus a clip on top of the stand for a name or price card.",
+"- Ideal for collection cabinets, work desks, or the counter of a sports eyewear store."].join("\n"),
+caps:["Collection cabinet: 3 pairs on one stand, compact and easy to admire.","Desk or personal collection corner: glasses stand firmly on the temple grips, with the OAKLEY logo engraved on the base.","Sports eyewear store counter: saves space and makes each pair stand out."]},
+p2:{name:"Oakley Large Metal Vault Hard Glasses Case (07-255)",bundle:"1 Oakley microbag and 1 official lens cloth",
+desc:["Maximum protection for your favorite glasses with the genuine Oakley Large Metal Vault, an iconic case from the American brand, made of tough yet impressively light metal. Its signature capsule shape features a brushed metal surface, rows of embossed rivets with a strong industrial feel, and a crisp \"O\" logo on the front.",
+"Highlights:",
+"• Genuine Oakley: SKU 07-255, with precise finishing from the embossed rivets and seamless metal hinge to the Oakley emblem.",
+"• Ultra-durable metal shell: resists impact and crushing in a backpack, suitcase or car trunk.",
+"• Soft velvet-lined interior: thick black velvet hugs the frame and prevents scratches on the lenses.",
+"• Solid hinge and latch: opens and closes smoothly and keeps the lid tight on the move.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• SKU: 07-255",
+"• Inner size: 16.6 cm × 5.8 cm (166 × 58 mm)",
+"• Outer size: 18.3 cm × 7.4 cm × 7.4 cm",
+"• Weight: ~150 g",
+"• Material: premium metal shell, soft velvet lining",
+"• Compatible frames: Holbrook, Frogskins, Gascan, Fuel Cell, Sliver, Turbine, TwoFace, Crankshaft, Mainlink, Chainlink, Enduro... (Note: does not fit X-Metal and Pit Boss)."].join("\n")},
+p3:{name:"Oakley Large Carbon Fiber Vault Hard Glasses Case (07-257)",bundle:"1 Oakley microbag and 1 official lens cloth",
+desc:["Maximum protection for your favorite glasses with the genuine Oakley Large Carbon Fiber Vault, a premium case from the American brand inspired by speed and aerospace engineering. Its aerodynamic capsule shape is wrapped in a sporty black-and-grey carbon fiber pattern, with an embossed metal plate showing the \"O\" logo and OAKLEY lettering on the lid.",
+"Highlights:",
+"• Genuine Oakley: SKU 07-257, finely finished from the woven carbon texture and metal logo plate to the seamless hidden hinge at the back.",
+"• Ultra-light steel core, crush resistant: a rigid steel frame and rounded geometry spread impact forces to protect your glasses in a backpack, sports bag or car trunk.",
+"• Soft black velvet lining: the whole interior is covered in soft felt/velvet that hugs the frame and effectively prevents lens scratches.",
+"• Secure lid: a tight latch that opens easily with one hand yet won't pop open on the move.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• SKU: 07-257",
+"• Inner size: 16.6 cm × 5.8 cm (166 × 58 mm)",
+"• Outer size: ~18.0 – 18.3 cm × 7.0 – 7.4 cm × 7.4 cm",
+"• Weight: ~115 g – 150 g",
+"• Material: lightweight steel frame with carbon fiber pattern surface, soft velvet lining",
+"• Compatible frames: Holbrook, Frogskins, Gascan, Fuel Cell, Sliver, Turbine, TwoFace, Crankshaft, Mainlink, Chainlink, Enduro, Latch SQ... (Note: does not fit X-Metal and Pit Boss)."].join("\n")},
+p4:{name:"Oakley Soft Vault Glasses Case (101-075-001)",bundle:"1 Oakley microbag and 1 official lens cloth",
+desc:["Everyday all-round protection for your glasses with the genuine Oakley Soft Vault, the brand's signature semi-rigid case from the American brand. It has a sporty domed shape covered in textured black woven nylon, with a shiny metal \"O\" logo on the lid and a matching molded zipper pull.",
+"Highlights:",
+"• Genuine Oakley: SKU 101-075-001, with sharp finishing from the abrasion-resistant woven fabric and firmly attached metal logo to the smooth zipper.",
+"• Ultra-light semi-rigid nylon shell: at just 58 g, the sturdy shape resists impact and helps keep frames from bending in a backpack or handbag without adding weight.",
+"• Soft black felt/velvet lining: the smooth lining cradles the frame, prevents lens scratches and holds your glasses in place on the move.",
+"• Convenient wrap-around zipper: the wide-opening zipper makes it quick and safe to put glasses in and take them out.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• SKU: 101-075-001",
+"• Outer size: 17.3 cm × 7.8 cm × 8.2 cm (173 × 78 × 82 mm)",
+"• Weight: ~58 g",
+"• Material: semi-rigid woven nylon shell, soft velvet lining",
+"• Color: Black",
+"• Compatible frames: optical frames and Oakley sunglasses with a wraparound sport or standard size (Holbrook, Frogskins, Flak, Radar, Half Jacket, Crosslink, Pitchman...)."].join("\n")},
+p5:{name:"Oakley SI Ballistic Glasses Case – Terrain Tan",bundle:"1 Oakley microbag and 1 official lens cloth",
+desc:["Keep your tactical, sports and sun glasses safe in any conditions with the genuine Oakley SI Ballistic Case in Terrain Tan. Part of Oakley's Standard Issue (SI) line, it has a firm domed shell, a handy hanging clip and an elastic strap that holds glasses in place inside.",
+"Highlights:",
+"• Genuine Oakley SI line: the practical Standard Issue design in signature Terrain Tan, with a subtly embossed \"O\" logo and solid finishing along every zipper edge.",
+"• Firm, impact-resistant shell: the semi-rigid frame reduces pressure and knocks when carried in a backpack or outdoor gear.",
+"• Soft lining with a securing strap: black felt/velvet inside prevents scratches, and an elastic strap keeps the glasses tidy when you open the lid or move.",
+"• Flexible hanging clip and strap: a sturdy polymer clip and a rear loop make it easy to attach to a backpack, gear bag or belt.",
+"Specifications:",
+"• Brand: Oakley (genuine, Standard Issue line)",
+"• Product name: Oakley SI Ballistic Case",
+"• Color: Terrain Tan (sand / tactical)",
+"• Size: 7.5\" × 8\" × 4.5\" (~19.1 cm × 20.3 cm × 11.4 cm)",
+"• Material: firm shaped outer fabric, soft inner lining, zipper and hanging clip",
+"• Compatible frames: Oakley sunglasses, optical frames and sport/tactical glasses that fit the case size."].join("\n")},
+p6:{name:"Oakley True Fishing Hard Glasses Case (100-004-276)",bundle:"1 Oakley microbag and 1 official lens cloth",
+desc:["Protect your sunglasses and sports glasses from everyday knocks with the genuine Oakley True Fishing Case in black. Its neat curved hard shell and built-in clip let you store glasses safely and carry them easily on a backpack or bag.",
+"Highlights:",
+"• Genuine Oakley: SKU 100-004-276, with the signature \"O\" logo and a secure latch.",
+"• Hard shell protection: resists impact while traveling and keeps the glasses' shape stable among luggage or outdoor gear.",
+"• Soft lining: a soft fabric interior reduces scratches on lenses and frames.",
+"• Convenient hanging clip: an integrated loop and clip attach neatly to a backpack, bag or luggage strap.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• SKU: 100-004-276",
+"• Outer size: approx. 17.8 × 8.6 × 7.1 cm (7\" × 3.4\" × 2.8\")",
+"• Inner size: approx. 15.5 × 7 cm",
+"• Color: Black"].join("\n")},
+p7:{name:"Oakley D Carabiner Keychain (FOS902371)",bundle:"",
+desc:["Elevate your everyday accessories with the genuine Oakley D Carabiner in bold Blackout (02E). It is made of ultra-light yet rigid aluminum alloy, with Oakley's signature angular D shape, OAKLEY lettering embossed along the body, and a standout gunmetal-colored gate.",
+"Highlights:",
+"• Genuine Oakley: SKU FOS902371-02E (officially distributed by Luxottica Japan), with the original brand tag and precise mechanical finishing.",
+"• Ultra-light, durable aluminum alloy: the solid aluminum body resists rust and holds up to daily use while staying light and unobtrusive.",
+"• Handy D shape with a round ring: a responsive spring gate clips quickly onto a belt loop, backpack, golf bag or accessory pouch, and a sturdy metal ring holds car and house keys.",
+"• Small accessory hole at the tail: lets you add a strap, a secondary keychain or other compact EDC items.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• Product name: Oakley D Carabiner",
+"• SKU: FOS902371",
+"• Color: 02E Blackout (black with a gunmetal gate)",
+"• Size: 9.8 cm × 5.3 cm × 1.8 cm (98 × 53 × 18 mm)",
+"• Material: 100% aluminum alloy",
+"• Usage note: for keys, hanging a backpack or bag, everyday use or golf. Not for climbing or bearing a person's weight."].join("\n")},
+p8:{name:"Oakley Eyewear Leash – Small & Large",bundle:"",
+desc:["Keep your Oakley glasses secure in any sport or outdoor activity with the genuine Oakley Eyewear Leash. It has a slim, light black cable and two soft TPE rubber ends embossed with the \"O\" logo that grip the ends of the temples without getting in the way behind your neck.",
+"Highlights:",
+"• Genuine Oakley: with the original brand tag, and two end-cap sizes to match each Oakley frame.",
+"• Elastic rubber ends that grip firmly: soft rubber hugs the temple tips, limits scratches on the frame and keeps glasses from slipping when you bend over or move hard.",
+"• Slim, light, sweat-resistant cable: standard length 18 inches (~45.7 cm), angled ends that follow the shoulders, ultra-light and unaffected by water or sweat when running, cycling, fishing or doing water sports.",
+"• Quick on and off: simply push the rubber ends onto both temple tips to secure them, and remove them when not in use.",
+"Sizes and specifications:",
+"• Brand: Oakley (genuine)",
+"• Product name: Oakley Eyewear Leash",
+"• Color: Black",
+"• Cord length: 18 inches (~45.7 cm), both sizes",
+"• Size Small (Code: 103-059-006):",
+"• End-cap size: 11.4 mm high × 16.8 mm wide",
+"• Compatible frames: most Oakley sport frames and standard/slim temples (such as Flak, Half Jacket, Radar, Fives Squared, Gibston, Crosslink...)",
+"• Size Large (Code: 103-059-004):",
+"• End-cap size: 17.1 mm high × 23.7 mm wide",
+"• Compatible frames: Oakley frames with wide/thick temple tips (such as Fuel Cell, Gascan, Batwolf, Holbrook, Frogskins, Turbine...)",
+"• Note: not suitable for ultra-thin wire metal frames."].join("\n")},
+p9:{name:"Oakley SI Notch Cap (FOS901819) – L/XL",bundle:"",
+desc:["Say goodbye to frames pressing against your head under a cap with the genuine Oakley SI Notch Cap, a combination of Oakley's Standard Issue (SI) line and patented Notch technology. Whether you train, camp, shoot sports or wear it every day, this cap always feels snug and comfortable.",
+"Highlights:",
+"• Genuine Oakley × Notch: SKU FOS901819, with a Velcro patch embroidered with the signature \"O\" logo on the front and a fine Oakley SI emblem embroidered at the back.",
+"• Exclusive Standard Notch technology: a cutout on each side of the brim removes any interference between the cap and the temples, especially for wraparound sport frames, safety glasses and wide sunglasses (such as Fuel Cell, Gascan, Batwolf, Flak 2.0, Radar EV, Latch Panel, Ballistic M Frame...).",
+"• Breathable sports polyester: 100% lightly stretchy polyester that dries quickly and wicks sweat well, comfortable even during intense activity.",
+"• Fitted shape, headphone friendly: no button on top, so you can wear it with over-ear noise-canceling or tactical headphones without pressure on the top of your head.",
+"Specifications:",
+"• Brand: Oakley (genuine, Standard Issue line in collaboration with Notch)",
+"• SKU: FOS901819",
+"• Colors: Black & Tan / Coyote",
+"• Size: L/XL only, fits head circumference 57 – 60 cm",
+"• Material: 100% polyester (lightly stretchy, quick drying, breathable)",
+"• Notch type: Standard Notch (near the crown, designed for sport and wraparound glasses)",
+"• Care: hand wash or wash gently in cold water, air dry, do not iron."].join("\n"),
+caps:["The Notch cutouts on both sides of the brim fit snugly around the temples, so glasses sit comfortably under the cap."]},
+p10:{name:"Oakley × '47 Clean Up Cap (Adjustable) – 56–62 cm",bundle:"",
+desc:["Complete your everyday look, rugged yet refined, with the genuine Oakley × '47 Clean Up, a collaboration between Oakley eyewear and the long-established cap maker '47 Brand. It uses the famous unstructured Clean Up shape in lightly washed cotton twill, soft and comfortable like a familiar favorite from the very first wear.",
+"Highlights:",
+"• Genuine Oakley × '47 Brand: with the '47 CLEAN UP ADJUSTABLE sticker on the brim and a sharp co-branded Oakley | '47 woven label inside.",
+"• Minimal design with embroidered accents: the signature Oakley \"O\" (Ellipse) logo embroidered on the front and the '47 number embroidered on the left side.",
+"• Soft washed cotton twill: thick yet breathable cotton with a subtle washed finish for a vintage look that lasts and molds to your head the more you wear it.",
+"• 6-panel unstructured shape and classic brass buckle: the unstructured crown folds easily into a pocket, and the rear strap with an antique brass slider stamped with the '47 logo adjusts the size.",
+"Specifications:",
+"• Brand: Oakley × '47 Brand (genuine)",
+"• Line: '47 Clean Up (dad cap, soft shape, curved brim)",
+"• Colors (2 options):",
+"• Charcoal (Washed Black): with bold white embroidered Oakley and '47 logos.",
+"• Khaki (Sand / Tan): with contrasting black embroidered Oakley and '47 logos.",
+"• Size: one size (one size fits most, adjustable with the brass buckle strap at the back), fits head circumference 56-62 cm",
+"• Material: cotton twill (soft washed)",
+"• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),
+caps:[]},
+p11:{name:"Oakley Pursuit Ultra Cap Running Hat (FOS901484)",bundle:"",
+desc:["Speed up on every route with the genuine Oakley Pursuit Ultra Cap, a high-performance running cap from the eyewear and sports brand Oakley. It is made of ultra-light, ultra-breathable mesh with an elastic drawcord at the back for a snug, cool and dry fit throughout your workout.",
+"Highlights:",
+"• Genuine Oakley: Pursuit Ultra Cap, SKU FOS901484, brand new, without the original tag and packaging.",
+"• Ultra-breathable mesh: lightweight mesh lets air flow constantly and keeps your head cool during intense activity.",
+"• Inner sweatband: absorbs quickly and keeps sweat from running down your face and eyes while running.",
+"• Reflective Ellipse logo: the signature Oakley \"O\" (Ellipse) logo on the front adds an accent and improves visibility in low light.",
+"• Adjustable elastic drawcord: an elastic cord with a toggle at the back adjusts the fit quickly and flexibly.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• Line: Pursuit Ultra Cap (running/sports cap)",
+"• SKU: FOS901484",
+"• Color: Black / Grey",
+"• Size: one size (the elastic drawcord at the back adjusts the fit)",
+"• Material: 100% polyester (breathable mesh)",
+"• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),caps:[]},
+p12:{name:"Oakley × '47 B1B Ellipse Snapback Hat (FOS901222) – 56–60 cm",bundle:"",
+desc:["Elevate your streetwear style with the genuine Oakley × '47 B1B Ellipse, a collaboration between Oakley eyewear and the long-established cap maker '47 Brand. It has a firm 6-panel structured shape with a flat brim and an acrylic-wool blend for a strong, upright look.",
+"Highlights:",
+"• Genuine Oakley × '47 Brand: '47 B1B Ellipse Hat, SKU FOS901222, brand new, without the original tag and packaging.",
+"• Minimal design with embroidered accents: the signature Oakley \"O\" (Ellipse) logo embroidered on the front and the '47 number embroidered on the left side.",
+"• Acrylic-wool blend: thick, durable fabric that holds its shape well in daily use.",
+"• 6-panel structured shape and flat brim: an upright, characterful crown, and a wide flat brim that shades the sun and cuts glare; the eyelets are neatly embroidered.",
+"• Snapback closure: a multi-position plastic snap at the back adjusts the size quickly and flexibly.",
+"Specifications:",
+"• Brand: Oakley × '47 Brand (genuine)",
+"• Line: '47 B1B Ellipse Hat (snapback, structured, flat brim)",
+"• SKU: FOS901222",
+"• Color: Grey (Uniform Grey), with bold white embroidered Oakley and '47 logos",
+"• Size: one size (the snap closure at the back adjusts the fit), fits head circumference 56-60 cm",
+"• Material: 85% acrylic, 15% wool",
+"• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),caps:[]},
+p13:{name:"Oakley Trucker Ellipse Cap (FOS900005-04C) – 56–60 cm",bundle:"",
+desc:["Active and breezy every day with the genuine Oakley Trucker Ellipse, a classic mesh trucker cap from the eyewear and sports brand Oakley. It has a classic 6-panel shape with a cotton front and breathable mesh back for a light, comfortable all-day feel.",
+"Highlights:",
+"• Genuine Oakley: Trucker Ellipse Hat, SKU FOS900005-04C, brand new, without the original tag and packaging.",
+"• Bold red Ellipse logo: a raised red \"O\" (Ellipse) logo on the front, in strong contrast to the black fabric.",
+"• Breathable mesh back: mesh side and rear panels let air flow and keep your head cool for outings, camping or outdoor activity.",
+"• Classic 6-panel shape and curved brim: an easy-to-style trucker look, with a curved brim that shades the sun and cuts glare.",
+"• Snapback closure: a multi-position plastic snap with a small Oakley logo tab at the back adjusts the size quickly and flexibly.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• Line: Trucker Ellipse Hat (mesh trucker cap, curved brim)",
+"• SKU: FOS900005-04C",
+"• Color: Pitch Black / Flame Red",
+"• Size: one size (the snap closure at the back adjusts the fit), fits head circumference 56-60 cm",
+"• Material: front 100% cotton, mesh back 100% polyester",
+"• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),caps:[]},
+p14:{name:"Oakley Trigger Tech Cap (FOS900898-74O)",bundle:"",
+desc:["Dry and active on every journey with the genuine Oakley Trigger Tech Cap, a performance cap from the eyewear and sports brand Oakley. It uses lightweight polyester with Hydrolix technology and perforated panels for a cool, comfortable feel when training, playing golf or out on the town.",
+"Highlights:",
+"• Genuine Oakley: Trigger Tech Cap, SKU FOS900898-74O, brand new, without the original tag and packaging.",
+"• Hydrolix technology: Oakley's moisture management system wicks sweat quickly and keeps you dry while you move.",
+"• Antimicrobial fabric: helps limit odor so the cap stays fresh all day.",
+"• Lightweight and perforated: light fabric with perforated side and rear panels lets air circulate better.",
+"• Aviator Green color and bold logo: a muted, easy-to-style Aviator Green, with the \"O\" (Ellipse) logo and OAKLEY lettering in a subtle light contrast on the front.",
+"• 6-panel shape, curved brim and snapback: a neat sporty look, with a multi-position snap at the back for a flexible fit.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• Line: Trigger Tech Cap (sports cap, curved brim)",
+"• SKU: FOS900898-74O",
+"• Color: Aviator Green",
+"• Size: one size (the snap closure at the back adjusts the fit)",
+"• Material: 100% polyester",
+"• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),caps:[]},
+p15:{name:"Palace × Oakley 6-Panel \"Night Clouds\" Hat (P27OKH002)",bundle:"",
+desc:["Make a statement with the genuine Palace × Oakley 6-Panel \"Night Clouds\", a collaboration between the London streetwear brand Palace Skateboards and the eyewear and sports brand Oakley. From the Fall/Winter 2024 collection, it stands out with a black-and-grey cloud camo pattern and a silver logo with a strong Y2K feel.",
+"Highlights:",
+"• Genuine Palace × Oakley: 6-Panel \"Night Clouds\", SKU P27OKH002, released on 15 November 2024.",
+"• Distinctive Night Clouds pattern: black and grey cloud camo patches cover the whole crown and the brim, bold yet easy to style.",
+"• Standout silver logo: the Oakley \"O\" (Ellipse) logo and PALACE lettering in silver on the front, in strong contrast to the dark fabric.",
+"• Seamless closed back: no strap and no buckle, with crisp white OAKLEY embroidery at the back.",
+"• 6-panel shape and curved brim: a classic, easy-to-wear shape, with a curved brim that shades the sun and neatly embroidered eyelets.",
+"Specifications:",
+"• Brand: Palace × Oakley (genuine)",
+"• Line: 6-Panel Hat \"Night Clouds\"",
+"• SKU: P27OKH002",
+"• Collection: Fall/Winter 2024 (FW24)",
+"• Color: Night Clouds (Black / Grey)",
+"• Size: one size (closed back, no adjustable strap)",
+"• Material: polyester",
+"• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),caps:[]},
+p16:{name:"SATISFY × Oakley AmbientWarp™ Cordura® Trail Cap (31028-91088)",bundle:"",
+desc:["Conquer every trail with the genuine SATISFY × Oakley AmbientWarp™ Cordura® Trail Cap, a collaboration between the Paris running brand SATISFY and the eyewear and sports brand Oakley. From Chapter VIII \"Equipment for Our World\", it uses AmbientWarp™ Cordura® softshell fabric from Japan, ultra-light, durable and breathable for long runs.",
+"Highlights:",
+"• Genuine SATISFY × Oakley: AmbientWarp™ Cordura® Trail Cap, SKU 31028-91088, with the SATISFY spec tag and the Cordura® label on the outside of the cap.",
+"• AmbientWarp™ Cordura® fabric: abrasion resistant, water repellent, quick drying, UV protective and 2-way stretch, suited to outdoor conditions.",
+"• Precision laser perforations: laser-cut lines run along the crown to release heat and reduce weight, a signature detail of Chapter VIII.",
+"• Reflective logo: the Oakley \"O\" (Ellipse) logo and SATISFY lettering are printed in reflective ink on the front for visibility in low light.",
+"• Short brim and bungee cord: the short brim keeps your view open and the cap light when running, and the elastic cord at the back adjusts the fit quickly.",
+"Specifications:",
+"• Brand: SATISFY × Oakley (genuine)",
+"• Line: AmbientWarp™ Cordura® Trail Cap (trail running cap)",
+"• SKU: 31028-91088",
+"• Collection: Chapter VIII – Equipment for Our World (10/2026)",
+"• Color: Falcon (Brown)",
+"• Size: one size (the bungee cord at the back adjusts the fit)",
+"• Material: main fabric 91% Cordura® nylon, 9% elastane; lining 100% nylon",
+"• Origin: Bulgaria (fabric from Japan)",
+"• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),caps:[]},
+p17:{name:"Oakley Jaylen Brown Latitude Solar Cap (FOS902422-86Q)",bundle:"",
+desc:["Ready for every journey in the sun with the genuine Oakley Jaylen Brown Latitude Solar Cap, a versatile sun-protection cap from the Signature Series Oakley created with NBA star Jaylen Brown. It uses a light UV-protective fabric with a detachable neck cover and a foldable brim, flexible from camping and hiking to city walks.",
+"Highlights:",
+"• Genuine Oakley: Jaylen Brown Latitude Solar Cap, SKU FOS902422-86Q, Limited Edition.",
+"• Jaylen Brown signature: a glossy black \"O\" (Ellipse) logo on the front and JAYLEN BROWN lettering printed on the neck cover at the back.",
+"• Detachable neck cover: shades the neck and nape, attached with hidden plastic snaps, with a drawcord at the back and a buckle under the chin; remove it and it becomes a regular cap.",
+"• Convenient 3-fold brim: the brim folds down compactly, handy for a pocket or backpack.",
+"• UV-protective (UPF) fabric and breathable mesh: a light main fabric with mesh panels releases heat well during outdoor activity.",
+"• Soft 7-panel shape, buckle and D-ring: the unstructured build is comfortable on the head, the rear buckle adjusts the size, and a D-ring makes the cap easy to hang.",
+"Specifications:",
+"• Brand: Oakley (genuine)",
+"• Line: Jaylen Brown Signature Series – Latitude Solar Cap",
+"• SKU: FOS902422-86Q",
+"• Color: Terrain (Brown)",
+"• Size: one size (the rear buckle adjusts the fit)",
+"• Material: 100% polyester",
+"• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),
+caps:[]}
+};
+
 const SUPABASE_URL="https://hxzojtaasxsteacnruec.supabase.co", SUPABASE_KEY="sb_publishable_xWD9xPmbH11M8BtbYRErvQ_tOxMJlxW";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const uploadImage=async file=>{
@@ -451,7 +800,13 @@ const uploadImage=async file=>{
 // ===== TIỆN ÍCH =====
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>n.toLocaleString("vi-VN")+"đ";
+let lang="vi"; try{ if(localStorage.getItem("bgr_lang")==="en") lang="en"; }catch(e){}
+const tx=(s,p)=>{ const r=(lang==="en"&&EN[s])||s; return p?r.replace(/\{(\w+)\}/g,(m,k)=>p[k]):r; };
+const pen=p=>(lang==="en"&&p&&PEN[p.id])||null;
+const pfull=p=>{ const e=pen(p); return e?e.name:p.name; };
+const pshort=p=>{ const e=pen(p); return e?e.name:p.name.replace(/\s*Chính Hãng\s*/gi," ").replace(/\s+/g," ").trim(); };
+const tname=n=>{ if(lang==="en"){ const p=catalog.find(x=>x.name===n); if(p&&PEN[p.id]) return PEN[p.id].name; } return n; };
+const fmt=n=>n.toLocaleString(lang==="en"?"en-US":"vi-VN")+"đ";
 const num=v=>parseInt(String(v).replace(/\D/g,""),10)||0;
 const tlv=(id,v)=>id+String(v.length).padStart(2,"0")+v;
 const crc16=str=>{ let c=0xFFFF; for(let i=0;i<str.length;i++){ c^=str.charCodeAt(i)<<8; for(let j=0;j<8;j++) c=(c&0x8000)?((c<<1)^0x1021):(c<<1); c&=0xFFFF; } return c.toString(16).toUpperCase().padStart(4,"0"); };
@@ -461,7 +816,7 @@ const makeQR=(amount,memo)=>{ try{ if(typeof qrcode!=="function") return ""; con
 const richText=t=>{ const out=[]; let ul=[]; const flush=()=>{ if(ul.length){ out.push("<ul>"+ul.join("")+"</ul>"); ul=[]; } };
   String(t||"").split("\n").forEach(l=>{ l=l.trim(); if(!l){ flush(); return; } if(/^(-|•)\s+/.test(l)) ul.push("<li>"+esc(l.replace(/^(-|•)\s+/,""))+"</li>"); else { flush(); out.push(/:$/.test(l)&&l.length<60?"<p><b>"+esc(l)+"</b></p>":"<p>"+esc(l)+"</p>"); } }); flush(); return out.join(""); };
 const slugify=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"sp";
-const tabsHtml=(P,vi)=>P.variants.map((x,i)=>`<button type="button" data-vi="${i}" aria-pressed="${i===vi}"><span>${esc(x.name)}<em>${x.remaining?"Còn "+x.remaining:"Hết hàng"}</em></span></button>`).join("");
+const tabsHtml=(P,vi)=>P.variants.map((x,i)=>`<button type="button" data-vi="${i}" aria-pressed="${i===vi}"><span>${esc(tx(x.name))}<em>${x.remaining?tx("Còn {n}",{n:x.remaining}):tx("Hết hàng")}</em></span></button>`).join("");
 
 // ===== KHÁCH HÀNG =====
 let catalog=[],P=null,vi=0,imgIdx=0,qty=1,pay="coc",cdTimer=null,cart=[],curView="home";
@@ -483,21 +838,23 @@ const renderHome=()=>{
   const cats=["Kệ trưng bày","Hộp đựng kính","Mũ","Phụ kiện"].filter(c=>list.some(p=>catOf(p)===c));
   if(cat!=="all"&&!cats.includes(cat)) cat="all";
   $("cats").hidden=cats.length<2;
-  $("cats").innerHTML=["all",...cats].map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==="all"?"Tất cả":esc(c)}</button>`).join("");
+  $("cats").innerHTML=["all",...cats].map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==="all"?tx("Tất cả"):esc(tx(c))}</button>`).join("");
   $("grid").innerHTML=list.filter(p=>cat==="all"||catOf(p)===cat).map(p=>{ const tot=p.variants.reduce((a,v)=>a+v.remaining,0); const vv=p.variants.find(v=>v.images.length);
     const img=p.images[0]||(vv&&vv.images[0])||"";
-    const badge=tot?(tot<=2?`<em class="low">Sắp hết</em>`:""):"<em>Hết hàng</em>";
-    const meta=p.variants.length>1?p.variants.length+" lựa chọn":"";
-    return `<a class="pc" href="#sp-${esc(p.slug)}"><div class="pi"><img loading="lazy" alt="" src="${img}">${badge}</div><span class="pn">${esc(p.name.replace(/\s*Chính Hãng\s*/gi," ").replace(/\s+/g," ").trim())}</span><span class="pp">${fmt(p.price)}</span><span class="pm">${meta||"&nbsp;"}</span></a>`; }).join("")||'<p class="sub">Chưa có sản phẩm.</p>';
+    const badge=tot?(tot<=2?`<em class="low">${tx("Sắp hết")}</em>`:""):"<em>"+tx("Hết hàng")+"</em>";
+    const meta=p.variants.length>1?tx("{n} lựa chọn",{n:p.variants.length}):"";
+    return `<a class="pc" href="#sp-${esc(p.slug)}"><div class="pi"><img loading="lazy" alt="" src="${img}">${badge}</div><span class="pn">${esc(pshort(p))}</span><span class="pp">${fmt(p.price)}</span><span class="pm">${meta||"&nbsp;"}</span></a>`; }).join("")||'<p class="sub">'+tx("Chưa có sản phẩm.")+'</p>';
 };
 $("cats").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; cat=b.dataset.c; renderHome(); };
+const fillProductText=()=>{ const p=P, e=pen(p);
+  $("pv-name").textContent=pfull(p); $("pv-desc").innerHTML=richText(e?e.desc:p.description);
+  $("pv-feat").innerHTML=POLICY.map(x=>"<li>"+tx(x)+"</li>").join("");
+  $("pv-usage-card").hidden=!p.usage.length;
+  $("pv-usage").innerHTML=p.usage.map((u,i)=>{ const cap=(e&&e.caps&&e.caps[i])||u.cap; return `<figure class="fig"><img alt="" loading="lazy" src="${u.src}">${cap?"<figcaption>"+esc(cap)+"</figcaption>":""}</figure>`; }).join("");
+};
 const openProduct=p=>{
   P=p; const f=p.variants.findIndex(v=>v.remaining>0); vi=f<0?0:f; imgIdx=0; qty=1; $("pv-msg").textContent="";
-  $("pv-name").textContent=p.name; $("pv-desc").innerHTML=richText(p.description);
-  $("pv-feat").innerHTML=POLICY.map(x=>"<li>"+x+"</li>").join("");
-  $("pv-usage-card").hidden=!p.usage.length;
-  $("pv-usage").innerHTML=p.usage.map(u=>`<figure class="fig"><img alt="" loading="lazy" src="${u.src}">${u.cap?"<figcaption>"+esc(u.cap)+"</figcaption>":""}</figure>`).join("");
-  show("product"); refreshProduct();
+  fillProductText(); show("product"); refreshProduct();
 };
 const refreshProduct=()=>{
   const v=P.variants[vi], rem=v.remaining, imgs=v.images.length?v.images:P.images;
@@ -505,9 +862,9 @@ const refreshProduct=()=>{
   const multi=P.variants.length>1;
   $("pv-tabs").hidden=!multi; $("pv-var2wrap").hidden=!multi;
   $("pv-tabs").innerHTML=tabsHtml(P,vi); $("pv-tabs2").innerHTML=tabsHtml(P,vi);
-  $("pv-hero").innerHTML=imgs.length?`<img class="main" alt="${esc(P.name)}" src="${imgs[imgIdx]}">`+(imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===imgIdx}" aria-label="Ảnh ${i+1}"><img alt="" src="${u}"></button>`).join("")}</div>`:""):"";
-  $("pv-price").innerHTML=`${fmt(P.price)}<small>${rem>0?(rem<=2?"Chỉ còn "+rem:"Còn "+rem):"Hết hàng"}</small>`;
-  $("pv-bundle").hidden=!P.bundle; $("pv-bundle").innerHTML=P.bundle?"<b>Đi kèm:</b> "+esc(P.bundle):"";
+  $("pv-hero").innerHTML=imgs.length?`<img class="main" alt="${esc(pfull(P))}" src="${imgs[imgIdx]}">`+(imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===imgIdx}" aria-label="${esc(tx("Ảnh {n}",{n:i+1}))}"><img alt="" src="${u}"></button>`).join("")}</div>`:""):"";
+  $("pv-price").innerHTML=`${fmt(P.price)}<small>${rem>0?(rem<=2?tx("Chỉ còn {n}",{n:rem}):tx("Còn {n}",{n:rem})):tx("Hết hàng")}</small>`;
+  const bun=pen(P)?pen(P).bundle:P.bundle; $("pv-bundle").hidden=!bun; $("pv-bundle").innerHTML=bun?"<b>"+tx("Đi kèm:")+"</b> "+esc(bun):"";
   $("pv-sold").hidden=rem>0; $("pv-add").disabled=rem<=0; $("pv-now").disabled=rem<=0;
   const maxq=Math.max(1,rem-inCartQty(P.id,v.name)); if(qty>maxq) qty=maxq;
   $("q").textContent=qty; $("sum").textContent=fmt(P.price*qty);
@@ -521,7 +878,7 @@ $("v-product").onclick=e=>{ const b=e.target.closest("button"); if(!b||!P) retur
   else if(b.id==="p"){ const v=P.variants[vi]; if(qty<v.remaining-inCartQty(P.id,v.name)){ qty++; refreshProduct(); } }
   else if(b.id==="pv-add"||b.id==="pv-now"){ const n=addCart(P.id,P.variants[vi].name,qty);
     if(b.id==="pv-now"){ go("cart"); return; }
-    $("pv-msg").textContent=n?"Đã thêm "+n+" vào giỏ hàng":"Giỏ hàng đã có tối đa số lượng còn lại"; qty=1; refreshProduct(); } };
+    $("pv-msg").textContent=n?tx("Đã thêm {n} vào giỏ hàng",{n}):tx("Giỏ hàng đã có tối đa số lượng còn lại"); qty=1; refreshProduct(); } };
 
 // --- Giỏ hàng
 const cartTotals=()=>{ let total=0,dep=0,bad=false; cart.forEach(c=>{ const p=findP(c.pid),v=p&&p.variants.find(x=>x.name===c.vn); if(!v||v.remaining<=0){ bad=true; return; } total+=p.price*c.qty; dep+=p.deposit*c.qty; }); return {total,dep,bad}; };
@@ -530,14 +887,14 @@ const renderCart=()=>{
   const rows=cart.map((c,i)=>{ const p=findP(c.pid), v=p.variants.find(x=>x.name===c.vn), rem=v.remaining;
     if(rem>0&&c.qty>rem) c.qty=rem;
     const img=v.images[0]||p.images[0]||"";
-    return `<div class="crow"><img alt="" src="${img}"><div class="ct"><b>${esc(p.name)}</b><span>${p.variants.length>1?esc(c.vn)+" · ":""}${fmt(p.price)}</span>${rem<=0?'<span class="neg">Hết hàng, vui lòng xoá khỏi giỏ</span>':`<div class="qty sm"><button type="button" data-cm="${i}">−</button><span>${c.qty}</span><button type="button" data-cp="${i}">+</button></div>`}</div><button type="button" class="mini" data-cx="${i}">Xoá</button></div>`; });
+    return `<div class="crow"><img alt="" src="${img}"><div class="ct"><b>${esc(pfull(p))}</b><span>${p.variants.length>1?esc(tx(c.vn))+" · ":""}${fmt(p.price)}</span>${rem<=0?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':`<div class="qty sm"><button type="button" data-cm="${i}">−</button><span>${c.qty}</span><button type="button" data-cp="${i}">+</button></div>`}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; });
   saveCart();
-  $("cartList").innerHTML=rows.join("")||'<p class="sub" style="padding:12px 0">Giỏ hàng đang trống. <a href="#home" style="color:var(--gold)">Xem sản phẩm</a></p>';
+  $("cartList").innerHTML=rows.join("")||'<p class="sub" style="padding:12px 0">'+tx("Giỏ hàng đang trống.")+' <a href="#home" style="color:var(--gold)">'+tx("Xem sản phẩm")+'</a></p>';
   $("cf").hidden=!cart.length;
   const {total,dep,bad}=cartTotals(), now=pay==="full"?total:dep;
   $("k-sum").textContent=fmt(total); $("k-payNow").textContent=fmt(now);
-  $("k-remain").textContent=pay==="full"?"0đ (miễn phí vận chuyển)":fmt(total-now)+" + cước 30–50k";
-  $("pays2").innerHTML=`<button type="button" data-p="coc" aria-pressed="${pay==="coc"}"><span>Đặt cọc<em>${fmt(dep)}</em></span></button><button type="button" data-p="full" aria-pressed="${pay==="full"}"><span>Thanh toán đủ<em>Miễn phí vận chuyển</em></span></button>`;
+  $("k-remain").textContent=pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(total-now)});
+  $("pays2").innerHTML=`<button type="button" data-p="coc" aria-pressed="${pay==="coc"}"><span>${tx("Đặt cọc")}<em>${fmt(dep)}</em></span></button><button type="button" data-p="full" aria-pressed="${pay==="full"}"><span>${tx("Thanh toán đủ")}<em>${tx("Miễn phí vận chuyển")}</em></span></button>`;
   $("cartSubmit").disabled=bad||!total;
 };
 $("v-cart").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
@@ -548,27 +905,31 @@ $("v-cart").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
 $("cf").onsubmit=async e=>{
   e.preventDefault();
   const n=$("k-name").value.trim(), ph=$("k-phone").value.replace(/[\s.\-]/g,""), a=$("k-addr").value.trim(); let ok=true;
-  $("ke-name").textContent=n.length<2?(ok=false,"Vui lòng nhập họ tên"):"";
-  $("ke-phone").textContent=/^(\+84|0)\d{9,10}$/.test(ph)?"":(ok=false,"Số điện thoại chưa đúng");
-  $("ke-addr").textContent=a.length<8?(ok=false,"Vui lòng nhập địa chỉ đầy đủ"):"";
+  $("ke-name").textContent=n.length<2?(ok=false,tx("Vui lòng nhập họ tên")):"";
+  $("ke-phone").textContent=/^(\+84|0)\d{9,10}$/.test(ph)?"":(ok=false,tx("Số điện thoại chưa đúng"));
+  $("ke-addr").textContent=a.length<8?(ok=false,tx("Vui lòng nhập địa chỉ đầy đủ")):"";
   if(!ok) return;
-  const btn=$("cartSubmit"); btn.disabled=true; btn.textContent="Đang gửi...";
+  const btn=$("cartSubmit"); btn.disabled=true; btn.textContent=tx("Đang gửi...");
   const r=await sb.rpc("place_order",{p_items:cart.map(c=>({product_id:c.pid,variant:c.vn,qty:c.qty})),p_pay:pay,p_name:n,p_phone:ph,p_addr:a});
-  btn.textContent="Đặt hàng và nhận mã QR";
-  if(r.error){ $("ke-addr").textContent=r.error.message.includes("sold_out")?"Rất tiếc, có sản phẩm vừa hết hoặc không đủ số lượng. Vui lòng kiểm tra lại giỏ hàng.":"Có lỗi, vui lòng thử lại."; await fetchCatalog(); renderCart(); return; }
+  btn.textContent=tx("Đặt hàng và nhận mã QR");
+  if(r.error){ $("ke-addr").textContent=r.error.message.includes("sold_out")?tx("Rất tiếc, có sản phẩm vừa hết hoặc không đủ số lượng. Vui lòng kiểm tra lại giỏ hàng."):tx("Có lỗi, vui lòng thử lại."); await fetchCatalog(); renderCart(); return; }
   cart=[]; saveCart(); $("cf").reset(); showPay(r.data); fetchCatalog();
 };
 
 // --- Thanh toán
-const showPay=o=>{
+let curOrder=null,lastTrack=null;
+const fillPay=o=>{
   $("p-code").textContent=o.code; $("p-dep").textContent=fmt(o.deposit);
-  $("p-lbl").textContent=o.pay==="full"?"Số tiền cần chuyển (thanh toán đủ)":"Số tiền đặt cọc";
-  $("p-sub").textContent=o.pay==="full"?"Quét mã QR để thanh toán đủ, được miễn phí vận chuyển.":"Quét mã QR để đặt cọc giữ đơn.";
-  $("p-rem").textContent=o.pay==="full"?"0đ (miễn phí vận chuyển)":fmt(o.total-o.deposit)+" + cước 30–50k";
-  $("p-item").innerHTML=o.items.map(i=>esc(i.product_name.replace(/ Chính Hãng.*$/,""))+(i.variant!=="Mặc định"?" · "+esc(i.variant):"")+" × "+i.qty).join("<br>"); $("p-total").textContent=fmt(o.total);
+  $("p-lbl").textContent=tx(o.pay==="full"?"Số tiền cần chuyển (thanh toán đủ)":"Số tiền đặt cọc");
+  $("p-sub").textContent=tx(o.pay==="full"?"Quét mã QR để thanh toán đủ, được miễn phí vận chuyển.":"Quét mã QR để đặt cọc giữ đơn.");
+  $("p-rem").textContent=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
+  $("p-item").innerHTML=o.items.map(i=>esc(lang==="en"?tname(i.product_name):i.product_name.replace(/ Chính Hãng.*$/,""))+(i.variant!=="Mặc định"?" · "+esc(tx(i.variant)):"")+" × "+i.qty).join("<br>"); $("p-total").textContent=fmt(o.total);
   $("p-who").textContent=o.name+" · "+o.phone; $("p-addr").textContent=o.addr;
   const q=makeQR(o.deposit,o.code);
-  $("p-qr").innerHTML=q?`<div style="text-align:center"><img alt="Mã QR chuyển khoản" src="${q}" style="width:min(300px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"><div class="sub" style="font-size:.85rem;margin:8px 0 0">${BANK.label} · ${BANK.acc} · ${BANK.name}<br>QR đã gắn sẵn số tiền và nội dung <b>${esc(o.code)}</b>. Nếu app không tự điền, vui lòng nhập tay.</div></div>`:'<div class="qr"><div class="ph">Không tạo được mã QR</div></div>';
+  $("p-qr").innerHTML=q?`<div style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(300px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"><div class="sub" style="font-size:.85rem;margin:8px 0 0">${BANK.label} · ${BANK.acc} · ${BANK.name}<br>${tx("QR đã gắn sẵn số tiền và nội dung")} <b>${esc(o.code)}</b>. ${tx("Nếu app không tự điền, vui lòng nhập tay.")}</div></div>`:`<div class="qr"><div class="ph">${tx("Không tạo được mã QR")}</div></div>`;
+};
+const showPay=o=>{
+  curOrder=o; fillPay(o);
   show("pay"); clearInterval(cdTimer); let t=PAY_SECS;
   const draw=()=>{ $("cd").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); $("cdBar").style.width=(t/PAY_SECS*100)+"%"; };
   $("cdBar").style.transition="none"; $("cdBar").style.width="100%"; draw(); setTimeout(()=>$("cdBar").style.transition="width 1s linear",50);
@@ -589,42 +950,43 @@ const route=()=>{
 // ===== TRA CỨU ĐƠN =====
 const TST={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ"};
 const normCode=c=>{ c=String(c||"").trim().toUpperCase().replace(/\s+/g,""); return /^[0-9]{6}$/.test(c)?"O"+c:c; };
-const fmtDate=d=>{ try{ return new Date(d).toLocaleDateString("vi-VN"); }catch(e){ return ""; } };
+const fmtDate=d=>{ try{ return new Date(d).toLocaleDateString(lang==="en"?"en-GB":"vi-VN"); }catch(e){ return ""; } };
 const renderTrack=o=>{
+  lastTrack=o;
   const st=o.status, idx={cho:0,coc:1,dang:2,giao:3}[st];
-  const steps=st==="huy"?`<div class="trk-cancel">Đơn đã huỷ</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((t,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${t}</span></div>`).join("")}</div>`;
-  const msg={cho:`Chưa nhận được tiền ${o.pay==="full"?"thanh toán":"đặt cọc"}. Vui lòng chuyển khoản <b>${fmt(o.deposit)}</b> và ghi đúng mã đơn <b>${esc(o.code)}</b> vào nội dung chuyển khoản.`,
-    coc:"BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.",
-    dang:"Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng.",
-    giao:"Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!",
-    huy:"Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé."}[st]||"";
-  const lines=(o.items||[]).map(i=>`<div class="row"><span>${esc(i.product_name)}<br><small>${esc(i.variant)} × ${i.qty}</small></span><b>${fmt(i.unit_price*i.qty)}</b></div>`).join("");
-  const rem=o.pay==="full"?"0đ (miễn phí vận chuyển)":fmt(o.total-o.deposit)+" + cước 30–50k";
-  let qr=""; if(st==="cho"){ const q=makeQR(o.deposit,o.code); if(q) qr=`<div class="qr" style="text-align:center"><img alt="Mã QR chuyển khoản" src="${q}" style="width:min(280px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"></div>`; }
-  $("tk-res").innerHTML=`<div class="card"><div class="row"><span>Mã đơn hàng</span><b style="color:var(--gold)">${esc(o.code)}</b></div>
-    <div class="row"><span>Ngày đặt</span><b>${fmtDate(o.created_at)}</b></div>
-    <div class="row"><span>Người nhận</span><b>${esc(o.name)}</b></div>
+  const steps=st==="huy"?`<div class="trk-cancel">${tx("Đơn đã huỷ")}</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((sx,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${tx(sx)}</span></div>`).join("")}</div>`;
+  const msg={cho:tx("Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.",{kind:tx(o.pay==="full"?"thanh toán":"đặt cọc"),amt:fmt(o.deposit),code:esc(o.code)}),
+    coc:tx("BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán."),
+    dang:tx("Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng."),
+    giao:tx("Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!"),
+    huy:tx("Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé.")}[st]||"";
+  const lines=(o.items||[]).map(i=>`<div class="row"><span>${esc(tname(i.product_name))}<br><small>${esc(tx(i.variant))} × ${i.qty}</small></span><b>${fmt(i.unit_price*i.qty)}</b></div>`).join("");
+  const rem=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
+  let qr=""; if(st==="cho"){ const q=makeQR(o.deposit,o.code); if(q) qr=`<div class="qr" style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(280px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"></div>`; }
+  $("tk-res").innerHTML=`<div class="card"><div class="row"><span>${tx("Mã đơn hàng")}</span><b style="color:var(--gold)">${esc(o.code)}</b></div>
+    <div class="row"><span>${tx("Ngày đặt")}</span><b>${fmtDate(o.created_at)}</b></div>
+    <div class="row"><span>${tx("Người nhận")}</span><b>${esc(o.name)}</b></div>
     ${steps}<div class="trk-msg ${st}">${msg}</div>${qr}
     <div style="margin-top:8px">${lines}</div>
-    <div class="row tot"><span>Tổng đơn</span><b>${fmt(o.total)}</b></div>
-    <div class="row"><span>${o.pay==="full"?"Thanh toán đủ":"Tiền đặt cọc"}</span><b>${fmt(o.deposit)}</b></div>
-    ${st==="giao"||st==="huy"?"":`<div class="row"><span>Trả khi nhận hàng</span><b>${rem}</b></div>`}
-    <a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Nhắn tin cho BGR</a></div>`;
+    <div class="row tot"><span>${tx("Tổng đơn")}</span><b>${fmt(o.total)}</b></div>
+    <div class="row"><span>${tx(o.pay==="full"?"Thanh toán đủ":"Tiền đặt cọc")}</span><b>${fmt(o.deposit)}</b></div>
+    ${st==="giao"||st==="huy"?"":`<div class="row"><span>${tx("Trả khi nhận hàng")}</span><b>${rem}</b></div>`}
+    <a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">${tx("Nhắn tin cho BGR")}</a></div>`;
 };
-const openTrack=code=>{ go("track"); setTimeout(()=>{ $("tk-code").value=code||""; $("tk-res").innerHTML=""; $("tk-err").textContent=""; },0); };
+const openTrack=code=>{ go("track"); setTimeout(()=>{ $("tk-code").value=code||""; $("tk-res").innerHTML=""; $("tk-err").textContent=""; lastTrack=null; },0); };
 $("tf").onsubmit=async e=>{
-  e.preventDefault(); $("tk-err").textContent=""; $("tk-res").innerHTML="";
+  e.preventDefault(); $("tk-err").textContent=""; $("tk-res").innerHTML=""; lastTrack=null;
   const code=normCode($("tk-code").value), phone=$("tk-phone").value.replace(/[\s.\-]/g,"");
-  if(!/^O[0-9]{6}$/.test(code)){ $("tk-err").textContent="Mã đơn gồm chữ O và 6 số, ví dụ O123456."; return; }
-  if(!/^(\+84|0)[0-9]{9,10}$/.test(phone)){ $("tk-err").textContent="Số điện thoại chưa đúng."; return; }
-  const b=$("tk-go"); b.disabled=true; b.textContent="Đang tra cứu...";
+  if(!/^O[0-9]{6}$/.test(code)){ $("tk-err").textContent=tx("Mã đơn gồm chữ O và 6 số, ví dụ O123456."); return; }
+  if(!/^(\+84|0)[0-9]{9,10}$/.test(phone)){ $("tk-err").textContent=tx("Số điện thoại chưa đúng."); return; }
+  const b=$("tk-go"); b.disabled=true; b.textContent=tx("Đang tra cứu...");
   try{
     const r=await sb.rpc("track_order",{p_code:code,p_phone:phone});
-    if(r.error) $("tk-err").textContent="Có lỗi xảy ra, bạn thử lại sau nhé.";
-    else if(!r.data) $("tk-err").textContent="Không tìm thấy đơn. Bạn kiểm tra lại mã đơn và số điện thoại đã đặt hàng.";
+    if(r.error) $("tk-err").textContent=tx("Có lỗi xảy ra, bạn thử lại sau nhé.");
+    else if(!r.data) $("tk-err").textContent=tx("Không tìm thấy đơn. Bạn kiểm tra lại mã đơn và số điện thoại đã đặt hàng.");
     else renderTrack(r.data);
-  }catch(x){ $("tk-err").textContent="Có lỗi xảy ra, bạn thử lại sau nhé."; }
-  b.disabled=false; b.textContent="Tra cứu";
+  }catch(x){ $("tk-err").textContent=tx("Có lỗi xảy ra, bạn thử lại sau nhé."); }
+  b.disabled=false; b.textContent=tx("Tra cứu");
 };
 $("trkThis").onclick=()=>openTrack($("t-code").textContent);
 window.addEventListener("hashchange",route);
@@ -771,7 +1133,29 @@ $("prodBox").onchange=async e=>{ const el=e.target; if(!el.dataset.up||!ed) retu
   for(const f of files){ try{ const u=await uploadImage(f); if(u) L.push(caps?{src:u,cap:""}:u); else bad="Không đọc được ảnh "+f.name; }catch(err){ bad="Không tải được ảnh lên: "+(err&&err.message||err); } }
   renderEditor(); if(bad) $("edErr").textContent=bad; };
 
+// ===== NGÔN NGỮ =====
+const origT=new WeakMap(), ROOTS=["topbar","ctPop","v-home","v-product","v-cart","v-pay","v-thanks","v-track"];
+const applyStatic=()=>{
+  document.documentElement.lang=lang;
+  document.title=lang==="en"?"BGR – Genuine Oakley accessories":"BGR – Phụ kiện Oakley chính hãng";
+  ROOTS.forEach(id=>{ const root=$(id); if(!root) return;
+    root.querySelectorAll("[data-h]").forEach(e=>{ if(e.dataset.vi===undefined) e.dataset.vi=e.innerHTML; e.innerHTML=lang==="en"&&HEN[e.dataset.h]?HEN[e.dataset.h]:e.dataset.vi; });
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n=>{ if(n.parentElement.closest("[data-h]")) return;
+      const raw=origT.has(n)?origT.get(n):n.nodeValue, k=raw.trim(); if(!k) return;
+      if(lang==="en"&&EN[k]){ if(!origT.has(n)) origT.set(n,raw); n.nodeValue=raw.replace(k,EN[k]); }
+      else if(origT.has(n)) n.nodeValue=origT.get(n); });
+    root.querySelectorAll("[placeholder],[aria-label]").forEach(e=>{ e._o=e._o||{}; ["placeholder","aria-label"].forEach(a=>{ if(!e.hasAttribute(a)) return; if(e._o[a]===undefined) e._o[a]=e.getAttribute(a); const v=e._o[a]; e.setAttribute(a,lang==="en"&&EN[v]?EN[v]:v); }); });
+  });
+};
+const renderLsw=()=>document.querySelectorAll("[data-lsw]").forEach(e=>{ e.innerHTML=["vi","en"].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}" aria-label="${l==="vi"?"Tiếng Việt":"English"}">${l.toUpperCase()}</button>`).join(""); });
+const setLang=l=>{ if(l===lang) return; lang=l; try{ localStorage.setItem("bgr_lang",l); }catch(e){}
+  applyStatic(); renderLsw(); $("pv-msg").textContent=""; ["ke-name","ke-phone","ke-addr","tk-err"].forEach(i=>$(i).textContent="");
+  if(curView==="home") renderHome(); else if(curView==="product"&&P){ fillProductText(); refreshProduct(); } else if(curView==="cart") renderCart();
+  else if(curView==="pay"&&curOrder) fillPay(curOrder); else if(curView==="track"&&lastTrack) renderTrack(lastTrack); };
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-l]"); if(b) setLang(b.dataset.l); });
 // ===== KHỞI ĐỘNG =====
+applyStatic(); renderLsw();
 fetchCatalog().then(route);
 </script>
 </body>
