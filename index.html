@@ -256,7 +256,24 @@ details.card{padding:4px 14px}
 .ed .chk input{width:auto}
 .row2{display:flex;gap:8px;margin-top:14px}.row2 .btn{margin-top:0}
 .tabs-note{font-size:.8rem;color:var(--mut)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Slide ảnh trang chủ + ảnh sản phẩm tự lướt */
+.hs{position:relative;margin:12px 0 0;border-radius:20px;overflow:hidden;background:var(--dark)}
+.hs-track,.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.hs-track::-webkit-scrollbar,.gal-track::-webkit-scrollbar{display:none}
+.hs-s{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:1/1;max-height:520px;overflow:hidden;color:#fff;text-decoration:none;display:block}
+.hs-s img{width:100%;height:100%;object-fit:cover;display:block}
+.hs-s.on img{animation:hskb 7s ease-out forwards}
+@keyframes hskb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hs-s .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 42px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78))}
+.hs-s .cap b{display:block;font-family:var(--fd);font-size:1.9rem;line-height:1;margin-bottom:6px}
+.hs-s .cap span{display:block;font-size:.9rem;color:#e4e4e0;margin-bottom:12px}
+.hs-s .cap i{font-style:normal;display:inline-block;background:var(--acc);color:#fff;font-weight:600;font-size:.88rem;padding:9px 16px;border-radius:999px}
+.hs-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;z-index:1}
+.hs-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s}
+.hs-dots button[aria-current="true"]{width:22px;background:#fff}
+.gal{border-radius:14px;overflow:hidden;background:var(--soft)}
+.gal-track .main{flex:0 0 100%;scroll-snap-align:start;border-radius:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hs-s.on img{animation:none}}
 
 .crow .qty{width:max-content}
 
@@ -282,6 +299,15 @@ table:has(#tb){min-width:640px}
 
 <!-- TRANG CHỦ -->
 <section id="v-home">
+  <div class="hs" id="hs" aria-roledescription="carousel" aria-label="Sản phẩm nổi bật">
+    <div class="hs-track" id="hs-track">
+      <a class="hs-s" href="#sp-ke-trung-bay-3-tang"><img src="img/ke-ungdung-1.jpg" alt="" fetchpriority="high"><div class="cap"><b>Kệ trưng bày 3 tầng</b><span>Trưng bày 3 chiếc kính, gọn và nổi bật</span><i>Xem ngay</i></div></a>
+      <a class="hs-s" href="#sp-balo-oakley-kitchen-sink-backpack-92060a"><img src="img/kitchensink-tiger-1.jpg" alt="" loading="lazy"><div class="cap"><b>Balo Kitchen Sink</b><span>Hàng mới về, 5 màu</span><i>Xem ngay</i></div></a>
+      <a class="hs-s" href="#sp-mu-luoi-trai-oakley-si-notch-cap-fos901819"><img src="img/mu-ungdung-1.jpg" alt="" loading="lazy"><div class="cap"><b>Mũ Oakley chính hãng</b><span>Nhiều mẫu, nhiều màu</span><i>Xem ngay</i></div></a>
+      <a class="hs-s" href="#sp-hop-carbon-fiber-vault-07-257"><img src="img/carbon-vault-1.jpg" alt="" loading="lazy"><div class="cap"><b>Hộp đựng kính Oakley</b><span>Bảo vệ kính khi mang đi</span><i>Xem ngay</i></div></a>
+    </div>
+    <div class="hs-dots" id="hs-dots"></div>
+  </div>
   <div class="hero2">
     <h1>Phụ kiện Oakley<br>chính hãng</h1>
     <p>Kệ trưng bày, hộp đựng kính, mũ và phụ kiện. Đặt online, thanh toán bằng mã QR.</p>
@@ -496,7 +522,8 @@ const EN={
 "Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"Delivered to your door 10–14 days after payment is confirmed.",
 "Người nhận":"Recipient","Địa chỉ":"Address","Về trang chủ":"Back to home","← Về trang chủ":"← Back to home",
 "Nhập mã đơn và số điện thoại bạn đã dùng khi đặt hàng.":"Enter the order code and the phone number you used when ordering.",
-"Tra cứu":"Look up","Tỉnh / Thành phố":"Province / City","Phường / Xã":"Ward / Commune","Số nhà, tên đường":"House number, street","Ví dụ: 12 Nguyễn Huệ":"e.g. 12 Nguyen Hue",
+"Tra cứu":"Look up","Sản phẩm nổi bật":"Featured products","Kệ trưng bày 3 tầng":"3-tier display stand","Trưng bày 3 chiếc kính, gọn và nổi bật":"Shows 3 pairs, neat and eye-catching","Xem ngay":"Shop now",
+"Balo Kitchen Sink":"Kitchen Sink backpack","Hàng mới về, 5 màu":"New arrival, 5 colours","Mũ Oakley chính hãng":"Genuine Oakley caps","Nhiều mẫu, nhiều màu":"Many styles and colours","Hộp đựng kính Oakley":"Oakley eyewear cases","Bảo vệ kính khi mang đi":"Protects your glasses on the go","Tỉnh / Thành phố":"Province / City","Phường / Xã":"Ward / Commune","Số nhà, tên đường":"House number, street","Ví dụ: 12 Nguyễn Huệ":"e.g. 12 Nguyen Hue",
 "Theo địa chỉ hành chính mới, không còn quận / huyện.":"Uses Vietnam's new address format, without districts.","Chọn tỉnh / thành phố":"Select province / city","Chọn phường / xã":"Select ward / commune",
 "Chọn tỉnh / thành phố trước":"Select a province / city first","Vui lòng chọn tỉnh / thành phố":"Please select a province / city","Vui lòng chọn phường / xã":"Please select a ward / commune","Vui lòng nhập số nhà, tên đường":"Please enter your house number and street",
 "Số nhà, đường, phường/xã, tỉnh/thành":"House no., street, ward/commune, province/city","Lưu ảnh QR vào máy":"Save QR image",
@@ -855,7 +882,7 @@ const pmin=p=>Math.min(...p.variants.map(v=>vp(p,v))), pmax=p=>Math.max(...p.var
 const inCartQty=(pid,vn)=>(cart.find(c=>c.pid===pid&&c.vn===vn)||{qty:0}).qty;
 const VIEWS=["home","product","cart","pay","thanks","track","admin"];
 const closeCt=()=>{ $("ctPop").hidden=true; $("ctBtn").setAttribute("aria-expanded","false"); };
-const show=v=>{ closeCt(); curView=v; if(v!=="pay") clearInterval(cdTimer); VIEWS.forEach(x=>$("v-"+x).hidden=x!==v); $("topbar").hidden=!["home","product","cart"].includes(v); window.scrollTo(0,0); };
+const show=v=>{ closeCt(); curView=v; if(v!=="product"){ galStop(); galKey=""; } if(v!=="pay") clearInterval(cdTimer); VIEWS.forEach(x=>$("v-"+x).hidden=x!==v); $("topbar").hidden=!["home","product","cart"].includes(v); window.scrollTo(0,0); };
 $("ctBtn").onclick=e=>{ e.stopPropagation(); const h=$("ctPop").hidden; $("ctPop").hidden=!h; $("ctBtn").setAttribute("aria-expanded",String(h)); };
 document.addEventListener("click",e=>{ if(!e.target.closest("#ctPop")&&!e.target.closest("#ctBtn")) closeCt(); });
 const go=h=>{ if(location.hash==="#"+h) route(); else location.hash=h; };
@@ -883,6 +910,31 @@ const fillProductText=()=>{ const p=P, e=pen(p);
   $("pv-usage-card").hidden=!p.usage.length;
   $("pv-usage").innerHTML=p.usage.map((u,i)=>{ const cap=(e&&e.caps&&e.caps[i])||u.cap; return `<figure class="fig"><img alt="" loading="lazy" src="${u.src}">${cap?"<figcaption>"+esc(cap)+"</figcaption>":""}</figure>`; }).join("");
 };
+// ===== SLIDE ẢNH: tự chuyển, vuốt được =====
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const slider=(track,{ms,onChange,active})=>{
+  const n=()=>track.children.length, w=()=>track.clientWidth||1;
+  let cur=0, timer=null, rest=null, st=null;
+  const idx=()=>Math.max(0,Math.min(n()-1,Math.round(track.scrollLeft/w())));
+  const go=(i,smooth=true)=>{ cur=(i+n())%n(); track.scrollTo({left:cur*w(),behavior:smooth&&!RM?"smooth":"auto"}); onChange&&onChange(cur); };
+  const tick=()=>{ if(document.hidden||(active&&!active())||n()<2) return; go(idx()+1); };
+  const start=()=>{ clearInterval(timer); if(!RM) timer=setInterval(tick,ms); };
+  const stop=()=>{ clearInterval(timer); timer=null; clearTimeout(rest); };
+  track.addEventListener("scroll",()=>{ clearTimeout(st); st=setTimeout(()=>{ const i=idx(); if(i!==cur){ cur=i; onChange&&onChange(cur); } },90); },{passive:true});
+  return {go,start,stop,pause(after){ stop(); if(after) rest=setTimeout(start,after); },get cur(){ return cur; }};
+};
+// Trang chủ: 4 ảnh, đổi mỗi 4 giây; khách chạm/vuốt thì tạm dừng 8 giây rồi chạy tiếp.
+const hsT=$("hs-track"), hsD=$("hs-dots");
+hsD.innerHTML=[...hsT.children].map((_,i)=>`<button type="button" aria-label="${esc(tx("Ảnh {n}",{n:i+1}))}"></button>`).join("");
+const hsMark=i=>{ [...hsT.children].forEach((s,j)=>s.classList.toggle("on",j===i)); [...hsD.children].forEach((b,j)=>b.setAttribute("aria-current",j===i)); };
+const HS=slider(hsT,{ms:4000,onChange:hsMark,active:()=>curView==="home"});
+hsMark(0); HS.start();
+["pointerdown","touchstart"].forEach(ev=>hsT.addEventListener(ev,()=>HS.pause(8000),{passive:true}));
+hsD.onclick=e=>{ const b=e.target.closest("button"); if(!b) return; HS.pause(8000); HS.go([...hsD.children].indexOf(b)); };
+// Trang sản phẩm: ảnh tự lướt mỗi 3 giây; khách bấm chọn ảnh hoặc vuốt ảnh thì dừng hẳn.
+let GAL=null, galKey="";
+const galMark=i=>{ imgIdx=i; document.querySelectorAll("#pv-hero .thumbs button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i)); };
+const galStop=()=>{ if(GAL) GAL.stop(); };
 const openProduct=p=>{
   P=p; const f=p.variants.findIndex(v=>v.remaining>0); vi=f<0?0:f; imgIdx=0; qty=1; $("pv-msg").textContent="";
   fillProductText(); show("product"); refreshProduct();
@@ -893,7 +945,13 @@ const refreshProduct=()=>{
   const multi=P.variants.length>1;
   $("pv-tabs").hidden=!multi; $("pv-var2wrap").hidden=!multi;
   $("pv-tabs").innerHTML=tabsHtml(P,vi); $("pv-tabs2").innerHTML=tabsHtml(P,vi);
-  $("pv-hero").innerHTML=imgs.length?`<img class="main" alt="${esc(pfull(P))}" src="${imgs[imgIdx]}">`+(imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===imgIdx}" aria-label="${esc(tx("Ảnh {n}",{n:i+1}))}"><img alt="" src="${u}"></button>`).join("")}</div>`:""):"";
+  const gk=P.id+"|"+lang+"|"+imgs.join(",");
+  if(gk!==galKey){ galKey=gk; galStop(); GAL=null;
+    $("pv-hero").innerHTML=imgs.length?`<div class="gal"><div class="gal-track" id="gal-track">${imgs.map((u,i)=>`<img class="main" alt="${esc(pfull(P))}" src="${u}"${i?' loading="lazy"':""}>`).join("")}</div></div>`+(imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===imgIdx}" aria-label="${esc(tx("Ảnh {n}",{n:i+1}))}"><img alt="" src="${u}"></button>`).join("")}</div>`:""):"";
+    const gt=$("gal-track");
+    if(gt&&imgs.length>1){ GAL=slider(gt,{ms:3000,onChange:galMark,active:()=>curView==="product"}); if(imgIdx) GAL.go(imgIdx,false); GAL.start();
+      ["pointerdown","touchstart"].forEach(ev=>gt.addEventListener(ev,galStop,{passive:true})); }
+  }
   $("pv-price").innerHTML=`${fmt(vp(P,v))}<small>${rem>0?(rem<=2?tx("Chỉ còn {n}",{n:rem}):tx("Còn {n}",{n:rem})):tx("Hết hàng")}</small>`;
   const bun=pen(P)?pen(P).bundle:P.bundle; $("pv-bundle").hidden=!bun; $("pv-bundle").innerHTML=bun?"<b>"+tx("Đi kèm:")+"</b> "+esc(bun):"";
   $("pv-sold").hidden=rem>0; $("pv-add").disabled=rem<=0; $("pv-now").disabled=rem<=0;
@@ -904,7 +962,7 @@ const addCart=(pid,vn,q)=>{ const v=findP(pid).variants.find(x=>x.name===vn), it
   const add=Math.min(q,v.remaining-(it?it.qty:0)); if(add<=0) return 0; if(it) it.qty+=add; else cart.push({pid,vn,qty:add}); saveCart(); return add; };
 $("v-product").onclick=e=>{ const b=e.target.closest("button"); if(!b||!P) return; $("pv-msg").textContent="";
   if(b.dataset.vi!==undefined){ vi=+b.dataset.vi; imgIdx=0; qty=1; refreshProduct(); }
-  else if(b.dataset.i!==undefined){ imgIdx=+b.dataset.i; refreshProduct(); }
+  else if(b.dataset.i!==undefined){ galStop(); if(GAL) GAL.go(+b.dataset.i); else galMark(+b.dataset.i); }
   else if(b.id==="m"){ if(qty>1){ qty--; refreshProduct(); } }
   else if(b.id==="p"){ const v=P.variants[vi]; if(qty<v.remaining-inCartQty(P.id,v.name)){ qty++; refreshProduct(); } }
   else if(b.id==="pv-add"||b.id==="pv-now"){ const n=addCart(P.id,P.variants[vi].name,qty);
