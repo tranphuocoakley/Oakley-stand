@@ -215,6 +215,8 @@ ul.feat li::before{content:"";position:absolute;left:3px;top:11px;width:12px;hei
 .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid currentColor}
 .t-cho{color:var(--warn)}.t-coc{color:var(--ok)}.t-dang{color:#1565C0}.t-giao{color:var(--mut)}.t-huy{color:var(--bad)}.t-het{color:var(--bad)}
 .cdbox .cdn{margin-top:8px;font-size:.78rem;opacity:.85}
+#pv-msg.bad{color:#c0392b!important}#pv-sizes.need .sl{color:#c0392b;font-weight:700}#pv-sizes.need .sizes button:not([disabled]){border-color:#c0392b}
+.cdx{background:#fff4e5;border:1px solid #f0c58a;border-radius:14px;padding:14px;margin:0 0 14px}.cdx p{margin:0 0 10px;font-size:.92rem;line-height:1.5}.cdx .btn{margin:0}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.86rem}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -399,9 +401,10 @@ table:has(#tb){min-width:640px}
 <!-- THANH TOÁN -->
 <section id="v-pay" hidden>
   <div class="lrow"><span class="lsw" data-lsw></span></div>
-  <h1>Đặt hàng thành công</h1>
+  <h1 id="p-h-ok">Đặt hàng thành công</h1><h1 id="p-h-exp" hidden>Hết thời gian giữ hàng</h1>
   <p class="sub" id="p-sub"></p>
-  <div class="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">05:00</div><div class="bar"><i id="cdBar"></i></div><div class="l cdn">Quá 5 phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.</div></div>
+  <div class="cdbox" id="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">20:00</div><div class="bar"><i id="cdBar"></i></div><div class="l cdn" id="cdn"></div></div>
+  <div class="cdx" id="cdx" hidden><p id="cdx-msg"></p><button class="btn" id="reorder" type="button">Đặt lại đơn này</button><div class="err" id="reorder-msg"></div></div>
   <div class="card">
     <div class="row"><span>Mã đơn hàng</span></div>
     <div class="code" id="p-code"></div>
@@ -513,7 +516,7 @@ table:has(#tb){min-width:640px}
 // ===== CẤU HÌNH =====
 const BANK={bin:"970423",acc:"00003928800",name:"DANG DIEM QUYNH",label:"TPBank"};
 const POLICY=["Giao tận nhà sau 10–14 ngày","Cước vận chuyển 30–50k tuỳ khu vực, thu hộ (COD)","<b>Thanh toán đủ trước: miễn phí vận chuyển</b>"];
-const PAY_SECS=5*60; // giữ mã QR 5 phút
+const HOLD_MIN=20; // dự phòng: thời gian giữ đơn thật do máy chủ trả về (hàm bgr_hold_minutes)
 
 // ===== TIẾNG ANH (EN) =====
 const EN={
@@ -573,7 +576,7 @@ const EN={
 "QR đã gắn sẵn số tiền và nội dung":"The QR already includes the amount and the memo",
 "Nếu app không tự điền, vui lòng nhập tay.":"If your app doesn't fill them in, please enter them manually.",
 "Đã đặt hàng":"Ordered","Đã nhận tiền":"Payment received","Đang giao":"On the way","Đã giao":"Delivered","Đơn đã huỷ":"Order cancelled",
-"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","Tự huỷ do quá 5 phút":"Auto-cancelled after 5 minutes","Đơn đã tự huỷ":"Order auto-cancelled","Đơn đã tự huỷ vì sau 5 phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"This order was cancelled automatically because BGR had not received payment within 5 minutes, so the item was released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Quá 5 phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.":"Unpaid orders are cancelled automatically after 5 minutes.","Giới hạn":"Limited","Bán chạy":"Best seller","Phiên bản giới hạn · Oakley × {b}":"Limited edition · Oakley × {b}","thanh toán":"payment","đặt cọc":"deposit",
+"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","Tự huỷ do quá hạn thanh toán":"Auto-cancelled (payment time ran out)","Đơn đã tự huỷ":"Order auto-cancelled","Đơn đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"This order was cancelled automatically because BGR had not received payment within {m} minutes, so the item was released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Quá {m} phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.":"Unpaid orders are cancelled automatically after {m} minutes.","Hết thời gian giữ hàng":"Hold time is over","Đặt lại đơn này":"Order these items again","Bấm \"Đặt lại đơn này\" để đặt lại các sản phẩm còn hàng.":"Tap \"Order these items again\" to re-order the items still in stock.","Đơn <b>{code}</b> đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"Order <b>{code}</b> was cancelled automatically because BGR had not received payment within {m} minutes, so the items were released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Rất tiếc, các sản phẩm trong đơn này vừa hết hàng.":"Sorry, the items in this order have just sold out.","Vui lòng chọn size":"Please choose a size","Giày dép":"Footwear","Túi & balo":"Bags & backpacks","Giới hạn":"Limited","Bán chạy":"Best seller","Phiên bản giới hạn · Oakley × {b}":"Limited edition · Oakley × {b}","thanh toán":"payment","đặt cọc":"deposit",
 "Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.":"We haven't received your {kind} yet. Please transfer <b>{amt}</b> and enter the exact order code <b>{code}</b> as the transfer memo.",
 "BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"BGR has received your payment. Your order is being prepared and will be delivered 10–14 days after payment is confirmed.",
 "Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng.":"Your order is on its way. Please have the remaining amount ready to pay on delivery.",
@@ -899,7 +902,7 @@ const richText=t=>{ const out=[]; let ul=[]; const flush=()=>{ if(ul.length){ ou
 // Hàng hợp tác với hãng khác (Palace, SATISFY...) là phiên bản giới hạn
 const COLLAB=["Palace","SATISFY"];
 // Nhãn sản phẩm: chủ shop tự chọn trong trang quản lý (cột tags)
-// "Sắp hết" không chọn tay: tự bật khi còn 2 sản phẩm trở xuống
+// "Sắp hết" không chọn tay: máy chủ (get_catalog, cờ low) bật khi còn 1–2 cái VÀ đã bán/giữ ít nhất 2/3 tổng số nhập
 const TAGS=["Bán chạy","Giới hạn","Hàng mới","Giảm giá","Đặt trước"];
 const TAGCLS={"Bán chạy":"best","Giới hạn":"ltd"};
 const tagsOf=p=>Array.isArray(p.tags)?p.tags.filter(t=>t&&String(t).trim()&&String(t).trim()!=="Sắp hết"):[];
@@ -918,12 +921,12 @@ const shoeSizes=p=>{ const set=new Set(), o=p.variants.map(sizeOf);
 const shoeHtml=(P,vi)=>{ const cur=sizeOf(P.variants[vi]), cols=shoeCols(P), shoe=cur.kind==="shoe";
   const colTabs=cols.length>1?cols.map(c=>{ const r=P.variants.filter(v=>sizeOf(v).col===c).reduce((a,v)=>a+v.remaining,0); return `<button type="button" data-col="${esc(c)}" aria-pressed="${c===cur.col}"><span>${esc(tx(c))}<em>${r?tx("Còn {n}",{n:r}):tx("Hết hàng")}</em></span></button>`; }).join(""):"";
   const sizes=shoeSizes(P).map(z=>{ const i=P.variants.findIndex(v=>{ const o=sizeOf(v); return o.col===cur.col&&o.sz===z; }), ok=i>=0&&P.variants[i].remaining>0;
-    return `<button type="button" data-sz="${ok?i:""}" aria-pressed="${i===vi&&ok}"${ok?"":" disabled"} aria-label="${shoe?"EU ":"Size "}${z}${ok?"":" – "+esc(tx("Hết hàng"))}">${z}</button>`; }).join("");
+    return `<button type="button" data-sz="${ok?i:""}" aria-pressed="${i===vi&&ok&&szPicked}"${ok?"":" disabled"} aria-label="${shoe?"EU ":"Size "}${z}${ok?"":" – "+esc(tx("Hết hàng"))}">${z}</button>`; }).join("");
   return {colTabs,sizes:`<p class="sl">${tx(shoe?"Chọn size (EU)":"Chọn size")}</p><div class="sizes">${sizes}</div>`}; };
 const tabsHtml=(P,vi)=>P.variants.map((x,i)=>`<button type="button" data-vi="${i}" aria-pressed="${i===vi}"><span>${esc(tx(x.name))}<em>${x.remaining?tx("Còn {n}",{n:x.remaining}):tx("Hết hàng")}</em></span></button>`).join("");
 
 // ===== KHÁCH HÀNG =====
-let catalog=[],P=null,vi=0,imgIdx=0,qty=1,pay="coc",cdTimer=null,cart=[],curView="home";
+let szPicked=false,catalog=[],P=null,vi=0,imgIdx=0,qty=1,pay="coc",cdTimer=null,cart=[],curView="home";
 try{ cart=JSON.parse(localStorage.getItem("bgr_cart_v1")||"[]"); if(!Array.isArray(cart)) cart=[]; }catch(e){ cart=[]; }
 const saveCart=()=>{ try{ localStorage.setItem("bgr_cart_v1",JSON.stringify(cart)); }catch(e){} $("cartN").textContent=cart.reduce((a,c)=>a+c.qty,0); };
 const findP=id=>catalog.find(x=>x.id===id);
@@ -938,10 +941,10 @@ document.addEventListener("click",e=>{ if(!e.target.closest("#ctPop")&&!e.target
 const go=h=>{ if(location.hash==="#"+h) route(); else location.hash=h; };
 const fetchCatalog=async()=>{ const r=await sb.rpc("get_catalog"); if(r.data){ catalog=r.data; if(P){ const n=findP(P.id); if(n) P=n; } if(curView==="product"&&P) refreshProduct(); if(curView==="cart") renderCart(); } };
 let cat="all";
-const catOf=p=>/^Kệ/i.test(p.name)?"Kệ trưng bày":/^Hộp/i.test(p.name)?"Hộp đựng kính":/^Mũ/i.test(p.name)?"Mũ":"Phụ kiện";
+const catOf=p=>/^Kệ/i.test(p.name)?"Kệ trưng bày":/^Hộp/i.test(p.name)?"Hộp đựng kính":/^Mũ/i.test(p.name)?"Mũ":/^(Giày|Dép)/i.test(p.name)?"Giày dép":/^(Balo|Ba lô|Túi)/i.test(p.name)?"Túi & balo":"Phụ kiện";
 const renderHome=()=>{
   const list=catalog.filter(p=>p.images.length||p.variants.some(v=>v.images.length));
-  const cats=["Kệ trưng bày","Hộp đựng kính","Mũ","Phụ kiện"].filter(c=>list.some(p=>catOf(p)===c));
+  const cats=["Kệ trưng bày","Hộp đựng kính","Mũ","Giày dép","Túi & balo","Phụ kiện"].filter(c=>list.some(p=>catOf(p)===c));
   if(cat!=="all"&&!cats.includes(cat)) cat="all";
   $("cats").hidden=cats.length<2;
   $("cats").innerHTML=["all",...cats].map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==="all"?tx("Tất cả"):esc(tx(c))}</button>`).join("");
@@ -949,7 +952,7 @@ const renderHome=()=>{
   $("grid").innerHTML=list.filter(p=>cat==="all"||catOf(p)===cat).map(p=>{ const tot=p.variants.reduce((a,v)=>a+v.remaining,0); const vv=p.variants.find(v=>v.images.length);
     const img=p.images[0]||(vv&&vv.images[0])||"";
     const tg=tagsOf(p).map(t=>`<em${TAGCLS[t]?` class="${TAGCLS[t]}"`:""}>${esc(tx(t))}</em>`);
-    if(!tot) tg.unshift("<em>"+tx("Hết hàng")+"</em>"); else if(tot<=2) tg.unshift(`<em class="low">${tx("Sắp hết")}</em>`);
+    if(!tot) tg.unshift("<em>"+tx("Hết hàng")+"</em>"); else if(p.low) tg.unshift(`<em class="low">${tx("Sắp hết")}</em>`);
     const badge=tg.length?`<span class="tags">${tg.slice(0,3).join("")}</span>`:"";
     const meta=p.variants.length>1?tx("{n} lựa chọn",{n:p.variants.length}):"";
     return `<a class="pc" href="#sp-${esc(p.slug)}"><div class="pi"><img loading="lazy" alt="" src="${img}">${badge}</div><span class="pn">${esc(pshort(p))}</span><span class="pp">${pmin(p)<pmax(p)?tx("Từ {x}",{x:fmt(pmin(p))}):fmt(pmin(p))}</span><span class="pm">${meta||"&nbsp;"}</span></a>`; }).join("")||'<p class="sub">'+tx("Chưa có sản phẩm.")+'</p>';
@@ -988,11 +991,11 @@ let GAL=null, galKey="";
 const galMark=i=>{ imgIdx=i; document.querySelectorAll("#pv-hero .thumbs button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i)); };
 const galStop=()=>{ if(GAL) GAL.stop(); };
 const openProduct=p=>{
-  P=p; const f=p.variants.findIndex(v=>v.remaining>0); vi=f<0?0:f; imgIdx=0; qty=1; $("pv-msg").textContent="";
+  P=p; const f=p.variants.findIndex(v=>v.remaining>0); vi=f<0?0:f; imgIdx=0; qty=1; szPicked=false; $("pv-msg").textContent=""; $("pv-sizes").classList.remove("need");
   fillProductText(); show("product"); refreshProduct();
 };
 const refreshProduct=()=>{
-  const v=P.variants[vi], rem=v.remaining, imgs=v.images.length?v.images:P.images;
+  const v=P.variants[vi], needSz=isShoe(P)&&!szPicked, rem=needSz?P.variants.filter(x=>sizeOf(x).col===sizeOf(v).col).reduce((a,x)=>a+x.remaining,0):v.remaining, imgs=v.images.length?v.images:P.images;
   if(imgIdx>=imgs.length) imgIdx=0;
   const multi=P.variants.length>1;
   $("pv-var2wrap").hidden=!multi; $("pv-tabs2").innerHTML=tabsHtml(P,vi);
@@ -1008,19 +1011,20 @@ const refreshProduct=()=>{
   $("pv-price").innerHTML=`${fmt(vp(P,v))}<small>${rem>0?(rem<=2?tx("Chỉ còn {n}",{n:rem}):tx("Còn {n}",{n:rem})):tx("Hết hàng")}</small>`;
   const bun=pen(P)?pen(P).bundle:P.bundle; $("pv-bundle").hidden=!bun; $("pv-bundle").innerHTML=bun?"<b>"+tx("Đi kèm:")+"</b> "+esc(bun):"";
   $("pv-sold").hidden=rem>0; $("pv-add").disabled=rem<=0; $("pv-now").disabled=rem<=0;
-  const maxq=Math.max(1,rem-inCartQty(P.id,v.name)); if(qty>maxq) qty=maxq;
+  const maxq=needSz?1:Math.max(1,rem-inCartQty(P.id,v.name)); if(qty>maxq) qty=maxq;
   $("q").textContent=qty; $("sum").textContent=fmt(vp(P,v)*qty);
 };
 const addCart=(pid,vn,q)=>{ const v=findP(pid).variants.find(x=>x.name===vn), it=cart.find(c=>c.pid===pid&&c.vn===vn);
   const add=Math.min(q,v.remaining-(it?it.qty:0)); if(add<=0) return 0; if(it) it.qty+=add; else cart.push({pid,vn,qty:add}); saveCart(); return add; };
-$("v-product").onclick=e=>{ const b=e.target.closest("button"); if(!b||!P) return; $("pv-msg").textContent="";
+$("v-product").onclick=e=>{ const b=e.target.closest("button"); if(!b||!P) return; $("pv-msg").textContent=""; $("pv-msg").classList.remove("bad");
   if(b.dataset.vi!==undefined){ vi=+b.dataset.vi; imgIdx=0; qty=1; refreshProduct(); }
-  else if(b.dataset.sz!==undefined){ if(b.dataset.sz==="") return; const n=+b.dataset.sz; if(sizeOf(P.variants[n]).col!==sizeOf(P.variants[vi]).col) imgIdx=0; vi=n; qty=1; refreshProduct(); }
+  else if(b.dataset.sz!==undefined){ if(b.dataset.sz==="") return; const n=+b.dataset.sz; if(sizeOf(P.variants[n]).col!==sizeOf(P.variants[vi]).col) imgIdx=0; vi=n; qty=1; szPicked=true; $("pv-sizes").classList.remove("need"); refreshProduct(); }
   else if(b.dataset.col!==undefined){ const c=b.dataset.col, oldSz=sizeOf(P.variants[vi]).sz, same=i=>sizeOf(P.variants[i]).col===c;
-    const idx=P.variants.map((_,i)=>i).filter(same), pick=idx.find(i=>sizeOf(P.variants[i]).sz===oldSz&&P.variants[i].remaining>0)??idx.find(i=>P.variants[i].remaining>0)??idx[0];
-    if(pick!==undefined){ vi=pick; imgIdx=0; qty=1; refreshProduct(); } }
+    const idx=P.variants.map((_,i)=>i).filter(same), keep=szPicked?idx.find(i=>sizeOf(P.variants[i]).sz===oldSz&&P.variants[i].remaining>0):undefined, pick=keep??idx.find(i=>P.variants[i].remaining>0)??idx[0];
+    if(pick!==undefined){ vi=pick; szPicked=keep!==undefined; imgIdx=0; qty=1; refreshProduct(); } }
   else if(b.dataset.i!==undefined){ galStop(); if(GAL) GAL.go(+b.dataset.i); else galMark(+b.dataset.i); }
   else if(b.id==="m"){ if(qty>1){ qty--; refreshProduct(); } }
+  else if((b.id==="p"||b.id==="pv-add"||b.id==="pv-now")&&isShoe(P)&&!szPicked){ $("pv-msg").textContent=tx("Vui lòng chọn size"); $("pv-msg").classList.add("bad"); $("pv-sizes").classList.add("need"); $("pv-sizes").scrollIntoView({behavior:"smooth",block:"center"}); }
   else if(b.id==="p"){ const v=P.variants[vi]; if(qty<v.remaining-inCartQty(P.id,v.name)){ qty++; refreshProduct(); } }
   else if(b.id==="pv-add"||b.id==="pv-now"){ const n=addCart(P.id,P.variants[vi].name,qty);
     if(b.id==="pv-now"){ go("cart"); return; }
@@ -1044,7 +1048,7 @@ const renderCart=()=>{
   const rows=cart.map((c,i)=>{ const p=findP(c.pid), v=p.variants.find(x=>x.name===c.vn), rem=v.remaining;
     if(rem>0&&c.qty>rem) c.qty=rem;
     const img=v.images[0]||p.images[0]||"";
-    return `<div class="crow"><img alt="" src="${img}"><div class="ct"><b>${esc(pfull(p))}</b><span>${p.variants.length>1?esc(tx(c.vn))+" · ":""}${fmt(vp(p,v))}</span>${rem<=0?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':`<div class="qty sm"><button type="button" data-cm="${i}">−</button><span>${c.qty}</span><button type="button" data-cp="${i}">+</button></div>`}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; });
+    return `<div class="crow"><img alt="" src="${img}"><div class="ct"><b>${esc(pfull(p))}</b><span>${c.vn!=="Mặc định"?esc(tx(c.vn))+" · ":""}${fmt(vp(p,v))}</span>${rem<=0?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':`<div class="qty sm"><button type="button" data-cm="${i}">−</button><span>${c.qty}</span><button type="button" data-cp="${i}">+</button></div>`}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; });
   saveCart();
   $("cartList").innerHTML=rows.join("")||'<p class="sub" style="padding:12px 0">'+tx("Giỏ hàng đang trống.")+' <a href="#home" style="color:var(--gold)">'+tx("Xem sản phẩm")+'</a></p>';
   $("cf").hidden=!cart.length; if(cart.length){ loadDV(); fillProv(); }
@@ -1080,9 +1084,13 @@ $("cf").onsubmit=async e=>{
 // --- Thanh toán
 let curOrder=null,lastTrack=null;
 const fillPay=o=>{
+  const exp=!!o._exp, m=o.hold_min||HOLD_MIN;
+  $("p-h-ok").hidden=exp; $("p-h-exp").hidden=!exp; $("cdbox").hidden=exp; $("cdx").hidden=!exp;
+  $("cdn").textContent=tx("Quá {m} phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.",{m});
+  $("cdx-msg").innerHTML=tx("Đơn <b>{code}</b> đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.",{code:esc(o.code),m});
   $("p-code").textContent=o.code; $("p-dep").textContent=fmt(o.deposit);
   $("p-lbl").textContent=tx(o.pay==="full"?"Số tiền cần chuyển (thanh toán đủ)":"Số tiền đặt cọc");
-  $("p-sub").textContent=tx(o.pay==="full"?"Quét mã QR để thanh toán đủ, được miễn phí vận chuyển.":"Quét mã QR để đặt cọc giữ đơn.");
+  $("p-sub").textContent=exp?tx("Bấm \"Đặt lại đơn này\" để đặt lại các sản phẩm còn hàng."):tx(o.pay==="full"?"Quét mã QR để thanh toán đủ, được miễn phí vận chuyển.":"Quét mã QR để đặt cọc giữ đơn.");
   $("p-rem").textContent=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
   $("p-item").innerHTML=o.items.map(i=>esc(lang==="en"?tname(i.product_name):i.product_name.replace(/ Chính Hãng.*$/,""))+(i.variant!=="Mặc định"?" · "+esc(tx(i.variant)):"")+" × "+i.qty).join("<br>"); $("p-total").textContent=fmt(o.total);
   $("p-who").textContent=o.name+" · "+o.phone; $("p-addr").textContent=o.addr;
@@ -1090,13 +1098,30 @@ const fillPay=o=>{
   $("p-qr").innerHTML=q?`<div style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(300px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"><div class="sub" style="font-size:.85rem;margin:8px 0 0">${BANK.label} · ${BANK.acc} · ${BANK.name}<br>${tx("QR đã gắn sẵn số tiền và nội dung")} <b>${esc(o.code)}</b>. ${tx("Nếu app không tự điền, vui lòng nhập tay.")}</div></div>`:`<div class="qr"><div class="ph">${tx("Không tạo được mã QR")}</div></div>`;
   $("p-save").innerHTML=q?`<a class="saveqr" href="${q}" download="BGR-${esc(o.code)}.gif">${tx("Lưu ảnh QR vào máy")}</a>`:"";
 };
+// Đếm ngược theo giờ máy chủ: hạn = expires_at do máy chủ trả về, bù lệch giờ điện thoại bằng server_now.
 const showPay=o=>{
-  curOrder=o; fillPay(o);
-  show("pay"); clearInterval(cdTimer); let t=PAY_SECS;
-  const draw=()=>{ $("cd").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); $("cdBar").style.width=(t/PAY_SECS*100)+"%"; };
-  $("cdBar").style.transition="none"; $("cdBar").style.width="100%"; draw(); setTimeout(()=>$("cdBar").style.transition="width 1s linear",50);
-  cdTimer=setInterval(()=>{ t--; draw(); if(t<=0){ clearInterval(cdTimer); $("t-code").textContent=o.code; show("thanks"); } },1000);
+  curOrder=o; o._exp=false; $("reorder-msg").textContent=""; fillPay(o);
+  show("pay"); clearInterval(cdTimer);
+  const total=(o.hold_min||HOLD_MIN)*60, skew=o.server_now?Date.parse(o.server_now)-Date.now():0;
+  const end=o.expires_at?Date.parse(o.expires_at):Date.now()+skew+total*1000;
+  const left=()=>Math.max(0,Math.ceil((end-(Date.now()+skew))/1000));
+  const draw=t=>{ $("cd").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); $("cdBar").style.width=Math.min(100,t/total*100)+"%"; };
+  $("cdBar").style.transition="none"; draw(left()); setTimeout(()=>$("cdBar").style.transition="width 1s linear",50);
+  cdTimer=setInterval(()=>{ const t=left(); draw(t); if(t<=0){ clearInterval(cdTimer); payEnded(o); } },1000);
 };
+// Hết giờ: hỏi máy chủ trạng thái đơn. Shop đã bấm "Đã nhận tiền" thì sang trang cảm ơn, còn lại báo hết thời gian giữ hàng.
+const payEnded=async(o,tries=0)=>{ let st=null;
+  try{ const r=await sb.rpc("track_order",{p_code:o.code,p_phone:o.phone}); if(r&&r.data) st=r.data.status; }catch(e){}
+  if(curOrder!==o||curView!=="pay") return;
+  if(st==="cho"&&tries<3){ setTimeout(()=>payEnded(o,tries+1),3000); return; }
+  if(st==="coc"||st==="dang"||st==="giao"){ $("t-code").textContent=o.code; show("thanks"); return; }
+  o._exp=true; fillPay(o); window.scrollTo(0,0); };
+$("reorder").onclick=async()=>{ const o=curOrder; if(!o) return; const b=$("reorder"); b.disabled=true;
+  await fetchCatalog(); let n=0;
+  (o.items||[]).forEach(i=>{ const p=findP(i.product_id); if(p&&p.variants.some(v=>v.name===i.variant)) n+=addCart(i.product_id,i.variant,i.qty); });
+  b.disabled=false;
+  if(!n){ $("reorder-msg").textContent=tx("Rất tiếc, các sản phẩm trong đơn này vừa hết hàng."); return; }
+  go("cart"); };
 // Lưu ảnh QR: iPhone mở bảng chia sẻ (có "Lưu hình ảnh" vào Ảnh), máy khác tải file PNG về
 const qrBlob=()=>new Promise(res=>{ const im=$("p-qr").querySelector("img"); if(!im) return res(null);
   const n=im.naturalWidth||300, c=document.createElement("canvas"); c.width=c.height=n+40; const g=c.getContext("2d");
@@ -1120,7 +1145,7 @@ const route=()=>{
 };
 
 // ===== TRA CỨU ĐƠN =====
-const TST={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ do quá 5 phút"};
+const TST={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ do quá hạn thanh toán"};
 const normCode=c=>{ c=String(c||"").trim().toUpperCase().replace(/\s+/g,""); return /^[0-9]{6}$/.test(c)?"O"+c:c; };
 const fmtDate=d=>{ try{ return new Date(d).toLocaleDateString(lang==="en"?"en-GB":"vi-VN"); }catch(e){ return ""; } };
 const renderTrack=o=>{
@@ -1132,7 +1157,7 @@ const renderTrack=o=>{
     dang:tx("Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng."),
     giao:tx("Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!"),
     huy:tx("Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé."),
-    het:tx("Đơn đã tự huỷ vì sau 5 phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.")}[st]||"";
+    het:tx("Đơn đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.",{m:o.hold_min||HOLD_MIN})}[st]||"";
   const lines=(o.items||[]).map(i=>`<div class="row"><span>${esc(tname(i.product_name))}<br><small>${esc(tx(i.variant))} × ${i.qty}</small></span><b>${fmt(i.unit_price*i.qty)}</b></div>`).join("");
   const rem=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
   let qr=""; if(st==="cho"){ const q=makeQR(o.deposit,o.code); if(q) qr=`<div class="qr" style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(280px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"></div>`; }
@@ -1166,7 +1191,7 @@ window.addEventListener("hashchange",route);
 
 // ===== ADMIN =====
 let authed=false,orders=[],products=[],costs={o:0,s:0,r:26000},sumRange="30",sumProd="all",cur="VND",ed=null;
-const STATUS={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ (quá 5 phút)"};
+const STATUS={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ (quá hạn thanh toán)"};
 const OFF=s=>s==="huy"||s==="het";
 const adminEnter=async()=>{ const s=await sb.auth.getSession(); authed=!!(s.data&&s.data.session); $("login").hidden=authed; $("panel").hidden=!authed; if(authed) loadAdmin(); };
 $("go").onclick=async()=>{ const r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}); if(r.error){ $("e-pw").textContent="Sai email hoặc mật khẩu"; return; } $("e-pw").textContent=""; adminEnter(); };
