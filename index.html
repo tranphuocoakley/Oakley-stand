@@ -87,12 +87,15 @@ button.btn-o{border:0;cursor:pointer}
 .pc img{width:100%;height:100%;object-fit:cover;display:block}
 .pc em{position:absolute;left:8px;top:8px;background:var(--dark);color:#fff;font-style:normal;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px}
 .pc em.low{background:var(--acc)}
+.pc em.ltd{left:auto;right:8px;background:#fff;color:var(--dark)}
+.ltdline{display:inline-block;margin:6px 0 0;font-size:.8rem;font-weight:700;color:var(--acc);border:1px solid currentColor;border-radius:99px;padding:3px 11px}
 .pc .pn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.82rem;font-weight:600;line-height:1.35;padding:11px 12px 0;min-height:calc(3 * 1.35em + 11px)}
 .pc .pp{display:block;font-family:var(--fd);font-weight:700;font-size:1.4rem;line-height:1;padding:8px 12px 0}
 .pc .pm{display:block;font-size:.74rem;color:var(--mut);padding:3px 12px 12px}
 .foot{margin:26px -14px -40px;padding:26px 14px calc(30px + env(safe-area-inset-bottom,0px));background:var(--dark);color:#9a9b97;text-align:center;font-size:.8rem;line-height:1.7}
 .foot b{display:block;font-family:var(--fd);font-size:1.3rem;letter-spacing:.14em;color:#fff;font-weight:700}
 .foot .sec{color:inherit;text-decoration:none;cursor:default;-webkit-tap-highlight-color:transparent}
+.foot .cr{display:block;margin-top:14px;font-size:.72rem;color:#6f706c}
 .foot .fcontact{color:#fff;display:inline-block;margin-top:6px;font-weight:600}
 
 /* ---- thẻ chung ---- */
@@ -199,7 +202,8 @@ ul.feat li::before{content:"";position:absolute;left:3px;top:11px;width:12px;hei
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .top a{color:var(--mut);font-size:.85rem;text-decoration:none}
 .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid currentColor}
-.t-cho{color:var(--warn)}.t-coc{color:var(--ok)}.t-dang{color:#1565C0}.t-giao{color:var(--mut)}.t-huy{color:var(--bad)}
+.t-cho{color:var(--warn)}.t-coc{color:var(--ok)}.t-dang{color:#1565C0}.t-giao{color:var(--mut)}.t-huy{color:var(--bad)}.t-het{color:var(--bad)}
+.cdbox .cdn{margin-top:8px;font-size:.78rem;opacity:.85}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.86rem}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -322,13 +326,14 @@ table:has(#tb){min-width:640px}
   </ul>
   <div class="cats" id="cats" role="group" aria-label="Loại sản phẩm"></div>
   <div class="grid" id="grid" aria-busy="true"><div class="pc sk"><div class="pi"></div><span class="pn"></span></div><div class="pc sk"><div class="pi"></div><span class="pn"></span></div><div class="pc sk"><div class="pi"></div><span class="pn"></span></div><div class="pc sk"><div class="pi"></div><span class="pn"></span></div></div>
-  <div class="foot" data-h="foot"><b>BGR</b>Phụ kiện Oakley <a href="#admin" class="sec" aria-label="BGR">chính hãng</a><br><a class="fcontact" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Liên hệ qua Facebook</a></div>
+  <div class="foot" data-h="foot"><b>BGR</b>Phụ kiện Oakley chính hãng<br><a class="fcontact" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Liên hệ qua Facebook</a><span class="cr"><a href="#admin" class="sec" aria-label="Bản quyền">©</a> 2026 BGR. Bảo lưu mọi quyền.</span></div>
 </section>
 
 <!-- TRANG SẢN PHẨM -->
 <section id="v-product" hidden>
   <a class="back" href="#home">← Tất cả sản phẩm</a>
   <h1 class="ptitle" id="pv-name"></h1>
+  <p class="ltdline" id="pv-ltd" hidden></p>
   <div class="card">
     <div class="opts" id="pv-tabs"></div>
     <div class="hero" id="pv-hero"></div>
@@ -381,7 +386,7 @@ table:has(#tb){min-width:640px}
   <div class="lrow"><span class="lsw" data-lsw></span></div>
   <h1>Đặt hàng thành công</h1>
   <p class="sub" id="p-sub"></p>
-  <div class="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">01:00</div><div class="bar"><i id="cdBar"></i></div></div>
+  <div class="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">05:00</div><div class="bar"><i id="cdBar"></i></div><div class="l cdn">Quá 5 phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.</div></div>
   <div class="card">
     <div class="row"><span>Mã đơn hàng</span></div>
     <div class="code" id="p-code"></div>
@@ -553,7 +558,7 @@ const EN={
 "QR đã gắn sẵn số tiền và nội dung":"The QR already includes the amount and the memo",
 "Nếu app không tự điền, vui lòng nhập tay.":"If your app doesn't fill them in, please enter them manually.",
 "Đã đặt hàng":"Ordered","Đã nhận tiền":"Payment received","Đang giao":"On the way","Đã giao":"Delivered","Đơn đã huỷ":"Order cancelled",
-"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","thanh toán":"payment","đặt cọc":"deposit",
+"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","Tự huỷ do quá 5 phút":"Auto-cancelled after 5 minutes","Đơn đã tự huỷ":"Order auto-cancelled","Đơn đã tự huỷ vì sau 5 phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"This order was cancelled automatically because BGR had not received payment within 5 minutes, so the item was released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Quá 5 phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.":"Unpaid orders are cancelled automatically after 5 minutes.","Giới hạn":"Limited","Phiên bản giới hạn · Oakley × {b}":"Limited edition · Oakley × {b}","thanh toán":"payment","đặt cọc":"deposit",
 "Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.":"We haven't received your {kind} yet. Please transfer <b>{amt}</b> and enter the exact order code <b>{code}</b> as the transfer memo.",
 "BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"BGR has received your payment. Your order is being prepared and will be delivered 10–14 days after payment is confirmed.",
 "Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng.":"Your order is on its way. Please have the remaining amount ready to pay on delivery.",
@@ -567,7 +572,7 @@ const EN={
 "Trắng (Trong suốt)":"White (Clear)","Đen (Đen nhám)":"Black (Matte)","Bạc":"Silver","Đen carbon":"Carbon black","Đen":"Black",
 "Đen (Black)":"Black","Stealth Black (Đen)":"Stealth Black","Graphite (Xám than)":"Graphite","Deep Olive (Nâu ô liu)":"Deep Olive","Tiger Camo Green (Rằn ri xanh lá)":"Tiger Camo Green","Off-Slope Camo Green (Rằn ri be xám)":"Off-Slope Camo Green","Đen / Xám (Black / Grey)":"Black / Grey","Terrain (Nâu)":"Terrain (Brown)","Night Clouds (Đen / Xám)":"Night Clouds (Black / Grey)","Falcon (Nâu)":"Falcon (Brown)","Aviator Green (Xanh Aviator)":"Aviator Green","Đen / Đỏ (Pitch Black / Flame Red)":"Pitch Black / Flame Red","Xám (Uniform Grey)":"Uniform Grey","Nâu cát (Tan)":"Tan (Sand)","Xám than (Charcoal)":"Charcoal","Be (Khaki)":"Khaki","Mặc định":"Default"
 };
-const HEN={note:"When transferring, enter <b>the exact order code</b> above as the transfer memo. The code starts with the <b>letter O</b>, not the number 0.",foot:"<b>BGR</b><a href=\"#admin\" class=\"sec\" aria-label=\"BGR\">Authentic</a> Oakley accessories<br><a class=\"fcontact\" href=\"https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr\" target=\"_blank\" rel=\"noopener noreferrer\">Contact us on Facebook</a>"};
+const HEN={note:"When transferring, enter <b>the exact order code</b> above as the transfer memo. The code starts with the <b>letter O</b>, not the number 0.",foot:"<b>BGR</b>Authentic Oakley accessories<br><a class=\"fcontact\" href=\"https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr\" target=\"_blank\" rel=\"noopener noreferrer\">Contact us on Facebook</a><span class=\"cr\"><a href=\"#admin\" class=\"sec\" aria-label=\"Copyright\">©</a> 2026 BGR. All rights reserved.</span>"};
 const PEN={
 p1:{name:"Oakley 3-Tier Sunglasses Display Stand",bundle:"",
 desc:["Elevate the display of your eyewear collection with the purpose-built Oakley 3-tier sunglasses display stand. Its modern tiered structure saves space and shows off the aerodynamic lines of every pair.",
@@ -869,6 +874,9 @@ const vietqr=(amount,memo)=>{ const a=tlv("00","A000000727")+tlv("01",tlv("00",B
 const makeQR=(amount,memo)=>{ try{ if(typeof qrcode!=="function") return ""; const q=qrcode(0,"M"); q.addData(vietqr(amount,memo)); q.make(); return q.createDataURL(8,2); }catch(e){ return ""; } };
 const richText=t=>{ const out=[]; let ul=[]; const flush=()=>{ if(ul.length){ out.push("<ul>"+ul.join("")+"</ul>"); ul=[]; } };
   String(t||"").split("\n").forEach(l=>{ l=l.trim(); if(!l){ flush(); return; } if(/^(-|•)\s+/.test(l)) ul.push("<li>"+esc(l.replace(/^(-|•)\s+/,""))+"</li>"); else { flush(); out.push(/:$/.test(l)&&l.length<60?"<p><b>"+esc(l)+"</b></p>":"<p>"+esc(l)+"</p>"); } }); flush(); return out.join(""); };
+// Hàng hợp tác với hãng khác (Palace, SATISFY...) là phiên bản giới hạn
+const COLLAB=["Palace","SATISFY"];
+const collabOf=p=>COLLAB.find(b=>new RegExp("\\b"+b+"\\b","i").test(p.name))||"";
 const slugify=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"sp";
 const tabsHtml=(P,vi)=>P.variants.map((x,i)=>`<button type="button" data-vi="${i}" aria-pressed="${i===vi}"><span>${esc(tx(x.name))}<em>${x.remaining?tx("Còn {n}",{n:x.remaining}):tx("Hết hàng")}</em></span></button>`).join("");
 
@@ -898,14 +906,14 @@ const renderHome=()=>{
   $("grid").removeAttribute("aria-busy");
   $("grid").innerHTML=list.filter(p=>cat==="all"||catOf(p)===cat).map(p=>{ const tot=p.variants.reduce((a,v)=>a+v.remaining,0); const vv=p.variants.find(v=>v.images.length);
     const img=p.images[0]||(vv&&vv.images[0])||"";
-    const badge=tot?(tot<=2?`<em class="low">${tx("Sắp hết")}</em>`:""):"<em>"+tx("Hết hàng")+"</em>";
+    const badge=(tot?(tot<=2?`<em class="low">${tx("Sắp hết")}</em>`:""):"<em>"+tx("Hết hàng")+"</em>")+(collabOf(p)?`<em class="ltd">${tx("Giới hạn")}</em>`:"");
     const meta=p.variants.length>1?tx("{n} lựa chọn",{n:p.variants.length}):"";
     return `<a class="pc" href="#sp-${esc(p.slug)}"><div class="pi"><img loading="lazy" alt="" src="${img}">${badge}</div><span class="pn">${esc(pshort(p))}</span><span class="pp">${pmin(p)<pmax(p)?tx("Từ {x}",{x:fmt(pmin(p))}):fmt(pmin(p))}</span><span class="pm">${meta||"&nbsp;"}</span></a>`; }).join("")||'<p class="sub">'+tx("Chưa có sản phẩm.")+'</p>';
 };
 $("toShop").onclick=()=>{ const c=$("cats").hidden?$("grid"):$("cats"); c.scrollIntoView({behavior:"smooth",block:"start"}); };
 $("cats").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; cat=b.dataset.c; renderHome(); };
-const fillProductText=()=>{ const p=P, e=pen(p);
-  $("pv-name").textContent=pfull(p); $("pv-desc").innerHTML=richText(e?e.desc:p.description);
+const fillProductText=()=>{ const p=P, e=pen(p), cb=collabOf(p);
+  $("pv-name").textContent=pfull(p); $("pv-ltd").hidden=!cb; $("pv-ltd").textContent=cb?tx("Phiên bản giới hạn · Oakley × {b}",{b:cb}):""; $("pv-desc").innerHTML=richText(e?e.desc:p.description);
   $("pv-feat").innerHTML=POLICY.map(x=>"<li>"+tx(x)+"</li>").join("");
   $("pv-usage-card").hidden=!p.usage.length;
   $("pv-usage").innerHTML=p.usage.map((u,i)=>{ const cap=(e&&e.caps&&e.caps[i])||u.cap; return `<figure class="fig"><img alt="" loading="lazy" src="${u.src}">${cap?"<figcaption>"+esc(cap)+"</figcaption>":""}</figure>`; }).join("");
@@ -927,7 +935,7 @@ const slider=(track,{ms,onChange,active})=>{
 const hsT=$("hs-track"), hsD=$("hs-dots");
 hsD.innerHTML=[...hsT.children].map((_,i)=>`<button type="button" aria-label="${esc(tx("Ảnh {n}",{n:i+1}))}"></button>`).join("");
 const hsMark=i=>{ [...hsT.children].forEach((s,j)=>s.classList.toggle("on",j===i)); [...hsD.children].forEach((b,j)=>b.setAttribute("aria-current",j===i)); };
-const HS=slider(hsT,{ms:4000,onChange:hsMark,active:()=>curView==="home"});
+const HS=slider(hsT,{ms:3000,onChange:hsMark,active:()=>curView==="home"});
 hsMark(0); HS.start();
 ["pointerdown","touchstart"].forEach(ev=>hsT.addEventListener(ev,()=>HS.pause(8000),{passive:true}));
 hsD.onclick=e=>{ const b=e.target.closest("button"); if(!b) return; HS.pause(8000); HS.go([...hsD.children].indexOf(b)); };
@@ -1063,18 +1071,19 @@ const route=()=>{
 };
 
 // ===== TRA CỨU ĐƠN =====
-const TST={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ"};
+const TST={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ do quá 5 phút"};
 const normCode=c=>{ c=String(c||"").trim().toUpperCase().replace(/\s+/g,""); return /^[0-9]{6}$/.test(c)?"O"+c:c; };
 const fmtDate=d=>{ try{ return new Date(d).toLocaleDateString(lang==="en"?"en-GB":"vi-VN"); }catch(e){ return ""; } };
 const renderTrack=o=>{
   lastTrack=o;
   const st=o.status, idx={cho:0,coc:1,dang:2,giao:3}[st];
-  const steps=st==="huy"?`<div class="trk-cancel">${tx("Đơn đã huỷ")}</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((sx,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${tx(sx)}</span></div>`).join("")}</div>`;
+  const steps=st==="huy"||st==="het"?`<div class="trk-cancel">${tx(st==="het"?"Đơn đã tự huỷ":"Đơn đã huỷ")}</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((sx,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${tx(sx)}</span></div>`).join("")}</div>`;
   const msg={cho:tx("Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.",{kind:tx(o.pay==="full"?"thanh toán":"đặt cọc"),amt:fmt(o.deposit),code:esc(o.code)}),
     coc:tx("BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán."),
     dang:tx("Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng."),
     giao:tx("Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!"),
-    huy:tx("Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé.")}[st]||"";
+    huy:tx("Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé."),
+    het:tx("Đơn đã tự huỷ vì sau 5 phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.")}[st]||"";
   const lines=(o.items||[]).map(i=>`<div class="row"><span>${esc(tname(i.product_name))}<br><small>${esc(tx(i.variant))} × ${i.qty}</small></span><b>${fmt(i.unit_price*i.qty)}</b></div>`).join("");
   const rem=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
   let qr=""; if(st==="cho"){ const q=makeQR(o.deposit,o.code); if(q) qr=`<div class="qr" style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(280px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"></div>`; }
@@ -1085,7 +1094,7 @@ const renderTrack=o=>{
     <div style="margin-top:8px">${lines}</div>
     <div class="row tot"><span>${tx("Tổng đơn")}</span><b>${fmt(o.total)}</b></div>
     <div class="row"><span>${tx(o.pay==="full"?"Thanh toán đủ":"Tiền đặt cọc")}</span><b>${fmt(o.deposit)}</b></div>
-    ${st==="giao"||st==="huy"?"":`<div class="row"><span>${tx("Trả khi nhận hàng")}</span><b>${rem}</b></div>`}
+    ${st==="giao"||st==="huy"||st==="het"?"":`<div class="row"><span>${tx("Trả khi nhận hàng")}</span><b>${rem}</b></div>`}
     <a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">${tx("Nhắn tin cho BGR")}</a></div>`;
 };
 const openTrack=code=>{ go("track"); setTimeout(()=>{ $("tk-code").value=code||""; $("tk-res").innerHTML=""; $("tk-err").textContent=""; lastTrack=null; },0); };
@@ -1108,7 +1117,8 @@ window.addEventListener("hashchange",route);
 
 // ===== ADMIN =====
 let authed=false,orders=[],products=[],costs={o:0,s:0,r:26000},sumRange="30",sumProd="all",cur="VND",ed=null;
-const STATUS={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ"};
+const STATUS={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ (quá 5 phút)"};
+const OFF=s=>s==="huy"||s==="het";
 const adminEnter=async()=>{ const s=await sb.auth.getSession(); authed=!!(s.data&&s.data.session); $("login").hidden=authed; $("panel").hidden=!authed; if(authed) loadAdmin(); };
 $("go").onclick=async()=>{ const r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}); if(r.error){ $("e-pw").textContent="Sai email hoặc mật khẩu"; return; } $("e-pw").textContent=""; adminEnter(); };
 $("pw").onkeydown=e=>{ if(e.key==="Enter") $("go").click(); };
@@ -1127,7 +1137,7 @@ Array.from(document.querySelectorAll("#tabs button")).forEach(b=>b.onclick=()=>{
 
 // --- Đơn hàng
 const qtyOf=o=>o.items.reduce((a,i)=>a+i.qty,0);
-const remainingOf=(p,v)=>v.stock-orders.reduce((a,o)=>a+(o.status==="huy"?0:o.items.reduce((b,i)=>b+(i.product_id===p.id&&i.variant===v.name?i.qty:0),0)),0);
+const remainingOf=(p,v)=>v.stock-orders.reduce((a,o)=>a+(OFF(o.status)?0:o.items.reduce((b,i)=>b+(i.product_id===p.id&&i.variant===v.name?i.qty:0),0)),0);
 const short=n=>n.replace(/ Chính Hãng.*$/,"").replace(/ \(mẫu\)/,"");
 function renderOrders(){
   const q=$("search").value.trim().toLowerCase();
@@ -1159,7 +1169,7 @@ const trow=c=>"<tr>"+c.map((x,i)=>"<td"+(i?' class="n"':"")+">"+x+"</td>").join(
 function fillProdSel(){ const keep=sumProd; $("prodSel").innerHTML='<option value="all">Tất cả sản phẩm</option>'+products.map(p=>`<option value="${esc(p.id)}">${esc(short(p.name))}</option>`).join(""); $("prodSel").value=products.some(p=>p.id===keep)?keep:"all"; sumProd=$("prodSel").value; }
 function renderSum(){
   if(!authed) return;
-  const L=orders.filter(inRange).filter(o=>sumProd==="all"||o.items.some(i=>i.product_id===sumProd)), A=L.filter(o=>o.status!=="huy");
+  const L=orders.filter(inRange).filter(o=>sumProd==="all"||o.items.some(i=>i.product_id===sumProd)), A=L.filter(o=>!OFF(o.status));
   const R=[]; A.forEach(o=>o.items.forEach(i=>{ if(sumProd!=="all"&&i.product_id!==sumProd) return; const rev=i.unit_price*i.qty, f=o.total?rev/o.total:0;
     R.push({o,i,rev,f,goods:(i.unit_cost||0)*i.qty,other:costs.o*i.qty,ship:o.pay==="full"?costs.s*f:0}); }));
   const prof=r=>r.rev-r.goods-r.other-r.ship;
@@ -1186,7 +1196,7 @@ $("saveCost").onclick=async()=>{ $("costMsg").textContent="Đang lưu..."; const
 $("csv").onclick=()=>{
   const L=orders.filter(inRange).filter(o=>sumProd==="all"||o.items.some(i=>i.product_id===sumProd)), q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
   const rows=[["Mã đơn","Thời gian","Tên","SĐT","Địa chỉ","Sản phẩm","Tổng số lượng","Giá trị đơn (VND)","Số tiền chuyển khoản (VND)","Hình thức","Trạng thái","Lãi ước tính (VND)"]];
-  L.forEach(o=>rows.push([o.code,new Date(o.at).toLocaleString("vi-VN"),o.name,o.phone,o.addr,o.items.map(i=>short(i.product_name)+(i.variant!=="Mặc định"?" · "+i.variant:"")+" × "+i.qty).join("; "),qtyOf(o),o.total,o.deposit,o.pay==="full"?"Trả đủ":"Đặt cọc",STATUS[o.status]||o.status,o.status==="huy"?0:profitOf(o)]));
+  L.forEach(o=>rows.push([o.code,new Date(o.at).toLocaleString("vi-VN"),o.name,o.phone,o.addr,o.items.map(i=>short(i.product_name)+(i.variant!=="Mặc định"?" · "+i.variant:"")+" × "+i.qty).join("; "),qtyOf(o),o.total,o.deposit,o.pay==="full"?"Trả đủ":"Đặt cọc",STATUS[o.status]||o.status,OFF(o.status)?0:profitOf(o)]));
   const blob=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="don-hang.csv"; document.body.appendChild(a); a.click(); a.remove(); };
 
