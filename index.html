@@ -505,7 +505,7 @@ const EN={
 "Theo dõi đơn hàng này":"Track this order",
 // --- động
 "Tất cả":"All","Kệ trưng bày":"Display stands","Hộp đựng kính":"Glasses cases","Mũ":"Caps","Phụ kiện":"Accessories",
-"Sắp hết":"Low stock","Hết hàng":"Sold out","{n} lựa chọn":"{n} options","Chưa có sản phẩm.":"No products yet.",
+"Sắp hết":"Low stock","Hết hàng":"Sold out","{n} lựa chọn":"{n} options","Từ {x}":"From {x}","Chưa có sản phẩm.":"No products yet.",
 "Còn {n}":"{n} left","Chỉ còn {n}":"Only {n} left","Đi kèm:":"Includes:","Ảnh {n}":"Photo {n}",
 "Giao tận nhà sau 10–14 ngày":"Delivered to your door in 10–14 days",
 "Cước vận chuyển 30–50k tuỳ khu vực, thu hộ (COD)":"Shipping 30–50k VND depending on area, collected on delivery (COD)",
@@ -538,7 +538,7 @@ const EN={
 "Không tìm thấy đơn. Bạn kiểm tra lại mã đơn và số điện thoại đã đặt hàng.":"Order not found. Please check the order code and the phone number you ordered with.",
 // --- tên phiên bản
 "Trắng (Trong suốt)":"White (Clear)","Đen (Đen nhám)":"Black (Matte)","Bạc":"Silver","Đen carbon":"Carbon black","Đen":"Black",
-"Đen (Black)":"Black","Đen / Xám (Black / Grey)":"Black / Grey","Terrain (Nâu)":"Terrain (Brown)","Night Clouds (Đen / Xám)":"Night Clouds (Black / Grey)","Falcon (Nâu)":"Falcon (Brown)","Aviator Green (Xanh Aviator)":"Aviator Green","Đen / Đỏ (Pitch Black / Flame Red)":"Pitch Black / Flame Red","Xám (Uniform Grey)":"Uniform Grey","Nâu cát (Tan)":"Tan (Sand)","Xám than (Charcoal)":"Charcoal","Be (Khaki)":"Khaki","Mặc định":"Default"
+"Đen (Black)":"Black","Stealth Black (Đen)":"Stealth Black","Graphite (Xám than)":"Graphite","Deep Olive (Nâu ô liu)":"Deep Olive","Tiger Camo Green (Rằn ri xanh lá)":"Tiger Camo Green","Off-Slope Camo Green (Rằn ri be xám)":"Off-Slope Camo Green","Đen / Xám (Black / Grey)":"Black / Grey","Terrain (Nâu)":"Terrain (Brown)","Night Clouds (Đen / Xám)":"Night Clouds (Black / Grey)","Falcon (Nâu)":"Falcon (Brown)","Aviator Green (Xanh Aviator)":"Aviator Green","Đen / Đỏ (Pitch Black / Flame Red)":"Pitch Black / Flame Red","Xám (Uniform Grey)":"Uniform Grey","Nâu cát (Tan)":"Tan (Sand)","Xám than (Charcoal)":"Charcoal","Be (Khaki)":"Khaki","Mặc định":"Default"
 };
 const HEN={note:"When transferring, enter <b>the exact order code</b> above as the transfer memo. The code starts with the <b>letter O</b>, not the number 0.",foot:"<b>BGR</b><a href=\"#admin\" class=\"sec\" aria-label=\"BGR\">Authentic</a> Oakley accessories<br><a class=\"fcontact\" href=\"https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr\" target=\"_blank\" rel=\"noopener noreferrer\">Contact us on Facebook</a>"};
 const PEN={
@@ -806,7 +806,9 @@ desc:["Ready for every journey in the sun with the genuine Oakley Jaylen Brown L
 "• Size: one size (the rear buckle adjusts the fit)",
 "• Material: 100% polyester",
 "• Care: gently hand wash in cold water, air dry in the shade, no strong bleach."].join("\n"),
-caps:[]}
+caps:[]},
+p18:{name:"Oakley Kitchen Sink Backpack 34L (92060A)",bundle:"",
+desc:"Ready for every journey with the genuine Oakley Kitchen Sink Backpack, an iconic tactical-style pack from the eyewear and sports brand Oakley. It holds 34L, uses abrasion-resistant nylon and sturdy hook hardware, and suits work, school, training and short trips.\nHighlights:\n• Genuine Oakley: Kitchen Sink Backpack, SKU 92060A, brand new.\n• 34L capacity: many dedicated inner and outer compartments keep your gear organized.\n• 17-inch laptop sleeve: a padded sleeve fits most 17-inch laptops, with quick side access.\n• Separate shoe compartment at the bottom: keeps shoes apart from clothes and personal items, handy for gym and sports.\n• Hard top pocket: a molded lid protects sunglasses, phones and other scratch-prone accessories.\n• Abrasion-resistant, water-shedding nylon: durable for daily use and resists light rain.\n• Comfortable and breathable: padded back panel, adjustable mesh-lined shoulder straps and a removable hip belt.\nSpecifications:\n• Brand: Oakley (genuine)\n• Line: Kitchen Sink Backpack (unisex)\n• Capacity: 34L\n• Dimensions: 51 x 36 x 20 cm (H x W x D)\n• Material: 100% nylon\n• Care: wipe with a damp cloth, air dry in the shade, no machine washing, no strong bleach.\nColors (5 options):\n• Stealth Black: 92060A-013\n• Graphite: 92060A-00N\n• Deep Olive: 92060A-7DI\n• Tiger Camo Green: 92060A-BFQ\n• Off-Slope Camo Green: 92060A-7ED",caps:[]}
 };
 
 const SUPABASE_URL="https://hxzojtaasxsteacnruec.supabase.co", SUPABASE_KEY="sb_publishable_xWD9xPmbH11M8BtbYRErvQ_tOxMJlxW";
@@ -846,6 +848,8 @@ let catalog=[],P=null,vi=0,imgIdx=0,qty=1,pay="coc",cdTimer=null,cart=[],curView
 try{ cart=JSON.parse(localStorage.getItem("bgr_cart_v1")||"[]"); if(!Array.isArray(cart)) cart=[]; }catch(e){ cart=[]; }
 const saveCart=()=>{ try{ localStorage.setItem("bgr_cart_v1",JSON.stringify(cart)); }catch(e){} $("cartN").textContent=cart.reduce((a,c)=>a+c.qty,0); };
 const findP=id=>catalog.find(x=>x.id===id);
+const vp=(p,v)=>(v&&v.price>0)?v.price:p.price, vd=(p,v)=>(v&&v.price>0)?(v.deposit>0?v.deposit:Math.round(v.price*0.4)):p.deposit;
+const pmin=p=>Math.min(...p.variants.map(v=>vp(p,v))), pmax=p=>Math.max(...p.variants.map(v=>vp(p,v)));
 const inCartQty=(pid,vn)=>(cart.find(c=>c.pid===pid&&c.vn===vn)||{qty:0}).qty;
 const VIEWS=["home","product","cart","pay","thanks","track","admin"];
 const closeCt=()=>{ $("ctPop").hidden=true; $("ctBtn").setAttribute("aria-expanded","false"); };
@@ -867,7 +871,7 @@ const renderHome=()=>{
     const img=p.images[0]||(vv&&vv.images[0])||"";
     const badge=tot?(tot<=2?`<em class="low">${tx("Sắp hết")}</em>`:""):"<em>"+tx("Hết hàng")+"</em>";
     const meta=p.variants.length>1?tx("{n} lựa chọn",{n:p.variants.length}):"";
-    return `<a class="pc" href="#sp-${esc(p.slug)}"><div class="pi"><img loading="lazy" alt="" src="${img}">${badge}</div><span class="pn">${esc(pshort(p))}</span><span class="pp">${fmt(p.price)}</span><span class="pm">${meta||"&nbsp;"}</span></a>`; }).join("")||'<p class="sub">'+tx("Chưa có sản phẩm.")+'</p>';
+    return `<a class="pc" href="#sp-${esc(p.slug)}"><div class="pi"><img loading="lazy" alt="" src="${img}">${badge}</div><span class="pn">${esc(pshort(p))}</span><span class="pp">${pmin(p)<pmax(p)?tx("Từ {x}",{x:fmt(pmin(p))}):fmt(pmin(p))}</span><span class="pm">${meta||"&nbsp;"}</span></a>`; }).join("")||'<p class="sub">'+tx("Chưa có sản phẩm.")+'</p>';
 };
 $("toShop").onclick=()=>{ const c=$("cats").hidden?$("grid"):$("cats"); c.scrollIntoView({behavior:"smooth",block:"start"}); };
 $("cats").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; cat=b.dataset.c; renderHome(); };
@@ -888,11 +892,11 @@ const refreshProduct=()=>{
   $("pv-tabs").hidden=!multi; $("pv-var2wrap").hidden=!multi;
   $("pv-tabs").innerHTML=tabsHtml(P,vi); $("pv-tabs2").innerHTML=tabsHtml(P,vi);
   $("pv-hero").innerHTML=imgs.length?`<img class="main" alt="${esc(pfull(P))}" src="${imgs[imgIdx]}">`+(imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===imgIdx}" aria-label="${esc(tx("Ảnh {n}",{n:i+1}))}"><img alt="" src="${u}"></button>`).join("")}</div>`:""):"";
-  $("pv-price").innerHTML=`${fmt(P.price)}<small>${rem>0?(rem<=2?tx("Chỉ còn {n}",{n:rem}):tx("Còn {n}",{n:rem})):tx("Hết hàng")}</small>`;
+  $("pv-price").innerHTML=`${fmt(vp(P,v))}<small>${rem>0?(rem<=2?tx("Chỉ còn {n}",{n:rem}):tx("Còn {n}",{n:rem})):tx("Hết hàng")}</small>`;
   const bun=pen(P)?pen(P).bundle:P.bundle; $("pv-bundle").hidden=!bun; $("pv-bundle").innerHTML=bun?"<b>"+tx("Đi kèm:")+"</b> "+esc(bun):"";
   $("pv-sold").hidden=rem>0; $("pv-add").disabled=rem<=0; $("pv-now").disabled=rem<=0;
   const maxq=Math.max(1,rem-inCartQty(P.id,v.name)); if(qty>maxq) qty=maxq;
-  $("q").textContent=qty; $("sum").textContent=fmt(P.price*qty);
+  $("q").textContent=qty; $("sum").textContent=fmt(vp(P,v)*qty);
 };
 const addCart=(pid,vn,q)=>{ const v=findP(pid).variants.find(x=>x.name===vn), it=cart.find(c=>c.pid===pid&&c.vn===vn);
   const add=Math.min(q,v.remaining-(it?it.qty:0)); if(add<=0) return 0; if(it) it.qty+=add; else cart.push({pid,vn,qty:add}); saveCart(); return add; };
@@ -906,7 +910,7 @@ $("v-product").onclick=e=>{ const b=e.target.closest("button"); if(!b||!P) retur
     $("pv-msg").textContent=n?tx("Đã thêm {n} vào giỏ hàng",{n}):tx("Giỏ hàng đã có tối đa số lượng còn lại"); qty=1; refreshProduct(); } };
 
 // --- Giỏ hàng
-const cartTotals=()=>{ let total=0,dep=0,bad=false; cart.forEach(c=>{ const p=findP(c.pid),v=p&&p.variants.find(x=>x.name===c.vn); if(!v||v.remaining<=0){ bad=true; return; } total+=p.price*c.qty; dep+=p.deposit*c.qty; }); return {total,dep,bad}; };
+const cartTotals=()=>{ let total=0,dep=0,bad=false; cart.forEach(c=>{ const p=findP(c.pid),v=p&&p.variants.find(x=>x.name===c.vn); if(!v||v.remaining<=0){ bad=true; return; } total+=vp(p,v)*c.qty; dep+=vd(p,v)*c.qty; }); return {total,dep,bad}; };
 // --- Địa chỉ: chọn tỉnh/thành và phường/xã (đơn vị hành chính mới, 2 cấp). Không tải được dữ liệu thì quay về ô nhập tay.
 let DV=null, dvLoad=null;
 const loadDV=()=>dvLoad||(dvLoad=Promise.resolve().then(()=>fetch("data/dvhc.json?v=1")).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
@@ -923,7 +927,7 @@ const renderCart=()=>{
   const rows=cart.map((c,i)=>{ const p=findP(c.pid), v=p.variants.find(x=>x.name===c.vn), rem=v.remaining;
     if(rem>0&&c.qty>rem) c.qty=rem;
     const img=v.images[0]||p.images[0]||"";
-    return `<div class="crow"><img alt="" src="${img}"><div class="ct"><b>${esc(pfull(p))}</b><span>${p.variants.length>1?esc(tx(c.vn))+" · ":""}${fmt(p.price)}</span>${rem<=0?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':`<div class="qty sm"><button type="button" data-cm="${i}">−</button><span>${c.qty}</span><button type="button" data-cp="${i}">+</button></div>`}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; });
+    return `<div class="crow"><img alt="" src="${img}"><div class="ct"><b>${esc(pfull(p))}</b><span>${p.variants.length>1?esc(tx(c.vn))+" · ":""}${fmt(vp(p,v))}</span>${rem<=0?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':`<div class="qty sm"><button type="button" data-cm="${i}">−</button><span>${c.qty}</span><button type="button" data-cp="${i}">+</button></div>`}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; });
   saveCart();
   $("cartList").innerHTML=rows.join("")||'<p class="sub" style="padding:12px 0">'+tx("Giỏ hàng đang trống.")+' <a href="#home" style="color:var(--gold)">'+tx("Xem sản phẩm")+'</a></p>';
   $("cf").hidden=!cart.length; if(cart.length){ loadDV(); fillProv(); }
@@ -1145,7 +1149,7 @@ function renderEditor(){
     <label class="chk"><input type="checkbox" data-f="active"${ed.active?" checked":""}> Đang bán (hiện trên trang chủ)</label>
     <h3>Ảnh chung của sản phẩm</h3>${imgList("images")}
     <h3>Phiên bản (màu, size...)</h3>
-    ${ed.variants.map((v,i)=>`<div class="vrow"><div class="grid2"><div><label>Tên phiên bản</label><input data-vf="${i}:name" value="${esc(v.name)}"></div><div><label>Tổng số lượng</label><input data-vf="${i}:stock" inputmode="numeric" value="${v.stock||""}"></div><div><label>Giá vốn (đ)</label><input data-vf="${i}:cost" inputmode="numeric" value="${v.cost||""}"></div></div>
+    ${ed.variants.map((v,i)=>`<div class="vrow"><div class="grid2"><div><label>Tên phiên bản</label><input data-vf="${i}:name" value="${esc(v.name)}"></div><div><label>Tổng số lượng</label><input data-vf="${i}:stock" inputmode="numeric" value="${v.stock||""}"></div><div><label>Giá vốn (đ)</label><input data-vf="${i}:cost" inputmode="numeric" value="${v.cost||""}"></div><div><label>Giá bán riêng (đ, để trống = giá chung)</label><input data-vf="${i}:price" inputmode="numeric" value="${v.price||""}"></div></div>
       <label style="margin-top:8px">Ảnh riêng của phiên bản này (không bắt buộc)</label>${imgList("v"+i)}${ed.variants.length>1?`<button type="button" class="mini" data-rmv="${i}" style="margin-top:6px">Xoá phiên bản</button>`:""}</div>`).join("")}
     <button type="button" class="mini ok" id="addV">+ Thêm phiên bản</button>
     <h3>Ảnh minh hoạ thêm (kèm chú thích)</h3>${imgList("usage",true)}
@@ -1171,7 +1175,7 @@ $("prodBox").onclick=async e=>{
     if(ed.name.trim().length<2) return err("Vui lòng nhập tên sản phẩm"); if(ed.price<=0) return err("Vui lòng nhập giá bán");
     ed.variants=ed.variants.filter(v=>v.name.trim()); if(!ed.variants.length) return err("Cần ít nhất 1 phiên bản (có tên)");
     if(new Set(ed.variants.map(v=>v.name.trim())).size!==ed.variants.length) return err("Tên các phiên bản không được trùng nhau");
-    ed.variants.forEach(v=>v.name=v.name.trim()); ed.name=ed.name.trim();
+    ed.variants.forEach(v=>{ v.name=v.name.trim(); if(!(v.price>0)){ delete v.price; delete v.deposit; } else { v.deposit=Math.round(v.price*0.4); } }); ed.name=ed.name.trim();
     if(!ed.slug){ let s=slugify(ed.name),n=s,k=2; while(products.some(p=>p.slug===n&&p.id!==ed.id)) n=s+"-"+k++; ed.slug=n; }
     b.disabled=true; const r=await sb.from("products").upsert(ed); if(r.error){ b.disabled=false; return err("Lỗi lưu: "+r.error.message); }
     ed=null; await loadAdmin(); await fetchCatalog(); }
