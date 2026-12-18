@@ -147,6 +147,12 @@ select.fsel:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:v
 .opts button:disabled{opacity:.5;cursor:not-allowed}
 #pv-tabs{margin:0 0 12px}
 #pv-var2wrap{display:none!important}
+#pv-sizes{margin:0 0 14px}
+#pv-sizes .sl{font-size:.82rem;font-weight:600;color:var(--mut);margin:0 0 8px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.sizes button{font:inherit;font-weight:600;font-size:.92rem;color:var(--ink);background:#fff;border:1.5px solid #C9CBCF;border-radius:10px;padding:10px 4px;cursor:pointer;min-height:44px}
+.sizes button[aria-pressed="true"]{border-color:var(--dark);box-shadow:inset 0 0 0 1px var(--dark)}
+.sizes button:disabled{color:#A9ACB2;background:#F3F4F5;border-color:#E3E4E6;text-decoration:line-through;cursor:not-allowed}
 .bundle{margin:14px 0 0;padding:11px 13px;border-left:4px solid var(--acc);border-radius:4px 10px 10px 4px;background:#FFF3EA;font-size:.9rem;color:#5b3412}
 .bundle b{color:var(--acc-d)}
 ul.feat{list-style:none;margin:14px 0 0;padding:0;font-size:.88rem;color:var(--mut)}
@@ -344,6 +350,7 @@ table:has(#tb){min-width:640px}
   <div class="pv-tags" id="pv-ltd" hidden></div>
   <div class="card">
     <div class="opts" id="pv-tabs"></div>
+    <div id="pv-sizes" hidden></div>
     <div class="hero" id="pv-hero"></div>
     <div class="price" id="pv-price"></div>
     <div class="bundle" id="pv-bundle" hidden></div>
@@ -578,7 +585,7 @@ const EN={
 "Không tìm thấy đơn. Bạn kiểm tra lại mã đơn và số điện thoại đã đặt hàng.":"Order not found. Please check the order code and the phone number you ordered with.",
 // --- tên phiên bản
 "Trắng (Trong suốt)":"White (Clear)","Đen (Đen nhám)":"Black (Matte)","Bạc":"Silver","Đen carbon":"Carbon black","Đen":"Black",
-"Đen (Black)":"Black","Stealth Black (Đen)":"Stealth Black","Graphite (Xám than)":"Graphite","Deep Olive (Nâu ô liu)":"Deep Olive","Tiger Camo Green (Rằn ri xanh lá)":"Tiger Camo Green","Off-Slope Camo Green (Rằn ri be xám)":"Off-Slope Camo Green","Đen / Xám (Black / Grey)":"Black / Grey","Terrain (Nâu)":"Terrain (Brown)","Night Clouds (Đen / Xám)":"Night Clouds (Black / Grey)","Falcon (Nâu)":"Falcon (Brown)","Aviator Green (Xanh Aviator)":"Aviator Green","Đen / Đỏ (Pitch Black / Flame Red)":"Pitch Black / Flame Red","Xám (Uniform Grey)":"Uniform Grey","Nâu cát (Tan)":"Tan (Sand)","Xám than (Charcoal)":"Charcoal","Be (Khaki)":"Khaki","Mặc định":"Default",
+"Đen (Black)":"Black","Stealth Black (Đen)":"Stealth Black","Graphite (Xám than)":"Graphite","Deep Olive (Nâu ô liu)":"Deep Olive","Tiger Camo Green (Rằn ri xanh lá)":"Tiger Camo Green","Off-Slope Camo Green (Rằn ri be xám)":"Off-Slope Camo Green","Đen / Xám (Black / Grey)":"Black / Grey","Terrain (Nâu)":"Terrain (Brown)","Night Clouds (Đen / Xám)":"Night Clouds (Black / Grey)","Falcon (Nâu)":"Falcon (Brown)","Aviator Green (Xanh Aviator)":"Aviator Green","Đen / Đỏ (Pitch Black / Flame Red)":"Pitch Black / Flame Red","Xám (Uniform Grey)":"Uniform Grey","Nâu cát (Tan)":"Tan (Sand)","Xám than (Charcoal)":"Charcoal","Be (Khaki)":"Khaki","Mặc định":"Default","Chọn size (EU)":"Choose size (EU)","Army Green (Xanh rêu)":"Army Green","Camelia Glazed":"Camelia Glazed",
 "Blackout (Đen) · EU 44":"Blackout (Black) · EU 44","Blackout (Đen)":"Blackout (Black)","Boulder Green (Xanh rêu)":"Boulder Green","Camelia Glazed · EU 42.5":"Camelia Glazed · EU 42.5","Army Green (Xanh rêu) · EU 39":"Army Green · EU 39","Army Green (Xanh rêu) · EU 40":"Army Green · EU 40","Army Green (Xanh rêu) · EU 41.5":"Army Green · EU 41.5","Army Green (Xanh rêu) · EU 42.5":"Army Green · EU 42.5","Army Green (Xanh rêu) · EU 44":"Army Green · EU 44","Army Green (Xanh rêu) · EU 45":"Army Green · EU 45","Army Green (Xanh rêu) · EU 46":"Army Green · EU 46","Army Green (Xanh rêu) · EU 48":"Army Green · EU 48"
 };
 const HEN={note:"When transferring, enter <b>the exact order code</b> above as the transfer memo. The code starts with the <b>letter O</b>, not the number 0.",foot:"<b>BGR</b>Authentic Oakley accessories<br><a class=\"fcontact\" href=\"https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr\" target=\"_blank\" rel=\"noopener noreferrer\">Contact us on Facebook</a><span class=\"cr\"><a href=\"#admin\" class=\"sec\" aria-label=\"Copyright\">©</a> 2026 BGR. All rights reserved.</span>"};
@@ -898,6 +905,17 @@ const TAGCLS={"Bán chạy":"best","Giới hạn":"ltd"};
 const tagsOf=p=>Array.isArray(p.tags)?p.tags.filter(t=>t&&String(t).trim()&&String(t).trim()!=="Sắp hết"):[];
 const collabOf=p=>COLLAB.find(b=>new RegExp("\\b"+b+"\\b","i").test(p.name))||"";
 const slugify=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"sp";
+// Giày dép: tên phiên bản dạng "Màu · EU 42.5" (hoặc "EU 42.5") thì hiện ô chọn màu + ô chọn size.
+const SIZE_RE=/^(.*?)\s*·?\s*EU\s*(\d+(?:\.\d+)?)$/;
+const sizeOf=v=>{ const m=SIZE_RE.exec(v.name); return m?{col:m[1].replace(/[\s·]+$/,"").trim(),sz:m[2]}:null; };
+const isShoe=p=>p.variants.length>0&&p.variants.every(v=>sizeOf(v));
+const shoeCols=p=>[...new Set(p.variants.map(v=>sizeOf(v).col))];
+const shoeSizes=p=>{ const set=new Set(); for(let n=36;n<=46;n++) set.add(String(n)); p.variants.forEach(v=>set.add(sizeOf(v).sz)); return [...set].sort((a,b)=>parseFloat(a)-parseFloat(b)); };
+const shoeHtml=(P,vi)=>{ const cur=sizeOf(P.variants[vi]), cols=shoeCols(P);
+  const colTabs=cols.length>1?cols.map(c=>{ const r=P.variants.filter(v=>sizeOf(v).col===c).reduce((a,v)=>a+v.remaining,0); return `<button type="button" data-col="${esc(c)}" aria-pressed="${c===cur.col}"><span>${esc(tx(c))}<em>${r?tx("Còn {n}",{n:r}):tx("Hết hàng")}</em></span></button>`; }).join(""):"";
+  const sizes=shoeSizes(P).map(z=>{ const i=P.variants.findIndex(v=>{ const o=sizeOf(v); return o.col===cur.col&&o.sz===z; }), ok=i>=0&&P.variants[i].remaining>0;
+    return `<button type="button" data-sz="${ok?i:""}" aria-pressed="${i===vi&&ok}"${ok?"":" disabled"} aria-label="EU ${z}${ok?"":" – "+esc(tx("Hết hàng"))}">${z}</button>`; }).join("");
+  return {colTabs,sizes:`<p class="sl">${tx("Chọn size (EU)")}</p><div class="sizes">${sizes}</div>`}; };
 const tabsHtml=(P,vi)=>P.variants.map((x,i)=>`<button type="button" data-vi="${i}" aria-pressed="${i===vi}"><span>${esc(tx(x.name))}<em>${x.remaining?tx("Còn {n}",{n:x.remaining}):tx("Hết hàng")}</em></span></button>`).join("");
 
 // ===== KHÁCH HÀNG =====
@@ -973,8 +991,9 @@ const refreshProduct=()=>{
   const v=P.variants[vi], rem=v.remaining, imgs=v.images.length?v.images:P.images;
   if(imgIdx>=imgs.length) imgIdx=0;
   const multi=P.variants.length>1;
-  $("pv-tabs").hidden=!multi; $("pv-var2wrap").hidden=!multi;
-  $("pv-tabs").innerHTML=tabsHtml(P,vi); $("pv-tabs2").innerHTML=tabsHtml(P,vi);
+  $("pv-var2wrap").hidden=!multi; $("pv-tabs2").innerHTML=tabsHtml(P,vi);
+  if(isShoe(P)){ const h=shoeHtml(P,vi); $("pv-tabs").hidden=!h.colTabs; $("pv-tabs").innerHTML=h.colTabs; $("pv-sizes").hidden=false; $("pv-sizes").innerHTML=h.sizes; }
+  else { $("pv-sizes").hidden=true; $("pv-sizes").innerHTML=""; $("pv-tabs").hidden=!multi; $("pv-tabs").innerHTML=tabsHtml(P,vi); }
   const gk=P.id+"|"+lang+"|"+imgs.join(",");
   if(gk!==galKey){ galKey=gk; galStop(); GAL=null;
     $("pv-hero").innerHTML=imgs.length?`<div class="gal"><div class="gal-track" id="gal-track">${imgs.map((u,i)=>`<img class="main" alt="${esc(pfull(P))}" src="${u}"${i?' loading="lazy"':""}>`).join("")}</div></div>`+(imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===imgIdx}" aria-label="${esc(tx("Ảnh {n}",{n:i+1}))}"><img alt="" src="${u}"></button>`).join("")}</div>`:""):"";
@@ -992,6 +1011,10 @@ const addCart=(pid,vn,q)=>{ const v=findP(pid).variants.find(x=>x.name===vn), it
   const add=Math.min(q,v.remaining-(it?it.qty:0)); if(add<=0) return 0; if(it) it.qty+=add; else cart.push({pid,vn,qty:add}); saveCart(); return add; };
 $("v-product").onclick=e=>{ const b=e.target.closest("button"); if(!b||!P) return; $("pv-msg").textContent="";
   if(b.dataset.vi!==undefined){ vi=+b.dataset.vi; imgIdx=0; qty=1; refreshProduct(); }
+  else if(b.dataset.sz!==undefined){ if(b.dataset.sz==="") return; const n=+b.dataset.sz; if(sizeOf(P.variants[n]).col!==sizeOf(P.variants[vi]).col) imgIdx=0; vi=n; qty=1; refreshProduct(); }
+  else if(b.dataset.col!==undefined){ const c=b.dataset.col, oldSz=sizeOf(P.variants[vi]).sz, same=i=>sizeOf(P.variants[i]).col===c;
+    const idx=P.variants.map((_,i)=>i).filter(same), pick=idx.find(i=>sizeOf(P.variants[i]).sz===oldSz&&P.variants[i].remaining>0)??idx.find(i=>P.variants[i].remaining>0)??idx[0];
+    if(pick!==undefined){ vi=pick; imgIdx=0; qty=1; refreshProduct(); } }
   else if(b.dataset.i!==undefined){ galStop(); if(GAL) GAL.go(+b.dataset.i); else galMark(+b.dataset.i); }
   else if(b.id==="m"){ if(qty>1){ qty--; refreshProduct(); } }
   else if(b.id==="p"){ const v=P.variants[vi]; if(qty<v.remaining-inCartQty(P.id,v.name)){ qty++; refreshProduct(); } }
