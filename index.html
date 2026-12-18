@@ -88,6 +88,7 @@ button.btn-o{border:0;cursor:pointer}
 .pc em{position:absolute;left:8px;top:8px;background:var(--dark);color:#fff;font-style:normal;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px}
 .pc em.low{background:var(--acc)}
 .pc em.ltd{left:auto;right:8px;background:#fff;color:var(--dark)}
+.pc em.best{background:var(--acc);color:#fff}
 .ltdline{display:inline-block;margin:6px 0 0;font-size:.8rem;font-weight:700;color:var(--acc);border:1px solid currentColor;border-radius:99px;padding:3px 11px}
 .pc .pn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.82rem;font-weight:600;line-height:1.35;padding:11px 12px 0;min-height:calc(3 * 1.35em + 11px)}
 .pc .pp{display:block;font-family:var(--fd);font-weight:700;font-size:1.4rem;line-height:1;padding:8px 12px 0}
@@ -558,7 +559,7 @@ const EN={
 "QR đã gắn sẵn số tiền và nội dung":"The QR already includes the amount and the memo",
 "Nếu app không tự điền, vui lòng nhập tay.":"If your app doesn't fill them in, please enter them manually.",
 "Đã đặt hàng":"Ordered","Đã nhận tiền":"Payment received","Đang giao":"On the way","Đã giao":"Delivered","Đơn đã huỷ":"Order cancelled",
-"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","Tự huỷ do quá 5 phút":"Auto-cancelled after 5 minutes","Đơn đã tự huỷ":"Order auto-cancelled","Đơn đã tự huỷ vì sau 5 phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"This order was cancelled automatically because BGR had not received payment within 5 minutes, so the item was released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Quá 5 phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.":"Unpaid orders are cancelled automatically after 5 minutes.","Giới hạn":"Limited","Phiên bản giới hạn · Oakley × {b}":"Limited edition · Oakley × {b}","thanh toán":"payment","đặt cọc":"deposit",
+"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","Tự huỷ do quá 5 phút":"Auto-cancelled after 5 minutes","Đơn đã tự huỷ":"Order auto-cancelled","Đơn đã tự huỷ vì sau 5 phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"This order was cancelled automatically because BGR had not received payment within 5 minutes, so the item was released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Quá 5 phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.":"Unpaid orders are cancelled automatically after 5 minutes.","Giới hạn":"Limited","Bán chạy":"Best seller","Phiên bản giới hạn · Oakley × {b}":"Limited edition · Oakley × {b}","thanh toán":"payment","đặt cọc":"deposit",
 "Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.":"We haven't received your {kind} yet. Please transfer <b>{amt}</b> and enter the exact order code <b>{code}</b> as the transfer memo.",
 "BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"BGR has received your payment. Your order is being prepared and will be delivered 10–14 days after payment is confirmed.",
 "Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng.":"Your order is on its way. Please have the remaining amount ready to pay on delivery.",
@@ -876,6 +877,9 @@ const richText=t=>{ const out=[]; let ul=[]; const flush=()=>{ if(ul.length){ ou
   String(t||"").split("\n").forEach(l=>{ l=l.trim(); if(!l){ flush(); return; } if(/^(-|•)\s+/.test(l)) ul.push("<li>"+esc(l.replace(/^(-|•)\s+/,""))+"</li>"); else { flush(); out.push(/:$/.test(l)&&l.length<60?"<p><b>"+esc(l)+"</b></p>":"<p>"+esc(l)+"</p>"); } }); flush(); return out.join(""); };
 // Hàng hợp tác với hãng khác (Palace, SATISFY...) là phiên bản giới hạn
 const COLLAB=["Palace","SATISFY"];
+// Sản phẩm bán chạy (theo slug)
+const BEST=["hop-metal-vault-07-255","ke-trung-bay-3-tang"];
+const bestOf=p=>BEST.includes(p.slug);
 const collabOf=p=>COLLAB.find(b=>new RegExp("\\b"+b+"\\b","i").test(p.name))||"";
 const slugify=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"sp";
 const tabsHtml=(P,vi)=>P.variants.map((x,i)=>`<button type="button" data-vi="${i}" aria-pressed="${i===vi}"><span>${esc(tx(x.name))}<em>${x.remaining?tx("Còn {n}",{n:x.remaining}):tx("Hết hàng")}</em></span></button>`).join("");
@@ -906,14 +910,14 @@ const renderHome=()=>{
   $("grid").removeAttribute("aria-busy");
   $("grid").innerHTML=list.filter(p=>cat==="all"||catOf(p)===cat).map(p=>{ const tot=p.variants.reduce((a,v)=>a+v.remaining,0); const vv=p.variants.find(v=>v.images.length);
     const img=p.images[0]||(vv&&vv.images[0])||"";
-    const badge=(tot?(tot<=2?`<em class="low">${tx("Sắp hết")}</em>`:""):"<em>"+tx("Hết hàng")+"</em>")+(collabOf(p)?`<em class="ltd">${tx("Giới hạn")}</em>`:"");
+    const badge=(tot?(tot<=2?`<em class="low">${tx("Sắp hết")}</em>`:""):"<em>"+tx("Hết hàng")+"</em>")+(collabOf(p)?`<em class="ltd">${tx("Giới hạn")}</em>`:bestOf(p)?`<em class="ltd best">${tx("Bán chạy")}</em>`:"");
     const meta=p.variants.length>1?tx("{n} lựa chọn",{n:p.variants.length}):"";
     return `<a class="pc" href="#sp-${esc(p.slug)}"><div class="pi"><img loading="lazy" alt="" src="${img}">${badge}</div><span class="pn">${esc(pshort(p))}</span><span class="pp">${pmin(p)<pmax(p)?tx("Từ {x}",{x:fmt(pmin(p))}):fmt(pmin(p))}</span><span class="pm">${meta||"&nbsp;"}</span></a>`; }).join("")||'<p class="sub">'+tx("Chưa có sản phẩm.")+'</p>';
 };
 $("toShop").onclick=()=>{ const c=$("cats").hidden?$("grid"):$("cats"); c.scrollIntoView({behavior:"smooth",block:"start"}); };
 $("cats").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; cat=b.dataset.c; renderHome(); };
 const fillProductText=()=>{ const p=P, e=pen(p), cb=collabOf(p);
-  $("pv-name").textContent=pfull(p); $("pv-ltd").hidden=!cb; $("pv-ltd").textContent=cb?tx("Phiên bản giới hạn · Oakley × {b}",{b:cb}):""; $("pv-desc").innerHTML=richText(e?e.desc:p.description);
+  $("pv-name").textContent=pfull(p); $("pv-ltd").hidden=!cb&&!bestOf(p); $("pv-ltd").textContent=cb?tx("Phiên bản giới hạn · Oakley × {b}",{b:cb}):bestOf(p)?tx("Bán chạy"):""; $("pv-desc").innerHTML=richText(e?e.desc:p.description);
   $("pv-feat").innerHTML=POLICY.map(x=>"<li>"+tx(x)+"</li>").join("");
   $("pv-usage-card").hidden=!p.usage.length;
   $("pv-usage").innerHTML=p.usage.map((u,i)=>{ const cap=(e&&e.caps&&e.caps[i])||u.cap; return `<figure class="fig"><img alt="" loading="lazy" src="${u.src}">${cap?"<figcaption>"+esc(cap)+"</figcaption>":""}</figure>`; }).join("");
