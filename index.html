@@ -406,19 +406,19 @@ table:has(#tb){min-width:640px}
   <div class="lrow"><span class="lsw" data-lsw></span></div>
   <h1 id="p-h-ok">Đặt hàng thành công</h1><h1 id="p-h-exp" hidden>Hết thời gian giữ hàng</h1>
   <p class="sub" id="p-sub"></p>
-  <div class="cdbox" id="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">20:00</div><div class="bar"><i id="cdBar"></i></div><div class="l cdn" id="cdn"></div></div>
+  <div class="cdbox" id="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">05:00</div><div class="bar"><i id="cdBar"></i></div><div class="l cdn" id="cdn"></div></div>
   <div class="cdx" id="cdx" hidden><p id="cdx-msg"></p><button class="btn" id="reorder" type="button">Đặt lại đơn này</button><div class="err" id="reorder-msg"></div></div>
   <div class="card">
     <div class="row"><span>Mã đơn hàng</span></div>
     <div class="code" id="p-code"></div>
-    <div class="note" data-h="note">Khi chuyển khoản, vui lòng ghi <b>đúng mã đơn hàng</b> ở trên vào nội dung chuyển khoản. Mã bắt đầu bằng <b>chữ O</b>, không phải số 0.</div>
+    <div class="note" id="p-note" data-h="note">Khi chuyển khoản, vui lòng ghi <b>đúng mã đơn hàng</b> ở trên vào nội dung chuyển khoản. Mã bắt đầu bằng <b>chữ O</b>, không phải số 0.</div>
     <div class="qr" id="p-qr"></div>
     <div id="p-save"></div>
-    <div class="row"><span id="p-lbl"></span><b id="p-dep"></b></div>
-    <div class="row"><span>Trả khi nhận hàng</span><b id="p-rem"></b></div>
+    <div class="row" id="p-deprow"><span id="p-lbl"></span><b id="p-dep"></b></div>
+    <div class="row" id="p-remrow"><span>Trả khi nhận hàng</span><b id="p-rem"></b></div>
     <div class="row"><span>Sản phẩm</span><b id="p-item" style="font-weight:600"></b></div>
     <div class="row"><span>Tổng đơn</span><b id="p-total"></b></div>
-    <div class="note" style="margin-top:8px">Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.</div>
+    <div class="note" id="p-ship" style="margin-top:8px">Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.</div>
     <div class="row"><span>Người nhận</span><b id="p-who"></b></div>
     <div class="row"><span>Địa chỉ</span><b id="p-addr"></b></div>
     <button class="btn ghost" id="again">Về trang chủ</button>
@@ -519,6 +519,7 @@ table:has(#tb){min-width:640px}
 // ===== CẤU HÌNH =====
 const BANK={bin:"970423",acc:"00003928800",name:"DANG DIEM QUYNH",label:"TPBank"};
 const POLICY=["Giao tận nhà sau 10–14 ngày","Cước vận chuyển 30–50k tuỳ khu vực, thu hộ (COD)","<b>Thanh toán đủ trước: miễn phí vận chuyển</b>"];
+const PAY_MIN=5; // thời gian thanh toán trên trang: hết giờ thì đóng QR, hiện bảng cảm ơn
 const HOLD_MIN=20; // dự phòng: thời gian giữ đơn thật do máy chủ trả về (hàm bgr_hold_minutes)
 
 // ===== TIẾNG ANH (EN) =====
@@ -579,7 +580,7 @@ const EN={
 "QR đã gắn sẵn số tiền và nội dung":"The QR already includes the amount and the memo",
 "Nếu app không tự điền, vui lòng nhập tay.":"If your app doesn't fill them in, please enter them manually.",
 "Đã đặt hàng":"Ordered","Đã nhận tiền":"Payment received","Đang giao":"On the way","Đã giao":"Delivered","Đơn đã huỷ":"Order cancelled",
-"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","Tự huỷ do quá hạn thanh toán":"Auto-cancelled (payment time ran out)","Đơn đã tự huỷ":"Order auto-cancelled","Đơn đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"This order was cancelled automatically because BGR had not received payment within {m} minutes, so the item was released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Quá {m} phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.":"Unpaid orders are cancelled automatically after {m} minutes.","Hết thời gian giữ hàng":"Hold time is over","Đặt lại đơn này":"Order these items again","Bấm \"Đặt lại đơn này\" để đặt lại các sản phẩm còn hàng.":"Tap \"Order these items again\" to re-order the items still in stock.","Đơn <b>{code}</b> đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"Order <b>{code}</b> was cancelled automatically because BGR had not received payment within {m} minutes, so the items were released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Rất tiếc, các sản phẩm trong đơn này vừa hết hàng.":"Sorry, the items in this order have just sold out.","Vui lòng chọn size":"Please choose a size","Giày dép":"Footwear","Túi & balo":"Bags & backpacks","Giới hạn":"Limited","Bán chạy":"Best seller","Phiên bản giới hạn · Oakley × {b}":"Limited edition · Oakley × {b}","thanh toán":"payment","đặt cọc":"deposit",
+"Chờ chuyển khoản":"Awaiting payment","Đã huỷ":"Cancelled","Tự huỷ do quá hạn thanh toán":"Auto-cancelled (payment time ran out)","Đơn đã tự huỷ":"Order auto-cancelled","Đơn đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"This order was cancelled automatically because BGR had not received payment within {m} minutes, so the item was released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Quá {m} phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.":"Unpaid orders are cancelled automatically after {m} minutes.","Hết thời gian giữ hàng":"Hold time is over","Đặt lại đơn này":"Order these items again","Bấm \"Đặt lại đơn này\" để đặt lại các sản phẩm còn hàng.":"Tap \"Order these items again\" to re-order the items still in stock.","Đơn <b>{code}</b> đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.":"Order <b>{code}</b> was cancelled automatically because BGR had not received payment within {m} minutes, so the items were released to other customers. If you have already paid, BGR will check and restore your order, or you can contact BGR on Facebook.","Rất tiếc, các sản phẩm trong đơn này vừa hết hàng.":"Sorry, the items in this order have just sold out.","Vui lòng chọn size":"Please choose a size","BGR đang chờ xác nhận tiền cho đơn này. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và cập nhật trạng thái đơn. Nếu BGR chưa nhận được tiền, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.":"BGR is waiting to confirm payment for this order. If you have already paid, BGR will check and update your order status. If BGR has not received payment, the order will be cancelled automatically {m} minutes after it was placed.","Giày dép":"Footwear","Túi & balo":"Bags & backpacks","Giới hạn":"Limited","Bán chạy":"Best seller","Phiên bản giới hạn · Oakley × {b}":"Limited edition · Oakley × {b}","thanh toán":"payment","đặt cọc":"deposit",
 "Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.":"We haven't received your {kind} yet. Please transfer <b>{amt}</b> and enter the exact order code <b>{code}</b> as the transfer memo.",
 "BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"BGR has received your payment. Your order is being prepared and will be delivered 10–14 days after payment is confirmed.",
 "Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng.":"Your order is on its way. Please have the remaining amount ready to pay on delivery.",
@@ -1010,7 +1011,7 @@ const isShoe=p=>{ if(!p.variants.length) return false; const o=p.variants.map(si
 const shoeCols=p=>[...new Set(p.variants.map(v=>sizeOf(v).col))];
 const CAP_ORDER=["S/M","L/XL","OS"];
 const shoeSizes=p=>{ const set=new Set(), o=p.variants.map(sizeOf);
-  if(o[0].kind==="cap"){ if(o.some(x=>x.sz!=="OS")){ set.add("S/M"); set.add("L/XL"); } o.forEach(x=>set.add(x.sz)); return [...set].sort((a,b)=>CAP_ORDER.indexOf(a)-CAP_ORDER.indexOf(b)); }
+  if(o[0].kind==="cap"){ o.forEach(x=>set.add(x.sz)); return [...set].sort((a,b)=>CAP_ORDER.indexOf(a)-CAP_ORDER.indexOf(b)); }
   for(let n=36;n<=46;n++) set.add(String(n)); o.forEach(x=>set.add(x.sz)); return [...set].sort((a,b)=>parseFloat(a)-parseFloat(b)); };
 const shoeHtml=(P,vi)=>{ const cur=sizeOf(P.variants[vi]), cols=shoeCols(P), shoe=cur.kind==="shoe";
   const colTabs=cols.length>1?cols.map(c=>{ const r=P.variants.filter(v=>sizeOf(v).col===c).reduce((a,v)=>a+v.remaining,0); return `<button type="button" data-col="${esc(c)}" aria-pressed="${c===cur.col}"><span>${esc(tx(c))}<em>${r?tx("Còn {n}",{n:r}):tx("Hết hàng")}</em></span></button>`; }).join(""):"";
@@ -1089,6 +1090,9 @@ const openProduct=p=>{
   fillProductText(); show("product"); refreshProduct();
 };
 const refreshProduct=()=>{
+  // Mũ: màu đang chọn chỉ có đúng 1 size (vd OS, hoặc chỉ L/XL) và còn hàng thì tự chọn size đó. Giày dép vẫn để khách tự bấm size.
+  if(isShoe(P)&&!szPicked&&sizeOf(P.variants[vi]).kind==="cap"){ const c=sizeOf(P.variants[vi]).col, one=P.variants.map((_,i)=>i).filter(i=>sizeOf(P.variants[i]).col===c);
+    if(one.length===1&&P.variants[one[0]].remaining>0){ vi=one[0]; szPicked=true; } }
   const v=P.variants[vi], needSz=isShoe(P)&&!szPicked, rem=needSz?P.variants.filter(x=>sizeOf(x).col===sizeOf(v).col).reduce((a,x)=>a+x.remaining,0):v.remaining, imgs=v.images.length?v.images:P.images;
   if(imgIdx>=imgs.length) imgIdx=0;
   const multi=P.variants.length>1;
@@ -1190,28 +1194,27 @@ const fillPay=o=>{
   $("p-rem").textContent=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
   $("p-item").innerHTML=o.items.map(i=>esc(lang==="en"?tname(i.product_name):i.product_name.replace(/ Chính Hãng.*$/,""))+(i.variant!=="Mặc định"?" · "+esc(tx(i.variant)):"")+" × "+i.qty).join("<br>"); $("p-total").textContent=fmt(o.total);
   $("p-who").textContent=o.name+" · "+o.phone; $("p-addr").textContent=o.addr;
+  // Hết giờ giữ hàng: bỏ hẳn mã QR, nút lưu QR, số tiền cần chuyển và lời dặn chuyển khoản
+  ["p-note","p-deprow","p-remrow","p-ship"].forEach(id=>$(id).hidden=exp);
+  if(exp){ $("p-qr").innerHTML=""; $("p-save").innerHTML=""; return; }
   const q=makeQR(o.deposit,o.code);
   $("p-qr").innerHTML=q?`<div style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(300px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"><div class="sub" style="font-size:.85rem;margin:8px 0 0">${BANK.label} · ${BANK.acc} · ${BANK.name}<br>${tx("QR đã gắn sẵn số tiền và nội dung")} <b>${esc(o.code)}</b>. ${tx("Nếu app không tự điền, vui lòng nhập tay.")}</div></div>`:`<div class="qr"><div class="ph">${tx("Không tạo được mã QR")}</div></div>`;
   $("p-save").innerHTML=q?`<a class="saveqr" href="${q}" download="BGR-${esc(o.code)}.gif">${tx("Lưu ảnh QR vào máy")}</a>`:"";
 };
-// Đếm ngược theo giờ máy chủ: hạn = expires_at do máy chủ trả về, bù lệch giờ điện thoại bằng server_now.
+// Đếm ngược 5 phút theo giờ máy chủ (lúc đặt = expires_at − hold_min, bù lệch giờ điện thoại bằng server_now).
+// Hết 5 phút: đóng mã QR và hiện bảng cảm ơn. Máy chủ vẫn giữ hàng 20 phút; quá hạn chưa xác nhận tiền thì tự huỷ.
 const showPay=o=>{
   curOrder=o; o._exp=false; $("reorder-msg").textContent=""; fillPay(o);
   show("pay"); clearInterval(cdTimer);
-  const total=(o.hold_min||HOLD_MIN)*60, skew=o.server_now?Date.parse(o.server_now)-Date.now():0;
-  const end=o.expires_at?Date.parse(o.expires_at):Date.now()+skew+total*1000;
+  const total=PAY_MIN*60, skew=o.server_now?Date.parse(o.server_now)-Date.now():0;
+  const end=o.expires_at?Date.parse(o.expires_at)-((o.hold_min||HOLD_MIN)-PAY_MIN)*60000:Date.now()+skew+total*1000;
   const left=()=>Math.max(0,Math.ceil((end-(Date.now()+skew))/1000));
   const draw=t=>{ $("cd").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); $("cdBar").style.width=Math.min(100,t/total*100)+"%"; };
   $("cdBar").style.transition="none"; draw(left()); setTimeout(()=>$("cdBar").style.transition="width 1s linear",50);
   cdTimer=setInterval(()=>{ const t=left(); draw(t); if(t<=0){ clearInterval(cdTimer); payEnded(o); } },1000);
 };
-// Hết giờ: hỏi máy chủ trạng thái đơn. Shop đã bấm "Đã nhận tiền" thì sang trang cảm ơn, còn lại báo hết thời gian giữ hàng.
-const payEnded=async(o,tries=0)=>{ let st=null;
-  try{ const r=await sb.rpc("track_order",{p_code:o.code,p_phone:o.phone}); if(r&&r.data) st=r.data.status; }catch(e){}
-  if(curOrder!==o||curView!=="pay") return;
-  if(st==="cho"&&tries<3){ setTimeout(()=>payEnded(o,tries+1),3000); return; }
-  if(st==="coc"||st==="dang"||st==="giao"){ $("t-code").textContent=o.code; show("thanks"); return; }
-  o._exp=true; fillPay(o); window.scrollTo(0,0); };
+const payEnded=o=>{ if(curOrder!==o) return; $("p-qr").innerHTML=""; $("p-save").innerHTML="";
+  if(curView!=="pay") return; $("t-code").textContent=o.code; show("thanks"); window.scrollTo(0,0); };
 $("reorder").onclick=async()=>{ const o=curOrder; if(!o) return; const b=$("reorder"); b.disabled=true;
   await fetchCatalog(); let n=0;
   (o.items||[]).forEach(i=>{ const p=findP(i.product_id); if(p&&p.variants.some(v=>v.name===i.variant)) n+=addCart(i.product_id,i.variant,i.qty); });
@@ -1246,9 +1249,12 @@ const normCode=c=>{ c=String(c||"").trim().toUpperCase().replace(/\s+/g,""); ret
 const fmtDate=d=>{ try{ return new Date(d).toLocaleDateString(lang==="en"?"en-GB":"vi-VN"); }catch(e){ return ""; } };
 const renderTrack=o=>{
   lastTrack=o;
+  // Đơn chờ chuyển khoản: đếm thời gian giữ hàng còn lại; hết giờ thì coi như tự huỷ, bỏ mã QR
+  // Trang tra cứu không bao giờ hiện mã QR hay số tiền cần chuyển. Đơn chờ chuyển khoản: báo BGR đang chờ xác nhận tiền.
+  const payOver=o.status==="cho";
   const st=o.status, idx={cho:0,coc:1,dang:2,giao:3}[st];
   const steps=st==="huy"||st==="het"?`<div class="trk-cancel">${tx(st==="het"?"Đơn đã tự huỷ":"Đơn đã huỷ")}</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((sx,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${tx(sx)}</span></div>`).join("")}</div>`;
-  const msg={cho:tx("Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.",{kind:tx(o.pay==="full"?"thanh toán":"đặt cọc"),amt:fmt(o.deposit),code:esc(o.code)}),
+  const msg={cho:payOver?tx("BGR đang chờ xác nhận tiền cho đơn này. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và cập nhật trạng thái đơn. Nếu BGR chưa nhận được tiền, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.",{m:o.hold_min||HOLD_MIN}):tx("Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.",{kind:tx(o.pay==="full"?"thanh toán":"đặt cọc"),amt:fmt(o.deposit),code:esc(o.code)}),
     coc:tx("BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán."),
     dang:tx("Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng."),
     giao:tx("Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!"),
@@ -1256,14 +1262,14 @@ const renderTrack=o=>{
     het:tx("Đơn đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.",{m:o.hold_min||HOLD_MIN})}[st]||"";
   const lines=(o.items||[]).map(i=>`<div class="row"><span>${esc(tname(i.product_name))}<br><small>${esc(tx(i.variant))} × ${i.qty}</small></span><b>${fmt(i.unit_price*i.qty)}</b></div>`).join("");
   const rem=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
-  let qr=""; if(st==="cho"){ const q=makeQR(o.deposit,o.code); if(q) qr=`<div class="qr" style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(280px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"></div>`; }
+  const qr="";
   $("tk-res").innerHTML=`<div class="card"><div class="row"><span>${tx("Mã đơn hàng")}</span><b style="color:var(--gold)">${esc(o.code)}</b></div>
     <div class="row"><span>${tx("Ngày đặt")}</span><b>${fmtDate(o.created_at)}</b></div>
     <div class="row"><span>${tx("Người nhận")}</span><b>${esc(o.name)}</b></div>
     ${steps}<div class="trk-msg ${st}">${msg}</div>${qr}
     <div style="margin-top:8px">${lines}</div>
     <div class="row tot"><span>${tx("Tổng đơn")}</span><b>${fmt(o.total)}</b></div>
-    <div class="row"><span>${tx(o.pay==="full"?"Thanh toán đủ":"Tiền đặt cọc")}</span><b>${fmt(o.deposit)}</b></div>
+    ${st==="huy"||st==="het"||payOver?"":`<div class="row"><span>${tx(o.pay==="full"?"Thanh toán đủ":"Tiền đặt cọc")}</span><b>${fmt(o.deposit)}</b></div>`}
     ${st==="giao"||st==="huy"||st==="het"?"":`<div class="row"><span>${tx("Trả khi nhận hàng")}</span><b>${rem}</b></div>`}
     <a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">${tx("Nhắn tin cho BGR")}</a></div>`;
 };
