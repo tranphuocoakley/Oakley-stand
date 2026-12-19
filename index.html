@@ -225,7 +225,7 @@ ul.feat li::before{content:"";position:absolute;left:3px;top:11px;width:12px;hei
 .t-cho{color:var(--warn)}.t-coc{color:var(--ok)}.t-dang{color:#1565C0}.t-giao{color:var(--mut)}.t-huy{color:var(--bad)}.t-het{color:var(--bad)}
 .cdbox .cdn{margin-top:8px;font-size:.78rem;opacity:.85}
 #pv-msg.bad{color:#c0392b!important}#pv-sizes.need .sl{color:#c0392b;font-weight:700}#pv-sizes.need .sizes button:not([disabled]){border-color:#c0392b}
-.cdx{background:#fff4e5;border:1px solid #f0c58a;border-radius:14px;padding:14px;margin:0 0 14px}.cdx p{margin:0 0 10px;font-size:.92rem;line-height:1.5}.cdx .btn{margin:0}
+
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.86rem}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -412,10 +412,9 @@ table:has(#tb){min-width:640px}
 <!-- THANH TOÁN -->
 <section id="v-pay" hidden>
   <div class="lrow"><span class="lsw" data-lsw></span></div>
-  <h1 id="p-h-ok">Đặt hàng thành công</h1><h1 id="p-h-exp" hidden>Hết thời gian giữ hàng</h1>
+  <h1 id="p-h-ok">Đặt hàng thành công</h1>
   <p class="sub" id="p-sub"></p>
   <div class="cdbox" id="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">05:00</div><div class="bar"><i id="cdBar"></i></div><div class="l cdn" id="cdn"></div></div>
-  <div class="cdx" id="cdx" hidden><p id="cdx-msg"></p><button class="btn" id="reorder" type="button">Đặt lại đơn này</button><div class="err" id="reorder-msg"></div></div>
   <div class="card">
     <div class="row"><span>Mã đơn hàng</span></div>
     <div class="code" id="p-code"></div>
@@ -454,7 +453,7 @@ table:has(#tb){min-width:640px}
   <div class="thanks">
     <img class="logo" src="img/logo.png" alt="BGR"><div class="ck">✓</div>
     <h1>Cảm ơn bạn đã tin dùng dịch vụ!</h1>
-    <p class="sub">Đơn hàng <b id="t-code" style="color:var(--gold)"></b> đã được ghi nhận.<br>Chúng tôi sẽ liên hệ xác nhận qua số điện thoại bạn đã cung cấp.</p>
+    <p class="sub">Đơn hàng <b id="t-code" style="color:var(--gold)"></b> đang chờ BGR xác nhận chuyển khoản.<br>Nếu bạn đã chuyển khoản, BGR sẽ liên hệ xác nhận qua số điện thoại bạn đã cung cấp.<br><span id="t-hold"></span></p>
     <button class="btn" id="trkThis" type="button">Theo dõi đơn hàng này</button>
     <button class="btn ghost" id="again2">Về trang chủ</button>
   </div>
@@ -561,8 +560,8 @@ const EN={
 "Theo địa chỉ hành chính mới, không còn quận / huyện.":"Uses Vietnam's new address format, without districts.","Chọn tỉnh / thành phố":"Select province / city","Chọn phường / xã":"Select ward / commune",
 "Chọn tỉnh / thành phố trước":"Select a province / city first","Vui lòng chọn tỉnh / thành phố":"Please select a province / city","Vui lòng chọn phường / xã":"Please select a ward / commune","Vui lòng nhập số nhà, tên đường":"Please enter your house number and street",
 "Số nhà, đường, phường/xã, tỉnh/thành":"House no., street, ward/commune, province/city","Lưu ảnh QR vào máy":"Save QR image",
-"Cảm ơn bạn đã tin dùng dịch vụ!":"Thank you for choosing us!","Đơn hàng":"Order","đã được ghi nhận.":"has been received.",
-"Chúng tôi sẽ liên hệ xác nhận qua số điện thoại bạn đã cung cấp.":"We will contact you to confirm using the phone number you provided.",
+"Cảm ơn bạn đã tin dùng dịch vụ!":"Thank you for choosing us!","Đơn hàng":"Order","đang chờ BGR xác nhận chuyển khoản.":"is waiting for BGR to confirm your bank transfer.",
+"Nếu bạn đã chuyển khoản, BGR sẽ liên hệ xác nhận qua số điện thoại bạn đã cung cấp.":"If you have already paid, BGR will contact you to confirm using the phone number you provided.","Nếu chưa chuyển khoản, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.":"If you have not paid yet, the order will be cancelled automatically {m} minutes after it was placed.","Hết thời gian này, mã QR sẽ đóng lại. Nếu BGR chưa nhận được tiền, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.":"When this time is up, the QR code will close. If BGR has not received payment, the order will be cancelled automatically {m} minutes after it was placed.",
 "Theo dõi đơn hàng này":"Track this order",
 // --- động
 "Tất cả":"All","Kệ trưng bày":"Display stands","Hộp đựng kính":"Glasses cases","Mũ":"Caps","Phụ kiện":"Accessories",
@@ -1201,19 +1200,14 @@ $("cf").onsubmit=async e=>{
 // --- Thanh toán
 let curOrder=null,lastTrack=null;
 const fillPay=o=>{
-  const exp=!!o._exp, m=o.hold_min||HOLD_MIN;
-  $("p-h-ok").hidden=exp; $("p-h-exp").hidden=!exp; $("cdbox").hidden=exp; $("cdx").hidden=!exp;
-  $("cdn").textContent=tx("Quá {m} phút chưa thanh toán, đơn sẽ tự huỷ để nhả hàng.",{m});
-  $("cdx-msg").innerHTML=tx("Đơn <b>{code}</b> đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.",{code:esc(o.code),m});
+  const m=o.hold_min||HOLD_MIN;
+  $("cdn").textContent=tx("Hết thời gian này, mã QR sẽ đóng lại. Nếu BGR chưa nhận được tiền, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.",{m});
   $("p-code").textContent=o.code; $("p-dep").textContent=fmt(o.deposit);
   $("p-lbl").textContent=tx(o.pay==="full"?"Số tiền cần chuyển (thanh toán đủ)":"Số tiền đặt cọc");
-  $("p-sub").textContent=exp?tx("Bấm \"Đặt lại đơn này\" để đặt lại các sản phẩm còn hàng."):tx(o.pay==="full"?"Quét mã QR để thanh toán đủ, được miễn phí vận chuyển.":"Quét mã QR để đặt cọc giữ đơn.");
+  $("p-sub").textContent=tx(o.pay==="full"?"Quét mã QR để thanh toán đủ, được miễn phí vận chuyển.":"Quét mã QR để đặt cọc giữ đơn.");
   $("p-rem").textContent=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
   $("p-item").innerHTML=o.items.map(i=>esc(lang==="en"?tname(i.product_name):i.product_name.replace(/ Chính Hãng.*$/,""))+(i.variant!=="Mặc định"?" · "+esc(tx(i.variant)):"")+" × "+i.qty).join("<br>"); $("p-total").textContent=fmt(o.total);
   $("p-who").textContent=o.name+" · "+o.phone; $("p-addr").textContent=o.addr;
-  // Hết giờ giữ hàng: bỏ hẳn mã QR, nút lưu QR, số tiền cần chuyển và lời dặn chuyển khoản
-  ["p-note","p-deprow","p-remrow","p-ship"].forEach(id=>$(id).hidden=exp);
-  if(exp){ $("p-qr").innerHTML=""; $("p-save").innerHTML=""; return; }
   const q=makeQR(o.deposit,o.code);
   $("p-qr").innerHTML=q?`<div style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(300px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"><div class="sub" style="font-size:.85rem;margin:8px 0 0">${BANK.label} · ${BANK.acc} · ${BANK.name}<br>${tx("QR đã gắn sẵn số tiền và nội dung")} <b>${esc(o.code)}</b>. ${tx("Nếu app không tự điền, vui lòng nhập tay.")}</div></div>`:`<div class="qr"><div class="ph">${tx("Không tạo được mã QR")}</div></div>`;
   $("p-save").innerHTML=q?`<a class="saveqr" href="${q}" download="BGR-${esc(o.code)}.gif">${tx("Lưu ảnh QR vào máy")}</a>`:"";
@@ -1221,7 +1215,7 @@ const fillPay=o=>{
 // Đếm ngược 5 phút theo giờ máy chủ (lúc đặt = expires_at − hold_min, bù lệch giờ điện thoại bằng server_now).
 // Hết 5 phút: đóng mã QR và hiện bảng cảm ơn. Máy chủ vẫn giữ hàng 20 phút; quá hạn chưa xác nhận tiền thì tự huỷ.
 const showPay=o=>{
-  curOrder=o; o._exp=false; $("reorder-msg").textContent=""; fillPay(o);
+  curOrder=o; fillPay(o);
   show("pay"); clearInterval(cdTimer);
   const total=PAY_MIN*60, skew=o.server_now?Date.parse(o.server_now)-Date.now():0;
   const end=o.expires_at?Date.parse(o.expires_at)-((o.hold_min||HOLD_MIN)-PAY_MIN)*60000:Date.now()+skew+total*1000;
@@ -1230,14 +1224,9 @@ const showPay=o=>{
   $("cdBar").style.transition="none"; draw(left()); setTimeout(()=>$("cdBar").style.transition="width 1s linear",50);
   cdTimer=setInterval(()=>{ const t=left(); draw(t); if(t<=0){ clearInterval(cdTimer); payEnded(o); } },1000);
 };
+const fillThanks=o=>{ $("t-code").textContent=o.code; $("t-hold").textContent=tx("Nếu chưa chuyển khoản, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.",{m:o.hold_min||HOLD_MIN}); };
 const payEnded=o=>{ if(curOrder!==o) return; $("p-qr").innerHTML=""; $("p-save").innerHTML="";
-  if(curView!=="pay") return; $("t-code").textContent=o.code; show("thanks"); window.scrollTo(0,0); };
-$("reorder").onclick=async()=>{ const o=curOrder; if(!o) return; const b=$("reorder"); b.disabled=true;
-  await fetchCatalog(); let n=0;
-  (o.items||[]).forEach(i=>{ const p=findP(i.product_id); if(p&&p.variants.some(v=>v.name===i.variant)) n+=addCart(i.product_id,i.variant,i.qty); });
-  b.disabled=false;
-  if(!n){ $("reorder-msg").textContent=tx("Rất tiếc, các sản phẩm trong đơn này vừa hết hàng."); return; }
-  go("cart"); };
+  if(curView!=="pay") return; fillThanks(o); show("thanks"); window.scrollTo(0,0); };
 // Lưu ảnh QR: iPhone mở bảng chia sẻ (có "Lưu hình ảnh" vào Ảnh), máy khác tải file PNG về
 const qrBlob=()=>new Promise(res=>{ const im=$("p-qr").querySelector("img"); if(!im) return res(null);
   const n=im.naturalWidth||300, c=document.createElement("canvas"); c.width=c.height=n+40; const g=c.getContext("2d");
@@ -1472,7 +1461,7 @@ const renderLsw=()=>document.querySelectorAll("[data-lsw]").forEach(e=>{ e.inner
 const setLang=l=>{ if(l===lang) return; lang=l; try{ localStorage.setItem("bgr_lang",l); }catch(e){}
   applyStatic(); renderLsw(); $("pv-msg").textContent=""; ["ke-name","ke-phone","ke-addr","tk-err"].forEach(i=>$(i).textContent="");
   if(curView==="home") renderHome(); else if(curView==="product"&&P){ fillProductText(); refreshProduct(); } else if(curView==="cart") renderCart();
-  else if(curView==="pay"&&curOrder) fillPay(curOrder); else if(curView==="track"&&lastTrack) renderTrack(lastTrack); };
+  else if(curView==="pay"&&curOrder) fillPay(curOrder); else if(curView==="thanks"&&curOrder) fillThanks(curOrder); else if(curView==="track"&&lastTrack) renderTrack(lastTrack); };
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-l]"); if(b) setLang(b.dataset.l); });
 // ===== KHỞI ĐỘNG =====
 applyStatic(); renderLsw();
