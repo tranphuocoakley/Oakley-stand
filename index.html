@@ -412,7 +412,7 @@ table:has(#tb){min-width:640px}
 <!-- THANH TOÁN -->
 <section id="v-pay" hidden>
   <div class="lrow"><span class="lsw" data-lsw></span></div>
-  <h1 id="p-h-ok">Đặt hàng thành công</h1>
+  <h1 id="p-h-ok">Đã tạo đơn, chờ thanh toán</h1>
   <p class="sub" id="p-sub"></p>
   <div class="cdbox" id="cdbox"><div class="l">Vui lòng hoàn tất thanh toán trong</div><div class="t" id="cd">05:00</div><div class="bar"><i id="cdBar"></i></div><div class="l cdn" id="cdn"></div></div>
   <div class="card">
@@ -549,7 +549,7 @@ const EN={
 "Địa chỉ nhận hàng":"Delivery address","Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành":"House no., street, ward, district, city/province",
 "Hình thức thanh toán":"Payment method","Tổng đơn":"Order total","Chuyển khoản ngay":"Pay now by transfer",
 "Trả khi nhận hàng (COD)":"Pay on delivery (COD)","Đặt hàng và nhận mã QR":"Place order and get QR code",
-"Đặt hàng thành công":"Order placed","Vui lòng hoàn tất thanh toán trong":"Please complete payment within",
+"Đã tạo đơn, chờ thanh toán":"Order created, awaiting payment","Vui lòng hoàn tất thanh toán trong":"Please complete payment within",
 "Mã đơn hàng":"Order code",
 "Trả khi nhận hàng":"Pay on delivery","Sản phẩm":"Items",
 "Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"Delivered to your door 10–14 days after payment is confirmed.",
@@ -1214,11 +1214,27 @@ const fillPay=o=>{
 };
 // Đếm ngược 5 phút theo giờ máy chủ (lúc đặt = expires_at − hold_min, bù lệch giờ điện thoại bằng server_now).
 // Hết 5 phút: đóng mã QR và hiện bảng cảm ơn. Máy chủ vẫn giữ hàng 20 phút; quá hạn chưa xác nhận tiền thì tự huỷ.
-const showPay=o=>{
+// Lưu đơn vừa đặt trên máy khách (localStorage) để khi điện thoại tải lại trang (ví dụ lúc mở app ngân hàng)
+// vẫn mở lại được màn QR (còn trong 5 phút) hoặc bảng cảm ơn (sau 5 phút). Hết 20 phút giữ hàng thì tự xoá.
+// Chỉ lưu những gì màn QR đang hiện cho chính khách, không có giá vốn.
+const LAST_KEY="bgr_last_order_v1";
+const dropLast=()=>{ try{ localStorage.removeItem(LAST_KEY); }catch(e){} };
+const saveLast=(o,skew,end)=>{ const h=o.hold_min||HOLD_MIN; try{ localStorage.setItem(LAST_KEY,JSON.stringify({code:o.code,deposit:o.deposit,total:o.total,pay:o.pay,
+  items:(o.items||[]).map(i=>({product_name:i.product_name,variant:i.variant,qty:i.qty})),name:o.name,phone:o.phone,addr:o.addr,hold_min:h,
+  payEnd:end,holdEnd:o.expires_at?Date.parse(o.expires_at):end+(h-PAY_MIN)*60000,skew})); }catch(e){} };
+const loadLast=()=>{ let s=null; try{ s=JSON.parse(localStorage.getItem(LAST_KEY)||"null"); }catch(e){}
+  const now=s?Date.now()+(+s.skew||0):0;
+  if(!s||!/^O[0-9]{6}$/.test(s.code)||!(s.holdEnd>now)||s.holdEnd-now>60*60000||!(s.payEnd<=s.holdEnd)||!Array.isArray(s.items)){ dropLast(); return null; }
+  return s; };
+const restorePay=()=>{ const s=loadLast(); if(!s) return false;
+  if(Date.now()+(+s.skew||0)<s.payEnd) showPay(s,true); else { curOrder=s; fillThanks(s); show("thanks"); }
+  return true; };
+const showPay=(o,restored)=>{
   curOrder=o; fillPay(o);
   show("pay"); clearInterval(cdTimer);
-  const total=PAY_MIN*60, skew=o.server_now?Date.parse(o.server_now)-Date.now():0;
-  const end=o.expires_at?Date.parse(o.expires_at)-((o.hold_min||HOLD_MIN)-PAY_MIN)*60000:Date.now()+skew+total*1000;
+  const total=PAY_MIN*60, skew=restored?(+o.skew||0):o.server_now?Date.parse(o.server_now)-Date.now():0;
+  const end=restored?o.payEnd:o.expires_at?Date.parse(o.expires_at)-((o.hold_min||HOLD_MIN)-PAY_MIN)*60000:Date.now()+skew+total*1000;
+  if(!restored){ saveLast(o,skew,end); try{ history.replaceState(null,"","#pay"); }catch(e){} }
   const left=()=>Math.max(0,Math.ceil((end-(Date.now()+skew))/1000));
   const draw=t=>{ $("cd").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); $("cdBar").style.width=Math.min(100,t/total*100)+"%"; };
   $("cdBar").style.transition="none"; draw(left()); setTimeout(()=>$("cdBar").style.transition="width 1s linear",50);
@@ -1237,7 +1253,7 @@ $("p-save").onclick=async e=>{ const a=e.target.closest("a"); if(!a) return; e.p
   const f=new File([b],name,{type:"image/png"}), ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f]}); return; }catch(x){ if(x&&x.name==="AbortError") return; } }
   const u=URL.createObjectURL(b), t=document.createElement("a"); t.href=u; t.download=name; document.body.appendChild(t); t.click(); t.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); };
-$("again").onclick=()=>go("home"); $("again2").onclick=()=>go("home");
+$("again").onclick=()=>go("home"); $("again2").onclick=()=>{ dropLast(); go("home"); };
 if($("resetDemo")) $("resetDemo").onclick=()=>sb.reset();
 
 const route=()=>{
@@ -1245,6 +1261,7 @@ const route=()=>{
   if(h==="admin"){ show("admin"); adminEnter(); return; }
   if(h==="cart"){ renderCart(); show("cart"); return; }
   if(h==="track"){ show("track"); return; }
+  if(h==="pay"){ if(curView==="pay"||curView==="thanks"||restorePay()) return; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
   if(h.startsWith("sp-")){ const p=catalog.find(x=>x.slug===h.slice(3)); if(p){ openProduct(p); return; } }
   P=null; renderHome(); show("home");
 };
@@ -1465,7 +1482,9 @@ const setLang=l=>{ if(l===lang) return; lang=l; try{ localStorage.setItem("bgr_l
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-l]"); if(b) setLang(b.dataset.l); });
 // ===== KHỞI ĐỘNG =====
 applyStatic(); renderLsw();
-fetchCatalog().then(route);
+// Tải lại trang khi đang ở màn QR / cảm ơn: mở lại ngay, không chờ tải danh sách sản phẩm.
+const bootPay=location.hash==="#pay"&&restorePay(); if(!bootPay) loadLast();
+fetchCatalog().then(()=>{ if(!bootPay) route(); });
 </script>
 </body>
 </html>
