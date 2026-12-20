@@ -124,6 +124,7 @@ select.fsel{display:block;width:100%;font-size:1rem;border:1px solid #C9CBCF;pad
 select.fsel:disabled{background-color:var(--soft);color:var(--mut)}
 select.fsel:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
 .addr-note{margin:6px 0 0;font-size:.78rem;color:var(--mut)}
+.opt-l{font-weight:400;color:var(--mut);font-size:.85em}
 .err{color:var(--bad);font-size:.84rem;margin-top:4px;min-height:1em}
 .btn{display:block;width:100%;font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;margin-top:16px;cursor:pointer;text-align:center;text-decoration:none}
 .btn:hover{background:var(--acc-d)}
@@ -391,7 +392,7 @@ table:has(#tb){min-width:640px}
   <form class="card" id="cf" novalidate hidden>
     <h2>Thông tin giao hàng</h2>
     <label for="k-name" style="margin-top:0">Họ và tên</label><input id="k-name" autocomplete="name" placeholder="Nguyễn Văn A"><div class="err" id="ke-name"></div>
-    <label for="k-phone">Số điện thoại</label><input id="k-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"><div class="err" id="ke-phone"></div>
+    <label for="k-phone">Số điện thoại</label><input id="k-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="09xx xxx xxx"><div class="err" id="ke-phone"></div>
     <div id="k-addrsel">
       <label for="k-prov">Tỉnh / Thành phố</label><select id="k-prov" class="fsel" autocomplete="address-level1"><option value="">Chọn tỉnh / thành phố</option></select>
       <label for="k-ward">Phường / Xã</label><select id="k-ward" class="fsel" autocomplete="address-level2" disabled><option value="">Chọn tỉnh / thành phố trước</option></select>
@@ -400,6 +401,7 @@ table:has(#tb){min-width:640px}
     </div>
     <div id="k-addr-wrap" hidden><label for="k-addr">Địa chỉ nhận hàng</label><textarea id="k-addr" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành"></textarea></div>
     <div class="err" id="ke-addr"></div>
+    <label for="k-note">Ghi chú cho shop <span class="opt-l">(không bắt buộc)</span></label><textarea id="k-note" maxlength="300" rows="2" placeholder="Ví dụ: giao giờ hành chính, gọi trước khi giao"></textarea>
     <label>Hình thức thanh toán</label>
     <div class="opts" id="pays2"></div>
     <div class="row tot"><span>Tổng đơn</span><b id="k-sum"></b></div>
@@ -440,7 +442,7 @@ table:has(#tb){min-width:640px}
   <p class="sub">Nhập mã đơn và số điện thoại bạn đã dùng khi đặt hàng.</p>
   <form class="card" id="tf" novalidate>
     <label for="tk-code" style="margin-top:0">Mã đơn hàng</label><input id="tk-code" autocomplete="off" autocapitalize="characters" placeholder="O123456">
-    <label for="tk-phone">Số điện thoại</label><input id="tk-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx">
+    <label for="tk-phone">Số điện thoại</label><input id="tk-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="09xx xxx xxx">
     <div class="err" id="tk-err"></div>
     <button class="btn" id="tk-go" type="submit">Tra cứu</button>
     
@@ -546,7 +548,7 @@ const EN={
 "Tạm tính":"Subtotal","Giảm":"Decrease","Tăng":"Increase","Thêm vào giỏ":"Add to cart","Mua ngay":"Buy now",
 "← Tiếp tục xem sản phẩm":"← Keep shopping","Giỏ hàng":"Cart","Thông tin giao hàng":"Delivery details",
 "Họ và tên":"Full name","Nguyễn Văn A":"Nguyen Van A","Số điện thoại":"Phone number",
-"Địa chỉ nhận hàng":"Delivery address","Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành":"House no., street, ward, district, city/province",
+"Địa chỉ nhận hàng":"Delivery address","Ghi chú cho shop":"Note for the shop","(không bắt buộc)":"(optional)","Ví dụ: giao giờ hành chính, gọi trước khi giao":"E.g. deliver during office hours, call before delivery","Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0":"The phone number must be exactly 10 digits, starting with 0","Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0.":"The phone number must be exactly 10 digits, starting with 0.","Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành":"House no., street, ward, district, city/province",
 "Hình thức thanh toán":"Payment method","Tổng đơn":"Order total","Chuyển khoản ngay":"Pay now by transfer",
 "Trả khi nhận hàng (COD)":"Pay on delivery (COD)","Đặt hàng và nhận mã QR":"Place order and get QR code",
 "Đã tạo đơn, chờ thanh toán":"Order created, awaiting payment","Vui lòng hoàn tất thanh toán trong":"Please complete payment within",
@@ -755,7 +757,7 @@ caps:[]},
 p11:{name:"Oakley Pursuit Ultra Cap Running Hat (FOS901484)",bundle:"",
 desc:["Speed up on every route with the genuine Oakley Pursuit Ultra Cap, a high-performance running cap from the eyewear and sports brand Oakley. It is made of ultra-light, ultra-breathable mesh with an elastic drawcord at the back for a snug, cool and dry fit throughout your workout.",
 "Highlights:",
-"• Genuine Oakley: Pursuit Ultra Cap, SKU FOS901484, brand new, without the original tag and packaging.",
+"• Genuine Oakley: Pursuit Ultra Cap, SKU FOS901484, brand new.",
 "• Ultra-breathable mesh: lightweight mesh lets air flow constantly and keeps your head cool during intense activity.",
 "• Inner sweatband: absorbs quickly and keeps sweat from running down your face and eyes while running.",
 "• Reflective Ellipse logo: the signature Oakley \"O\" (Ellipse) logo on the front adds an accent and improves visibility in low light.",
@@ -771,7 +773,7 @@ desc:["Speed up on every route with the genuine Oakley Pursuit Ultra Cap, a high
 p12:{name:"Oakley × '47 B1B Ellipse Snapback Hat (FOS901222) – 56–60 cm",bundle:"",
 desc:["Elevate your streetwear style with the genuine Oakley × '47 B1B Ellipse, a collaboration between Oakley eyewear and the long-established cap maker '47 Brand. It has a firm 6-panel structured shape with a flat brim and an acrylic-wool blend for a strong, upright look.",
 "Highlights:",
-"• Genuine Oakley × '47 Brand: '47 B1B Ellipse Hat, SKU FOS901222, brand new, without the original tag and packaging.",
+"• Genuine Oakley × '47 Brand: '47 B1B Ellipse Hat, SKU FOS901222, brand new.",
 "• Minimal design with embroidered accents: the signature Oakley \"O\" (Ellipse) logo embroidered on the front and the '47 number embroidered on the left side.",
 "• Acrylic-wool blend: thick, durable fabric that holds its shape well in daily use.",
 "• 6-panel structured shape and flat brim: an upright, characterful crown, and a wide flat brim that shades the sun and cuts glare; the eyelets are neatly embroidered.",
@@ -787,7 +789,7 @@ desc:["Elevate your streetwear style with the genuine Oakley × '47 B1B Ellipse,
 p13:{name:"Oakley Trucker Ellipse Cap (FOS900005-04C) – 56–60 cm",bundle:"",
 desc:["Active and breezy every day with the genuine Oakley Trucker Ellipse, a classic mesh trucker cap from the eyewear and sports brand Oakley. It has a classic 6-panel shape with a cotton front and breathable mesh back for a light, comfortable all-day feel.",
 "Highlights:",
-"• Genuine Oakley: Trucker Ellipse Hat, SKU FOS900005-04C, brand new, without the original tag and packaging.",
+"• Genuine Oakley: Trucker Ellipse Hat, SKU FOS900005-04C, brand new.",
 "• Bold red Ellipse logo: a raised red \"O\" (Ellipse) logo on the front, in strong contrast to the black fabric.",
 "• Breathable mesh back: mesh side and rear panels let air flow and keep your head cool for outings, camping or outdoor activity.",
 "• Classic 6-panel shape and curved brim: an easy-to-style trucker look, with a curved brim that shades the sun and cuts glare.",
@@ -803,7 +805,7 @@ desc:["Active and breezy every day with the genuine Oakley Trucker Ellipse, a cl
 p14:{name:"Oakley Trigger Tech Cap (FOS900898-74O)",bundle:"",
 desc:["Dry and active on every journey with the genuine Oakley Trigger Tech Cap, a performance cap from the eyewear and sports brand Oakley. It uses lightweight polyester with Hydrolix technology and perforated panels for a cool, comfortable feel when training, playing golf or out on the town.",
 "Highlights:",
-"• Genuine Oakley: Trigger Tech Cap, SKU FOS900898-74O, brand new, without the original tag and packaging.",
+"• Genuine Oakley: Trigger Tech Cap, SKU FOS900898-74O, brand new.",
 "• Hydrolix technology: Oakley's moisture management system wicks sweat quickly and keeps you dry while you move.",
 "• Antimicrobial fabric: helps limit odor so the cap stays fresh all day.",
 "• Lightweight and perforated: light fabric with perforated side and rear panels lets air circulate better.",
@@ -1179,19 +1181,21 @@ $("v-cart").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
   else if(b.dataset.cp!==undefined){ const c=cart[+b.dataset.cp]; if(c){ const v=findP(c.pid).variants.find(x=>x.name===c.vn); if(c.qty<v.remaining) c.qty++; } renderCart(); }
   else if(b.dataset.cx!==undefined){ cart.splice(+b.dataset.cx,1); renderCart(); }
   else if(b.dataset.p){ pay=b.dataset.p; renderCart(); } };
+// Số điện thoại Việt Nam: bỏ khoảng trắng, dấu chấm, gạch; +84 đổi thành 0; phải đúng 10 chữ số bắt đầu bằng 0.
+const normPhone=v=>String(v||"").replace(/[\s.\-()]/g,"").replace(/^\+84/,"0"), PHONE_RE=/^0\d{9}$/;
 $("cf").onsubmit=async e=>{
   e.preventDefault();
-  const n=$("k-name").value.trim(), ph=$("k-phone").value.replace(/[\s.\-]/g,""); let ok=true, a, aerr="";
+  const n=$("k-name").value.trim(), ph=normPhone($("k-phone").value), note=$("k-note").value.trim().slice(0,300); let ok=true, a, aerr="";
   if(!$("k-addrsel").hidden){ const st=$("k-street").value.trim().replace(/\s+/g," "), pi=$("k-prov").value, w=$("k-ward").value;
     if(!DV||pi==="") aerr=tx("Vui lòng chọn tỉnh / thành phố"); else if(!w) aerr=tx("Vui lòng chọn phường / xã"); else if(st.length<3) aerr=tx("Vui lòng nhập số nhà, tên đường");
     a=aerr?"":[st,w,DV[+pi][0]].join(", "); }
   else { a=$("k-addr").value.trim(); if(a.length<8) aerr=tx("Vui lòng nhập địa chỉ đầy đủ"); }
   $("ke-name").textContent=n.length<2?(ok=false,tx("Vui lòng nhập họ tên")):"";
-  $("ke-phone").textContent=/^(\+84|0)\d{9,10}$/.test(ph)?"":(ok=false,tx("Số điện thoại chưa đúng"));
+  $("ke-phone").textContent=PHONE_RE.test(ph)?"":(ok=false,tx("Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0"));
   $("ke-addr").textContent=aerr; if(aerr) ok=false;
   if(!ok) return;
   const btn=$("cartSubmit"); btn.disabled=true; btn.textContent=tx("Đang gửi...");
-  const r=await sb.rpc("place_order",{p_items:cart.map(c=>({product_id:c.pid,variant:c.vn,qty:c.qty})),p_pay:pay,p_name:n,p_phone:ph,p_addr:a});
+  const r=await sb.rpc("place_order",{p_items:cart.map(c=>({product_id:c.pid,variant:c.vn,qty:c.qty})),p_pay:pay,p_name:n,p_phone:ph,p_addr:a,p_note:note||null});
   btn.textContent=tx("Đặt hàng và nhận mã QR");
   if(r.error){ $("ke-addr").textContent=r.error.message.includes("sold_out")?tx("Rất tiếc, có sản phẩm vừa hết hoặc không đủ số lượng. Vui lòng kiểm tra lại giỏ hàng."):tx("Có lỗi, vui lòng thử lại."); await fetchCatalog(); renderCart(); return; }
   cart=[]; saveCart(); $("cf").reset(); fillWard(); showPay(r.data); fetchCatalog();
@@ -1299,9 +1303,9 @@ const renderTrack=o=>{
 const openTrack=code=>{ go("track"); setTimeout(()=>{ $("tk-code").value=code||""; $("tk-res").innerHTML=""; $("tk-err").textContent=""; lastTrack=null; },0); };
 $("tf").onsubmit=async e=>{
   e.preventDefault(); $("tk-err").textContent=""; $("tk-res").innerHTML=""; lastTrack=null;
-  const code=normCode($("tk-code").value), phone=$("tk-phone").value.replace(/[\s.\-]/g,"");
+  const code=normCode($("tk-code").value), phone=normPhone($("tk-phone").value);
   if(!/^O[0-9]{6}$/.test(code)){ $("tk-err").textContent=tx("Mã đơn gồm chữ O và 6 số, ví dụ O123456."); return; }
-  if(!/^(\+84|0)[0-9]{9,10}$/.test(phone)){ $("tk-err").textContent=tx("Số điện thoại chưa đúng."); return; }
+  if(!PHONE_RE.test(phone)){ $("tk-err").textContent=tx("Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0."); return; }
   const b=$("tk-go"); b.disabled=true; b.textContent=tx("Đang tra cứu...");
   try{
     const r=await sb.rpc("track_order",{p_code:code,p_phone:phone});
@@ -1340,11 +1344,11 @@ const remainingOf=(p,v)=>v.stock-orders.reduce((a,o)=>a+(OFF(o.status)?0:o.items
 const short=n=>n.replace(/ Chính Hãng.*$/,"").replace(/ \(mẫu\)/,"");
 function renderOrders(){
   const q=$("search").value.trim().toLowerCase();
-  const list=orders.filter(o=>!q||(o.code+o.name+o.phone+o.items.map(i=>i.product_name).join(" ")).toLowerCase().includes(q));
+  const list=orders.filter(o=>!q||(o.code+o.name+o.phone+(o.note||"")+o.items.map(i=>i.product_name).join(" ")).toLowerCase().includes(q));
   $("s-all").textContent=orders.length; $("s-coc").textContent=orders.filter(o=>o.status==="coc"||o.status==="dang").length; $("s-cho").textContent=orders.filter(o=>o.status==="cho").length;
   $("empty").hidden=list.length>0; if(!list.length) $("empty").textContent="Chưa có đơn nào.";
   $("tb").innerHTML=list.map(o=>`<tr><td><b>${esc(o.code)}</b><br><span class="sub" style="font-size:.75rem">${new Date(o.at).toLocaleString("vi-VN")}</span></td>
-    <td>${esc(o.name)}<br>${esc(o.phone)}<br><span class="sub" style="font-size:.8rem">${esc(o.addr)}</span></td>
+    <td>${esc(o.name)}<br>${esc(o.phone)}<br><span class="sub" style="font-size:.8rem">${esc(o.addr)}</span>${o.note?`<br><span style="font-size:.8rem;white-space:pre-wrap"><b>Ghi chú:</b> ${esc(o.note)}</span>`:""}</td>
     <td>${o.items.map(i=>esc(short(i.product_name))+(i.variant!=="Mặc định"?" · "+esc(i.variant):"")+" × "+i.qty).join("<br>")}<br><b>${fmt(o.total)}</b><br><span class="sub" style="font-size:.8rem">${o.pay==="full"?"Trả đủ ":"Cọc "}${fmt(o.deposit)}</span></td>
     <td><select data-s="${esc(o.code)}">${Object.keys(STATUS).map(k=>`<option value="${k}"${k===o.status?" selected":""}>${STATUS[k]}</option>`).join("")}</select></td>
     <td><button class="mini" data-d="${esc(o.code)}">Xoá</button></td></tr>`).join("");
@@ -1391,10 +1395,12 @@ $("prodSel").onchange=function(){ sumProd=this.value; renderSum(); };
 Array.from(document.querySelectorAll("#cur button")).forEach(b=>b.onclick=()=>{ cur=b.dataset.c; Array.from(document.querySelectorAll("#cur button")).forEach(x=>x.setAttribute("aria-pressed",x===b)); renderSum(); });
 ["c-o","c-s","c-r"].forEach(id=>$(id).oninput=()=>{ costs={o:num($("c-o").value),s:num($("c-s").value),r:num($("c-r").value)||26000}; renderSum(); $("costMsg").textContent="Chưa lưu"; });
 $("saveCost").onclick=async()=>{ $("costMsg").textContent="Đang lưu..."; const r=await sb.from("settings").upsert({key:"costs",value:costs}); $("costMsg").textContent=r.error?"Lỗi lưu: "+r.error.message:"Đã lưu"; };
+// Ô do khách gõ: thêm dấu ' phía trước nếu bắt đầu bằng = + - @ để Excel không chạy như công thức
+const safeCell=v=>{ const t=String(v==null?"":v); return /^[=+\-@\t\r]/.test(t)?"'"+t:t; };
 $("csv").onclick=()=>{
   const L=orders.filter(inRange).filter(o=>sumProd==="all"||o.items.some(i=>i.product_id===sumProd)), q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
-  const rows=[["Mã đơn","Thời gian","Tên","SĐT","Địa chỉ","Sản phẩm","Tổng số lượng","Giá trị đơn (VND)","Số tiền chuyển khoản (VND)","Hình thức","Trạng thái","Lãi ước tính (VND)"]];
-  L.forEach(o=>rows.push([o.code,new Date(o.at).toLocaleString("vi-VN"),o.name,o.phone,o.addr,o.items.map(i=>short(i.product_name)+(i.variant!=="Mặc định"?" · "+i.variant:"")+" × "+i.qty).join("; "),qtyOf(o),o.total,o.deposit,o.pay==="full"?"Trả đủ":"Đặt cọc",STATUS[o.status]||o.status,OFF(o.status)?0:profitOf(o)]));
+  const rows=[["Mã đơn","Thời gian","Tên","SĐT","Địa chỉ","Sản phẩm","Tổng số lượng","Giá trị đơn (VND)","Số tiền chuyển khoản (VND)","Hình thức","Trạng thái","Lãi ước tính (VND)","Ghi chú của khách"]];
+  L.forEach(o=>rows.push([o.code,new Date(o.at).toLocaleString("vi-VN"),o.name,o.phone,o.addr,o.items.map(i=>short(i.product_name)+(i.variant!=="Mặc định"?" · "+i.variant:"")+" × "+i.qty).join("; "),qtyOf(o),o.total,o.deposit,o.pay==="full"?"Trả đủ":"Đặt cọc",STATUS[o.status]||o.status,OFF(o.status)?0:profitOf(o),safeCell(o.note)]));
   const blob=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="don-hang.csv"; document.body.appendChild(a); a.click(); a.remove(); };
 
