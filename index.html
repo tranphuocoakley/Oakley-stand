@@ -612,7 +612,7 @@ desc:["Elevate the display of your eyewear collection with the purpose-built Oak
 "- Optimized 3-tier design: shows 3 pairs of glasses neatly at the same time, one above the other.",
 "- Secure hold: each tier has a nose-pad rest and temple grips that reduce slipping and scratches.",
 "- Clear version: premium acrylic with the OAKLEY logo engraved on the base.",
-"- Matte Black version: metallic OAKLEY logo on the base, plus a clip on top of the stand for a name or price card.",
+"- Matte Black version: metallic OAKLEY logo on the base.",
 "- Ideal for collection cabinets, work desks, or the counter of a sports eyewear store."].join("\n"),
 caps:["Collection cabinet: 3 pairs on one stand, compact and easy to admire.","Desk or personal collection corner: glasses stand firmly on the temple grips, with the OAKLEY logo engraved on the base.","Sports eyewear store counter: saves space and makes each pair stand out."]},
 p2:{name:"Oakley Large Metal Vault Hard Glasses Case (07-255)",bundle:"1 Oakley microbag and 1 official lens cloth",
@@ -1104,7 +1104,8 @@ let GAL=null, galKey="";
 const galMark=i=>{ imgIdx=i; document.querySelectorAll("#pv-hero .thumbs button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i)); };
 const galStop=()=>{ if(GAL) GAL.stop(); };
 const openProduct=p=>{
-  P=p; const f=p.variants.findIndex(v=>v.remaining>0); vi=f<0?0:f; imgIdx=0; qty=1; szPicked=false; $("pv-msg").textContent=""; $("pv-sizes").classList.remove("need");
+  // Mở trang ở phiên bản rẻ nhất còn hàng (khớp giá "Từ ..." ngoài danh sách); bằng giá thì lấy phiên bản đứng trước.
+  P=p; let f=-1; p.variants.forEach((v,i)=>{ if(v.remaining>0&&(f<0||vp(p,v)<vp(p,p.variants[f]))) f=i; }); vi=f<0?0:f; imgIdx=0; qty=1; szPicked=false; $("pv-msg").textContent=""; $("pv-sizes").classList.remove("need");
   fillProductText(); show("product"); refreshProduct();
 };
 const refreshProduct=()=>{
