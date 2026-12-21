@@ -592,6 +592,7 @@ const EN={
 "Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.":"We haven't received your {kind} yet. Please transfer <b>{amt}</b> and enter the exact order code <b>{code}</b> as the transfer memo.",
 "BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.":"BGR has received your payment. Your order is being prepared and will be delivered 10–14 days after payment is confirmed.",
 "Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng.":"Your order is on its way. Please have the remaining amount ready to pay on delivery.",
+"Đơn hàng đang trên đường giao đến bạn. Bạn đã thanh toán đủ, không cần trả thêm khi nhận hàng.":"Your order is on its way. You have paid in full, so there is nothing more to pay on delivery.",
 "Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!":"Your order has been delivered. Thank you for choosing BGR!",
 "Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé.":"This order has been cancelled. If you need help, contact BGR on Facebook.",
 "Ngày đặt":"Order date","Tiền đặt cọc":"Deposit","Nhắn tin cho BGR":"Message BGR",
@@ -1284,7 +1285,7 @@ const renderTrack=o=>{
   const steps=st==="huy"||st==="het"?`<div class="trk-cancel">${tx(st==="het"?"Đơn đã tự huỷ":"Đơn đã huỷ")}</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((sx,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${tx(sx)}</span></div>`).join("")}</div>`;
   const msg={cho:payOver?tx("BGR đang chờ xác nhận tiền cho đơn này. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và cập nhật trạng thái đơn. Nếu BGR chưa nhận được tiền, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.",{m:o.hold_min||HOLD_MIN}):tx("Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.",{kind:tx(o.pay==="full"?"thanh toán":"đặt cọc"),amt:fmt(o.deposit),code:esc(o.code)}),
     coc:tx("BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán."),
-    dang:tx("Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng."),
+    dang:tx(o.pay==="full"?"Đơn hàng đang trên đường giao đến bạn. Bạn đã thanh toán đủ, không cần trả thêm khi nhận hàng.":"Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng."),
     giao:tx("Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!"),
     huy:tx("Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé."),
     het:tx("Đơn đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.",{m:o.hold_min||HOLD_MIN})}[st]||"";
