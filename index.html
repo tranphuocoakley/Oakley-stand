@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>BGR – Phụ kiện Oakley chính hãng</title>
 <link rel="icon" type="image/png" href="img/logo.png">
-<meta name="claude:search" content="BGR: cửa hàng phụ kiện Oakley chính hãng. Kệ trưng bày kính, hộp đựng kính, móc khóa. Chọn sản phẩm, thêm vào giỏ hàng, điền thông tin, quét QR đặt cọc. Có trang quản lý đơn hàng, tổng hợp doanh thu lãi và quản lý sản phẩm. Nền đen, màu cam, dùng tốt trên điện thoại.">
+<meta name="claude:search" content="BGR: cửa hàng phụ kiện Oakley chính hãng. Kệ trưng bày kính, hộp đựng kính, móc khóa. Chọn sản phẩm, thêm vào giỏ hàng, điền thông tin, quét QR thanh toán. Có trang quản lý đơn hàng, tổng hợp doanh thu lãi và quản lý sản phẩm. Nền đen, màu cam, dùng tốt trên điện thoại.">
 <meta name="description" content="BGR – phụ kiện Oakley chính hãng: kệ trưng bày kính, hộp đựng kính, mũ, móc khóa, dây đeo kính. Đặt hàng online nhanh chóng.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BGR">
@@ -81,6 +81,7 @@ button.btn-o{border:0;cursor:pointer}
 .cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;font:inherit;font-weight:600;font-size:.85rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 15px;cursor:pointer}
 .cats button[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.cats .cn{font-weight:400;font-size:.75rem;opacity:.7;margin-left:2px}
 .grid{scroll-margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:4px 0 20px}
 .pager[hidden]{display:none}
@@ -346,8 +347,8 @@ table:has(#tb){min-width:640px}
   </div>
   <ul class="trust">
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Hàng chính hãng</b>Sản phẩm Oakley chính hãng</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><b>Giao tận nhà</b>10–14 ngày, miễn phí khi trả đủ</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h3v3h-3zM19 14v1M14 19h1M18 18h2v2h-2z"/></svg><span><b>Thanh toán bằng QR</b>Đặt cọc hoặc trả đủ</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><b>Giao tận nhà</b>10–14 ngày, miễn phí vận chuyển</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h3v3h-3zM19 14v1M14 19h1M18 18h2v2h-2z"/></svg><span><b>Thanh toán bằng QR</b>Thanh toán trước 100%</span></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>Hỗ trợ trực tiếp</b>Nhắn tin qua Facebook</span></li>
   </ul>
   <div class="cats" id="cats" role="group" aria-label="Loại sản phẩm"></div>
@@ -402,11 +403,8 @@ table:has(#tb){min-width:640px}
     <div id="k-addr-wrap" hidden><label for="k-addr">Địa chỉ nhận hàng</label><textarea id="k-addr" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành"></textarea></div>
     <div class="err" id="ke-addr"></div>
     <label for="k-note">Ghi chú cho shop <span class="opt-l">(không bắt buộc)</span></label><textarea id="k-note" maxlength="300" rows="2" placeholder="Ví dụ: giao giờ hành chính, gọi trước khi giao"></textarea>
-    <label>Hình thức thanh toán</label>
-    <div class="opts" id="pays2"></div>
-    <div class="row tot"><span>Tổng đơn</span><b id="k-sum"></b></div>
-    <div class="row"><span>Chuyển khoản ngay</span><b id="k-payNow"></b></div>
-    <div class="row"><span>Trả khi nhận hàng (COD)</span><b id="k-remain"></b></div>
+    <div class="row tot"><span>Tổng thanh toán</span><b id="k-sum"></b></div>
+    <div class="note" style="margin:6px 0 4px">Thanh toán trước 100%, miễn phí vận chuyển</div>
     <button class="btn" id="cartSubmit" type="submit">Đặt hàng và nhận mã QR</button>
   </form>
 </section>
@@ -424,7 +422,6 @@ table:has(#tb){min-width:640px}
     <div class="qr" id="p-qr"></div>
     <div id="p-save"></div>
     <div class="row" id="p-deprow"><span id="p-lbl"></span><b id="p-dep"></b></div>
-    <div class="row" id="p-remrow"><span>Trả khi nhận hàng</span><b id="p-rem"></b></div>
     <div class="row"><span>Sản phẩm</span><b id="p-item" style="font-weight:600"></b></div>
     <div class="row"><span>Tổng đơn</span><b id="p-total"></b></div>
     <div class="note" id="p-ship" style="margin-top:8px">Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.</div>
@@ -526,7 +523,7 @@ table:has(#tb){min-width:640px}
 <script>
 // ===== CẤU HÌNH =====
 const BANK={bin:"970423",acc:"00003928800",name:"DANG DIEM QUYNH",label:"TPBank"};
-const POLICY=["Giao tận nhà sau 10–14 ngày","Cước vận chuyển 30–50k tuỳ khu vực, thu hộ (COD)","<b>Thanh toán đủ trước: miễn phí vận chuyển</b>"];
+const POLICY=["Giao tận nhà sau 10–14 ngày","<b>Thanh toán trước 100%, miễn phí vận chuyển</b>"];
 const PAY_MIN=5; // thời gian thanh toán trên trang: hết giờ thì đóng QR, hiện bảng cảm ơn
 const HOLD_MIN=20; // dự phòng: thời gian giữ đơn thật do máy chủ trả về (hàm bgr_hold_minutes)
 
@@ -539,8 +536,8 @@ const EN={
 "Kệ trưng bày, hộp đựng kính, mũ và phụ kiện. Đặt online, thanh toán bằng mã QR.":"Display stands, glasses cases, caps and accessories. Order online and pay with a QR code.",
 "Tra cứu đơn hàng":"Track your order","Nhắn tin tư vấn":"Message us",
 "Hàng chính hãng":"Genuine products","Sản phẩm Oakley chính hãng":"Authentic Oakley products",
-"Giao tận nhà":"Home delivery","10–14 ngày, miễn phí khi trả đủ":"10–14 days, free when paid in full",
-"Thanh toán bằng QR":"Pay by QR","Đặt cọc hoặc trả đủ":"Deposit or full payment",
+"Giao tận nhà":"Home delivery","10–14 ngày, miễn phí vận chuyển":"10–14 days, free shipping",
+"Thanh toán bằng QR":"Pay by QR","Thanh toán trước 100%":"Pay 100% upfront","Thanh toán trước 100%, miễn phí vận chuyển":"Pay 100% upfront, free shipping","<b>Thanh toán trước 100%, miễn phí vận chuyển</b>":"<b>Pay 100% upfront, free shipping</b>","Tổng thanh toán":"Total to pay","Số tiền cần chuyển":"Amount to transfer","Quét mã QR để thanh toán 100%, miễn phí vận chuyển.":"Scan the QR code to pay 100% upfront, free shipping.","Đã thanh toán":"Paid","còn {n}":"{n} in stock","hết hàng":"sold out",
 "Hỗ trợ trực tiếp":"Direct support","Nhắn tin qua Facebook":"Message us on Facebook",
 "Loại sản phẩm":"Product category",
 "← Tất cả sản phẩm":"← All products","Mô tả sản phẩm":"Product description","Ứng dụng thực tế":"In use",
@@ -1030,7 +1027,7 @@ const shoeHtml=(P,vi)=>{ const cur=sizeOf(P.variants[vi]), cols=shoeCols(P), sho
 const tabsHtml=(P,vi)=>P.variants.map((x,i)=>`<button type="button" data-vi="${i}" aria-pressed="${i===vi}"><span>${esc(tx(x.name))}<em>${x.remaining?tx("Còn {n}",{n:x.remaining}):tx("Hết hàng")}</em></span></button>`).join("");
 
 // ===== KHÁCH HÀNG =====
-let szPicked=false,catalog=[],P=null,vi=0,imgIdx=0,qty=1,pay="coc",cdTimer=null,cart=[],curView="home";
+let szPicked=false,catalog=[],P=null,vi=0,imgIdx=0,qty=1,pay="full",cdTimer=null,cart=[],curView="home";
 try{ cart=JSON.parse(localStorage.getItem("bgr_cart_v1")||"[]"); if(!Array.isArray(cart)) cart=[]; }catch(e){ cart=[]; }
 const saveCart=()=>{ try{ localStorage.setItem("bgr_cart_v1",JSON.stringify(cart)); }catch(e){} $("cartN").textContent=cart.reduce((a,c)=>a+c.qty,0); };
 const findP=id=>catalog.find(x=>x.id===id);
@@ -1052,9 +1049,11 @@ const renderHome=()=>{
   const cats=["Kệ trưng bày","Hộp đựng kính","Mũ","Giày dép","Túi & balo","Quần áo","Phụ kiện"].filter(c=>list.some(p=>catOf(p)===c));
   if(cat!=="all"&&!cats.includes(cat)) cat="all";
   $("cats").hidden=cats.length<2;
-  $("cats").innerHTML=["all",...cats].map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==="all"?tx("Tất cả"):esc(tx(c))}</button>`).join("");
+  const inStock=p=>p.variants.some(v=>v.remaining>0), cnt=c=>list.filter(p=>(c==="all"||catOf(p)===c)&&inStock(p)).length;
+  $("cats").innerHTML=["all",...cats].map(c=>{ const n=cnt(c); return `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==="all"?tx("Tất cả"):esc(tx(c))} <small class="cn">${n?tx("còn {n}",{n}):tx("hết hàng")}</small></button>`; }).join("");
   $("grid").removeAttribute("aria-busy");
-  const shown=list.filter(p=>cat==="all"||catOf(p)===cat), pages=Math.max(1,Math.ceil(shown.length/PER));
+  // Món còn hàng xếp trước, món hết hàng xếp sau; trong mỗi nhóm giữ nguyên thứ tự cũ.
+  const shown=list.filter(p=>cat==="all"||catOf(p)===cat).map((p,i)=>[p,i]).sort((a,b)=>(inStock(b[0])-inStock(a[0]))||(a[1]-b[1])).map(x=>x[0]), pages=Math.max(1,Math.ceil(shown.length/PER));
   if(page>pages) page=pages; if(page<1) page=1;
   renderPager(pages,shown.length);
   $("grid").innerHTML=shown.slice((page-1)*PER,page*PER).map(p=>{ const tot=p.variants.reduce((a,v)=>a+v.remaining,0); const vv=p.variants.find(v=>v.images.length);
@@ -1172,17 +1171,15 @@ const renderCart=()=>{
   saveCart();
   $("cartList").innerHTML=rows.join("")||'<p class="sub" style="padding:12px 0">'+tx("Giỏ hàng đang trống.")+' <a href="#home" style="color:var(--gold)">'+tx("Xem sản phẩm")+'</a></p>';
   $("cf").hidden=!cart.length; if(cart.length){ loadDV(); fillProv(); }
-  const {total,dep,bad}=cartTotals(), now=pay==="full"?total:dep;
-  $("k-sum").textContent=fmt(total); $("k-payNow").textContent=fmt(now);
-  $("k-remain").textContent=pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(total-now)});
-  $("pays2").innerHTML=`<button type="button" data-p="coc" aria-pressed="${pay==="coc"}"><span>${tx("Đặt cọc")}<em>${fmt(dep)}</em></span></button><button type="button" data-p="full" aria-pressed="${pay==="full"}"><span>${tx("Thanh toán đủ")}<em>${tx("Miễn phí vận chuyển")}</em></span></button>`;
+  const {total,bad}=cartTotals(); pay="full";
+  $("k-sum").textContent=fmt(total);
   $("cartSubmit").disabled=bad||!total;
 };
 $("v-cart").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.cm!==undefined){ const c=cart[+b.dataset.cm]; if(c&&c.qty>1) c.qty--; renderCart(); }
   else if(b.dataset.cp!==undefined){ const c=cart[+b.dataset.cp]; if(c){ const v=findP(c.pid).variants.find(x=>x.name===c.vn); if(c.qty<v.remaining) c.qty++; } renderCart(); }
   else if(b.dataset.cx!==undefined){ cart.splice(+b.dataset.cx,1); renderCart(); }
-  else if(b.dataset.p){ pay=b.dataset.p; renderCart(); } };
+  };
 // Số điện thoại Việt Nam: bỏ khoảng trắng, dấu chấm, gạch; +84 đổi thành 0; phải đúng 10 chữ số bắt đầu bằng 0.
 const normPhone=v=>String(v||"").replace(/[\s.\-()]/g,"").replace(/^\+84/,"0"), PHONE_RE=/^0\d{9}$/;
 $("cf").onsubmit=async e=>{
@@ -1209,9 +1206,8 @@ const fillPay=o=>{
   const m=o.hold_min||HOLD_MIN;
   $("cdn").textContent=tx("Hết thời gian này, mã QR sẽ đóng lại. Nếu BGR chưa nhận được tiền, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.",{m});
   $("p-code").textContent=o.code; $("p-dep").textContent=fmt(o.deposit);
-  $("p-lbl").textContent=tx(o.pay==="full"?"Số tiền cần chuyển (thanh toán đủ)":"Số tiền đặt cọc");
-  $("p-sub").textContent=tx(o.pay==="full"?"Quét mã QR để thanh toán đủ, được miễn phí vận chuyển.":"Quét mã QR để đặt cọc giữ đơn.");
-  $("p-rem").textContent=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
+  $("p-lbl").textContent=tx("Số tiền cần chuyển");
+  $("p-sub").textContent=tx("Quét mã QR để thanh toán 100%, miễn phí vận chuyển.");
   $("p-item").innerHTML=o.items.map(i=>esc(lang==="en"?tname(i.product_name):i.product_name.replace(/ Chính Hãng.*$/,""))+(i.variant!=="Mặc định"?" · "+esc(tx(i.variant)):"")+" × "+i.qty).join("<br>"); $("p-total").textContent=fmt(o.total);
   $("p-who").textContent=o.name+" · "+o.phone; $("p-addr").textContent=o.addr;
   const q=makeQR(o.deposit,o.code);
@@ -1290,7 +1286,6 @@ const renderTrack=o=>{
     huy:tx("Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé."),
     het:tx("Đơn đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.",{m:o.hold_min||HOLD_MIN})}[st]||"";
   const lines=(o.items||[]).map(i=>`<div class="row"><span>${esc(tname(i.product_name))}<br><small>${esc(tx(i.variant))} × ${i.qty}</small></span><b>${fmt(i.unit_price*i.qty)}</b></div>`).join("");
-  const rem=o.pay==="full"?tx("0đ (miễn phí vận chuyển)"):tx("{a} + cước 30–50k",{a:fmt(o.total-o.deposit)});
   const qr="";
   $("tk-res").innerHTML=`<div class="card"><div class="row"><span>${tx("Mã đơn hàng")}</span><b style="color:var(--gold)">${esc(o.code)}</b></div>
     <div class="row"><span>${tx("Ngày đặt")}</span><b>${fmtDate(o.created_at)}</b></div>
@@ -1298,8 +1293,7 @@ const renderTrack=o=>{
     ${steps}<div class="trk-msg ${st}">${msg}</div>${qr}
     <div style="margin-top:8px">${lines}</div>
     <div class="row tot"><span>${tx("Tổng đơn")}</span><b>${fmt(o.total)}</b></div>
-    ${st==="huy"||st==="het"||payOver?"":`<div class="row"><span>${tx(o.pay==="full"?"Thanh toán đủ":"Tiền đặt cọc")}</span><b>${fmt(o.deposit)}</b></div>`}
-    ${st==="giao"||st==="huy"||st==="het"?"":`<div class="row"><span>${tx("Trả khi nhận hàng")}</span><b>${rem}</b></div>`}
+    ${st==="huy"||st==="het"||payOver?"":`<div class="row"><span>${tx("Đã thanh toán")}</span><b>${fmt(o.deposit)}</b></div>`}
     <a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">${tx("Nhắn tin cho BGR")}</a></div>`;
 };
 const openTrack=code=>{ go("track"); setTimeout(()=>{ $("tk-code").value=code||""; $("tk-res").innerHTML=""; $("tk-err").textContent=""; lastTrack=null; },0); };
@@ -1419,7 +1413,7 @@ function renderEditor(){
   const box=$("prodBox"), isNew=!products.some(p=>p.id===ed.id);
   box.innerHTML=`<div class="card ed"><h2>${isNew?"Thêm sản phẩm":"Sửa sản phẩm"}</h2>
     <label style="margin-top:0">Tên sản phẩm</label><input data-f="name" value="${esc(ed.name)}">
-    <div class="grid2"><div><label>Giá bán (đ)</label><input data-f="price" inputmode="numeric" value="${ed.price||""}"></div><div><label>Tiền cọc / sản phẩm (đ)</label><input data-f="deposit" inputmode="numeric" value="${ed.deposit||""}"></div></div>
+    <label>Giá bán (đ)</label><input data-f="price" inputmode="numeric" value="${ed.price||""}">
     <label>Đi kèm (hiện dưới giá, ví dụ: 1 micro bag và 1 khăn lau kính). Để trống nếu không có</label><input data-f="bundle" value="${esc(ed.bundle||"")}">
     <label>Mô tả (dòng bắt đầu bằng "- " hoặc "• " sẽ thành gạch đầu dòng)</label><textarea data-f="description" style="min-height:140px">${esc(ed.description)}</textarea>
     <label class="chk"><input type="checkbox" data-f="active"${ed.active?" checked":""}> Đang bán (hiện trên trang chủ)</label>
