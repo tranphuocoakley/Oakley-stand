@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="bghome">
 <head>
 <meta charset="utf-8">
 <title>BGR – Phụ kiện Oakley chính hãng</title>
@@ -319,9 +319,69 @@ table:has(#tb){min-width:640px}
 .topbar .rt{gap:6px}
 @media(max-width:430px){.topbar .cb{padding:8px 9px;gap:5px}.topbar .lg span{display:none}.lsw button{padding:8px 8px;min-width:34px}}
 
+
+/* ---- nền chuyển động trang chủ (Mạch cyber) ---- */
+#bgc{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;display:none;pointer-events:none}
+html.bghome{background:#0c0c0e}
+html.bghome body{background:transparent}
+html.bghome:not(.nobg) #bgc{display:block}
+html.bghome.nobg{background:radial-gradient(ellipse at 70% 20%,#34353a,#0c0c0e 60%) fixed}
+html.bghome .pager .pinfo,html.bghome .pager .dots,html.bghome #grid>.sub{color:#b9b9b4}
 </style>
 </head>
 <body>
+<canvas id="bgc" aria-hidden="true"></canvas>
+<script>
+/* Nền chuyển động "Mạch cyber" sau trang chủ: chỉ chạy ở trang chủ, đứng yên khi máy bật giảm chuyển động */
+(function(){
+const COMMON=`precision highp float;
+uniform vec2 uRes;uniform float uT;uniform float uS;uniform vec2 uP;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*vn(p);p=m*p;a*=.5;}return v;}
+vec2 UV(){vec2 uv=gl_FragCoord.xy/uRes.y;uv.y+=uS;uv+=uP*.02;return uv;}
+float grain(){return h21(gl_FragCoord.xy+fract(uT*7.)*100.)-.5;}
+const vec3 ORG=vec3(.95,.42,.07);`;
+const FRAG=`void main(){vec2 uv=UV();float sp=.07;vec2 g=uv/sp;vec2 gi=floor(g),f=fract(g);float px=1.4/uRes.y/sp;
+  float n=fbm(uv*5.);vec3 c=vec3(.045,.047,.052)*(.7+.6*n)+vec3(.03)*(fbm(uv*40.)-.5);
+  float hb=step(.58,h21(gi+.13)),hl=step(.58,h21(gi+.71));
+  float lb=hb*(1.-smoothstep(0.,px*1.3,abs(f.y)));float ll=hl*(1.-smoothstep(0.,px*1.3,abs(f.x)));
+  float nb=hb*hl*(1.-smoothstep(.06,.06+px*1.5,length(f)));
+  float ring=step(.85,h21(gi+.37))*(1.-smoothstep(px,px*2.2,abs(length(f-.5)-.18)));
+  c+=vec3(.22,.23,.25)*max(max(lb,ll),nb)*.85+vec3(.16)*ring*.5;
+  float spd=.18+.35*h21(gi+3.1);float ph=fract(uT*spd+h21(gi+5.3));
+  float pb=hb*exp(-pow((f.x-ph)*9.,2.))*(1.-smoothstep(0.,px*3.,abs(f.y)));
+  float ph2=fract(uT*spd*1.2+h21(gi+8.7));
+  float pl=hl*exp(-pow((f.y-ph2)*9.,2.))*(1.-smoothstep(0.,px*3.,abs(f.x)));
+  float act=step(.62,h21(gi+floor(uT*.25)+.9));
+  c+=ORG*(pb+pl)*act*2.2+ORG*nb*act*.6;
+  vec2 sv=gl_FragCoord.xy/uRes-.5;c*=1.-.5*dot(sv,sv);
+  gl_FragColor=vec4(c+grain()*.025,1.);}`;
+const VERT='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const cv=document.getElementById('bgc'),root=document.documentElement;
+const mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+let gl=null,P=null,dead=false,raf=0,last=0,t0=performance.now(),home=root.classList.contains('bghome'),vis=!document.hidden;
+try{gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});}catch(e){gl=null;}
+if(gl){try{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw 0;return o;};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,COMMON+FRAG));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw 0;
+  gl.useProgram(p);P={r:gl.getUniformLocation(p,'uRes'),t:gl.getUniformLocation(p,'uT'),s:gl.getUniformLocation(p,'uS'),p:gl.getUniformLocation(p,'uP')};
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+}catch(e){gl=null;}}
+if(!gl){root.classList.add('nobg');return;}
+const size=()=>{const w=Math.max(1,Math.round(innerWidth*.6)),h=Math.max(1,Math.round(innerHeight*.6));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}};
+const draw=t=>{if(dead)return;size();gl.uniform2f(P.r,cv.width,cv.height);gl.uniform1f(P.t,t);gl.uniform1f(P.s,-scrollY/innerHeight*.12);gl.uniform2f(P.p,0,0);gl.drawArrays(gl.TRIANGLES,0,3);};
+const loop=n=>{raf=0;if(n-last>=31){last=n;draw((n-t0)/1000);}if(run())raf=requestAnimationFrame(loop);};
+const run=()=>home&&vis&&!mq.matches;
+const kick=()=>{if(run()){if(!raf)raf=requestAnimationFrame(loop);}else{if(raf){cancelAnimationFrame(raf);raf=0;}if(home)draw(8);}};
+window.__bgView=on=>{home=on;kick();};
+addEventListener('resize',()=>{if(!run()&&home)draw(8);});
+addEventListener('scroll',()=>{if(!run()&&home)draw(8);},{passive:true});
+document.addEventListener('visibilitychange',()=>{vis=!document.hidden;kick();});
+if(mq.addEventListener)mq.addEventListener('change',kick);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;if(raf)cancelAnimationFrame(raf);raf=0;root.classList.add('nobg');});
+kick();
+})();
+</script>
 <main>
 
 
@@ -1041,7 +1101,7 @@ const pmin=p=>Math.min(...priced(p)), pmax=p=>Math.max(...priced(p));
 const inCartQty=(pid,vn)=>(cart.find(c=>c.pid===pid&&c.vn===vn)||{qty:0}).qty;
 const VIEWS=["home","product","cart","pay","thanks","track","admin"];
 const closeCt=()=>{ $("ctPop").hidden=true; $("ctBtn").setAttribute("aria-expanded","false"); };
-const show=v=>{ closeCt(); curView=v; if(v!=="product"){ galStop(); galKey=""; } if(v!=="pay") clearInterval(cdTimer); VIEWS.forEach(x=>$("v-"+x).hidden=x!==v); $("topbar").hidden=!["home","product","cart"].includes(v); window.scrollTo(0,0); };
+const show=v=>{ closeCt(); curView=v; document.documentElement.classList.toggle("bghome",v==="home"); if(window.__bgView) window.__bgView(v==="home"); if(v!=="product"){ galStop(); galKey=""; } if(v!=="pay") clearInterval(cdTimer); VIEWS.forEach(x=>$("v-"+x).hidden=x!==v); $("topbar").hidden=!["home","product","cart"].includes(v); window.scrollTo(0,0); };
 $("ctBtn").onclick=e=>{ e.stopPropagation(); const h=$("ctPop").hidden; $("ctPop").hidden=!h; $("ctBtn").setAttribute("aria-expanded",String(h)); };
 document.addEventListener("click",e=>{ if(!e.target.closest("#ctPop")&&!e.target.closest("#ctBtn")) closeCt(); });
 const go=h=>{ if(location.hash==="#"+h) route(); else location.hash=h; };
