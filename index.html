@@ -599,7 +599,7 @@ kick();
         <tr><td><b>Mắt trái</b><br><small>MT / OS</small></td><td><select id="ln-sL" aria-label="Độ cận mắt trái"></select></td><td><select id="ln-cL" aria-label="Độ loạn mắt trái"></select></td><td><input id="ln-aL" inputmode="numeric" maxlength="3" aria-label="Trục mắt trái" placeholder="0-180"></td></tr>
       </tbody>
     </table>
-    <p class="sub" style="font-size:.82rem;margin:8px 0 0">Bạn xem các số này trên toa kính hoặc phiếu đo mắt. Cận và loạn ghi dấu âm (−). Không bị loạn thì chọn 0.00, ô trục sẽ tự khoá. Toa có số dương (dấu +), có ADD (độ đọc sách), PRISM (lăng kính), hoặc trên 4 độ thì <a href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">nhắn BGR</a> để được tư vấn.</p>
+    <p class="sub" style="font-size:.82rem;margin:8px 0 0">Bạn xem các số này trên toa kính hoặc phiếu đo mắt. Cận và loạn ghi dấu âm (−). Không bị loạn thì chọn 0.00, ô trục sẽ tự khoá. Toa có số dương (dấu +), có ADD (độ đọc sách), PRISM (lăng kính), hoặc cận trên 4 độ, loạn trên 3 độ thì <a href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">nhắn BGR</a> để được tư vấn.</p>
     <label for="ln-pd">Khoảng cách đồng tử nhìn xa (PD, mm) <span class="opt-l">(không bắt buộc)</span></label>
     <input id="ln-pd" maxlength="11" inputmode="decimal" placeholder="Ví dụ 63">
     <p class="sub" style="font-size:.82rem;margin:6px 0 0">PD là khoảng cách giữa hai con ngươi, thường ghi trên toa kính. Toa ghi riêng từng mắt thì nhập mắt phải trước, ví dụ 31/32. Chưa có thì cứ để trống, shop sẽ nhắn hỏi bạn.</p>
@@ -1444,7 +1444,7 @@ const lnModel=s=>{ s=lnSku(s); if(!LENS||!LENS.skus||s.length>20||!/^[O0]{0,2}\d
 const lnCoats=()=>LENS?Object.entries(LENS.coats||{}).filter(([,c])=>!c.off).sort((a,b)=>(a[1].sort||0)-(b[1].sort||0)):[];
 const lnTypes=()=>LENS?Object.entries(LENS.lenses||{}).filter(([,l])=>!l.off):[];
 const lnPrice=(l,pid)=>{ if(!LENS||!l) return null; if(l.route==="buy"&&pid&&!(LENS.frames&&LENS.frames[pid])) return null; if(l.route==="own"&&!lnModel(l.sku)) return null;
-  if(l.type==="rx"&&l.rx){ const m=+(LENS.max||4); if(["R","L"].some(e=>!l.rx[e]||+l.rx[e].s< -m||+l.rx[e].c< -m)) return null; }
+  if(l.type==="rx"&&l.rx){ const m=+(LENS.max||4), mc=+(LENS.maxCyl||m); if(["R","L"].some(e=>!l.rx[e]||+l.rx[e].s< -m||+l.rx[e].c< -mc)) return null; }
   const lz=LENS.lenses&&LENS.lenses[l.type]; if(!lz||lz.off) return null; let p=+lz.price||0; if(l.extra){ const c=LENS.coats&&LENS.coats[l.extra]; if(!c||c.off) return null; if(l.extra==="prizm"&&!lnPZ(l.prizm)) return null; p+=+(c[l.type]||0); } return p; };
 const lnPZ=id=>((LENS&&LENS.prizm)||[]).find(z=>z.id===id);
 const lnXName=l=>!l.extra?"":l.extra==="prizm"&&lnPZ(l.prizm)?lnPZ(l.prizm).name:((LENS&&LENS.coats[l.extra])||{}).name||"";
@@ -1457,10 +1457,10 @@ const lnRow=(c,i)=>{ const p=c.pid&&findP(c.pid), v=p&&p.variants.find(x=>x.name
   const img=(v&&v.images[0])||(pz&&pz.img)||"img/trong-can/flak2-1.jpg", out=c.lens.route==="buy"&&v&&v.remaining<=0, tot=lp==null?null:lp+(v?vp(p,v):0);
   const t=c.lens.route==="own"?tx("Tròng cho gọng Flak 2.0 của bạn"):pshort(p)+" + "+tx("tròng");
   return `<div class="crow"><img alt="" src="${esc(img)}"><div class="ct"><b>${esc(t)}</b>${lnDesc(c).map(x=>`<span>${esc(x)}</span>`).join("")}<span><b style="display:inline;font-size:.86rem">${tot==null?esc(tx(LENS?"Lựa chọn tròng này không còn, bạn xoá và chọn lại nhé":lnLoad?"Đang tải giá...":"Chưa tải được giá tròng. Bạn tải lại trang, hoặc xoá dòng này để đặt các món khác.")):fmt(tot)}</b></span>${out?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':lnOver(c)?'<span class="neg">'+esc(tx("Mã gọng này chỉ còn {n}, giỏ đang có nhiều hơn. Bạn xoá bớt một dòng nhé.",{n:v.remaining}))+'</span>':""}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; };
-const lnSteps=()=>{ const m=+((LENS&&LENS.max)||4), a=[]; for(let k=0;k<=m*4;k++) a.push(k?(-k/4).toFixed(2):"0.00"); return a; };
-const lnFill=()=>{ if(lnFilled||!LENS) return; lnFilled=true; const st=lnSteps(), over=`<option value="over">${esc(tx("Trên {m} độ",{m:LENS.max||4}))}</option>`;
+const lnSteps=mx=>{ const m=+(mx||(LENS&&LENS.max)||4), a=[]; for(let k=0;k<=m*4;k++) a.push(k?(-k/4).toFixed(2):"0.00"); return a; };
+const lnFill=()=>{ if(lnFilled||!LENS) return; lnFilled=true; const st=lnSteps(), mc=+(LENS.maxCyl||LENS.max||4), stc=lnSteps(mc), over=`<option value="over">${esc(tx("Trên {m} độ",{m:LENS.max||4}))}</option>`, overc=`<option value="over">${esc(tx("Trên {m} độ",{m:mc}))}</option>`;
   ["R","L"].forEach(e=>{ $("ln-s"+e).innerHTML=`<option value="">${esc(tx("Chọn"))}</option>`+st.map(x=>`<option>${x}</option>`).join("")+over;
-    $("ln-c"+e).innerHTML=`<option value="">${esc(tx("Chọn"))}</option>`+st.map(x=>`<option>${x}</option>`).join("")+over; $("ln-c"+e).value=""; }); lnAxis(); };
+    $("ln-c"+e).innerHTML=`<option value="">${esc(tx("Chọn"))}</option>`+stc.map(x=>`<option>${x}</option>`).join("")+overc; $("ln-c"+e).value=""; }); lnAxis(); };
 const lnAxis=()=>["R","L"].forEach(e=>{ const c=$("ln-c"+e).value, on=c!==""&&c!=="0.00"&&c!=="over"; $("ln-a"+e).disabled=!on; if(!on) $("ln-a"+e).value=""; });
 const lnSum=()=>{ const fp=lnFrameP(), v=LN.route==="buy"&&fp&&fp.variants.find(x=>x.name===LN.fv), l={type:LN.type,extra:LN.extra,prizm:LN.pz||(((LENS&&LENS.prizm)||[])[0]||{}).id};
   const lp=lnPrice(l); $("ln-sum").textContent=lp==null?"":fmt(lp+(v?vp(fp,v):0))+(LN.route==="buy"&&!v?" "+tx("(chưa gồm gọng)"):"");
@@ -1503,7 +1503,7 @@ const lnCollect=()=>{ const E=[], fp=lnFrameP(), l={route:LN.route,type:LN.type}
       if(+c<0&&!(/^\d{1,3}$/.test(a)&&+a>=0&&+a<=180)){ E.push(tx("Trục {n} cần là số từ 0 đến 180",{n:tx(n)})); return; }
       l.rx[e]={s,c,a:+c<0?String(+a===0?180:+a):""}; });
     if(l.rx.R&&l.rx.L&&[l.rx.R,l.rx.L].every(x=>+x.s===0&&+x.c===0)) E.push(tx("Cả hai mắt đều 0.00. Nếu mắt bạn không có độ, bạn chọn Tròng không độ nhé."));
-    if(over) E.push(tx("Độ trên {m} cần shop tư vấn riêng, bạn nhắn BGR nhé.",{m:LENS.max||4}));
+    if(over) E.push(tx("Cận trên {m} độ hoặc loạn trên {c} độ cần shop tư vấn riêng, bạn nhắn BGR nhé.",{m:LENS.max||4,c:LENS.maxCyl||LENS.max||4}));
     const pd=$("ln-pd").value.trim().replace(/,/g,".");
     if(pd){ const ok=(/^\d{2}(\.\d{1,2})?$/.test(pd)&&+pd>=50&&+pd<=80)||(/^\d{2}(\.\d{1,2})?\/\d{2}(\.\d{1,2})?$/.test(pd)&&pd.split("/").every(x=>+x>=25&&+x<=40));
       if(ok) l.pd=pd; else E.push(tx("PD thường từ 50 đến 80 mm, hoặc ghi từng mắt như 31/32")); } }
