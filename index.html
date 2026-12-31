@@ -115,6 +115,7 @@ button.btn-o{border:0;cursor:pointer}
 .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 0 var(--line)}
 .back{display:inline-block;color:var(--mut);font-size:.84rem;text-decoration:none;margin:14px 0 8px}
 .note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.88rem;color:var(--mut)}
+.note:empty{display:none}
 .demo{margin:8px 0 0;font-size:.78rem}
 label{display:block;font-weight:600;font-size:.86rem;margin:14px 0 6px}
 input,textarea,select{font:inherit;color:var(--ink)}
@@ -492,6 +493,7 @@ kick();
   <div class="card" style="padding:4px 14px"><div id="cartList"></div></div>
   <form class="card" id="cf" novalidate hidden>
     <h2>Thông tin giao hàng</h2>
+    <div class="note" data-h="vnship" style="margin:0 0 12px"></div>
     <label for="k-name" style="margin-top:0">Họ và tên</label><input id="k-name" autocomplete="name" placeholder="Nguyễn Văn A"><div class="err" id="ke-name"></div>
     <label for="k-phone">Số điện thoại</label><input id="k-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="09xx xxx xxx"><div class="err" id="ke-phone"></div>
     <div id="k-addrsel">
@@ -861,7 +863,7 @@ const EN={
 "Kệ trưng bày, hộp đựng kính, mũ và phụ kiện. Đặt online, thanh toán bằng mã QR.":"Display stands, glasses cases, caps and accessories. Order online and pay with a QR code.",
 "Tra cứu đơn hàng":"Track your order","Nhắn tin tư vấn":"Message us",
 "Hàng chính hãng":"Genuine products","Sản phẩm Oakley chính hãng":"Authentic Oakley products",
-"Giao tận nhà":"Home delivery","10–14 ngày, miễn phí vận chuyển":"10–14 days, free shipping",
+"Giao tận nhà":"Home delivery","10–14 ngày, miễn phí vận chuyển":"Vietnam only · 10–14 days, free shipping",
 "Thanh toán bằng QR":"Pay by QR","Thanh toán trước 100%":"Pay 100% upfront","Thanh toán trước 100%, miễn phí vận chuyển":"Pay 100% upfront, free shipping","<b>Thanh toán trước 100%, miễn phí vận chuyển</b>":"<b>Pay 100% upfront, free shipping</b>","Tổng thanh toán":"Total to pay","Số tiền cần chuyển":"Amount to transfer","Quét mã QR để thanh toán 100%, miễn phí vận chuyển.":"Scan the QR code to pay 100% upfront, free shipping.","Đã thanh toán":"Paid","còn {n}":"{n} in stock","hết hàng":"sold out",
 "Hỗ trợ trực tiếp":"Direct support","Nhắn tin qua Facebook":"Message us on Facebook",
 "Loại sản phẩm":"Product category",
@@ -870,7 +872,7 @@ const EN={
 "Tạm tính":"Subtotal","Giảm":"Decrease","Tăng":"Increase","Thêm vào giỏ":"Add to cart","Mua ngay":"Buy now",
 "← Tiếp tục xem sản phẩm":"← Keep shopping","Giỏ hàng":"Cart","Thông tin giao hàng":"Delivery details",
 "Họ và tên":"Full name","Nguyễn Văn A":"Nguyen Van A","Số điện thoại":"Phone number",
-"Địa chỉ nhận hàng":"Delivery address","Ghi chú cho shop":"Note for the shop","(không bắt buộc)":"(optional)","Ví dụ: giao giờ hành chính, gọi trước khi giao":"E.g. deliver during office hours, call before delivery","Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0":"The phone number must be exactly 10 digits, starting with 0","Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0.":"The phone number must be exactly 10 digits, starting with 0.","Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành":"House no., street, ward, district, city/province",
+"Địa chỉ nhận hàng":"Delivery address","Ghi chú cho shop":"Note for the shop","(không bắt buộc)":"(optional)","Ví dụ: giao giờ hành chính, gọi trước khi giao":"E.g. deliver during office hours, call before delivery","Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0":"The phone number must be exactly 10 digits, starting with 0","Shop chỉ giao trong Việt Nam. Vui lòng nhập số Việt Nam: 10 chữ số, bắt đầu bằng 0 hoặc +84.":"We only ship within Vietnam. Please enter a Vietnamese phone number: 10 digits starting with 0, or +84.","Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0.":"The phone number must be exactly 10 digits, starting with 0.","Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành":"House no., street, ward, district, city/province",
 "Hình thức thanh toán":"Payment method","Tổng đơn":"Order total","Chuyển khoản ngay":"Pay now by transfer",
 "Trả khi nhận hàng (COD)":"Pay on delivery (COD)","Đặt hàng và nhận mã QR":"Place order and get QR code",
 "Đã tạo đơn, chờ thanh toán":"Order created, awaiting payment","Vui lòng hoàn tất thanh toán trong":"Please complete payment within",
@@ -891,13 +893,13 @@ const EN={
 "Tất cả":"All","Kệ trưng bày":"Display stands","Hộp đựng kính":"Glasses cases","Mũ":"Caps","Phụ kiện":"Accessories",
 "Sắp hết":"Low stock","Hàng mới":"New","Giảm giá":"Sale","Đặt trước":"Pre-order","Hết hàng":"Sold out","{n} lựa chọn":"{n} options","Từ {x}":"From {x}","Chưa có sản phẩm.":"No products yet.","‹ Trước":"‹ Prev","Sau ›":"Next ›","Trang {a}/{b} · {n} sản phẩm":"Page {a}/{b} · {n} products",
 "Còn {n}":"{n} left","Chọn size để xem số còn":"Pick a size to see stock","Còn hàng":"In stock","Chỉ còn {n}":"Only {n} left","Đi kèm:":"Includes:","Ảnh {n}":"Photo {n}",
-"Giao tận nhà sau 10–14 ngày":"Delivered to your door in 10–14 days",
+"Giao tận nhà sau 10–14 ngày":"Ships within Vietnam only, to your door in 10–14 days",
 "Cước vận chuyển 30–50k tuỳ khu vực, thu hộ (COD)":"Shipping 30–50k VND depending on area, collected on delivery (COD)",
 "<b>Thanh toán đủ trước: miễn phí vận chuyển</b>":"<b>Pay in full upfront: free shipping</b>",
 "Đã thêm {n} vào giỏ hàng":"{n} added to cart","Giỏ hàng đã có tối đa số lượng còn lại":"Your cart already has the maximum available quantity",
 "Hết hàng, vui lòng xoá khỏi giỏ":"Sold out, please remove from cart","Xoá":"Remove",
 "Giỏ hàng đang trống.":"Your cart is empty.","Xem sản phẩm":"Browse products",
-"0đ (miễn phí vận chuyển)":"0đ (free shipping)","{a} + cước 30–50k":"{a} + shipping 30–50k VND",
+"0đ (miễn phí vận chuyển)":"0 VND (free shipping)","{a} + cước 30–50k":"{a} + shipping 30–50k VND",
 "Đặt cọc":"Deposit","Thanh toán đủ":"Pay in full","Miễn phí vận chuyển":"Free shipping",
 "Vui lòng nhập họ tên":"Please enter your full name","Số điện thoại chưa đúng":"The phone number is not valid",
 "Số điện thoại chưa đúng.":"The phone number is not valid.","Vui lòng nhập địa chỉ đầy đủ":"Please enter your full address",
@@ -928,7 +930,7 @@ const EN={
 "Field Green (Xanh lá)":"Field Green","Eclipse (Xám tím)":"Eclipse","Camo (Rằn ri)":"Camo","Multicam (Rằn ri)":"Multicam","White (Trắng)":"White","Pitch Black (Đen)":"Pitch Black","Dewberry Violet (Tím)":"Dewberry Violet","Tide Blue (Xanh dương)":"Tide Blue","Terrain (Nâu đất)":"Terrain","Deep Olive (Xanh rêu)":"Deep Olive","Pebble (Be)":"Pebble","Falcon (Nâu xám)":"Falcon","Black Iridescent (Đen ánh cầu vồng)":"Black Iridescent","Hairy Blue Graphite (Xanh than lông)":"Hairy Blue Graphite","Coyote (Nâu vàng)":"Coyote","Pebble/Mist (Be nhạt)":"Pebble/Mist","Chrome Grey (Xám)":"Chrome Grey","Dark Chrome (Xám đậm)":"Dark Chrome","Ivory/Black (Trắng ngà/Đen)":"Ivory/Black","Taupe (Nâu xám)":"Taupe","Milk Black (Kem/Đen)":"Milk Black","Triple Grey (Xám)":"Triple Grey","Coffee (Nâu cà phê)":"Coffee","Duck Green/Thunderstorm (Xanh rêu/Xám)":"Duck Green/Thunderstorm","Hairy Ink/Demitasse (Đen lông/Nâu)":"Hairy Ink/Demitasse","Java (Nâu đậm)":"Java","Rose Taupe (Tím xám)":"Rose Taupe","Toadstool (Hồng tím)":"Toadstool","Pitch Black/White (Đen/Trắng)":"Pitch Black/White","Green Camo (Rằn ri xanh)":"Green Camo","Brush Tiger Camo Desert (Rằn ri sa mạc)":"Brush Tiger Camo Desert","Brush Tiger Camo Green (Rằn ri xanh)":"Brush Tiger Camo Green","White Eq (Trắng)":"White Eq","Mineral Dusk (Tím khói)":"Mineral Dusk","Pigment Falcon (Xám nâu)":"Pigment Falcon","Black Olive (Xanh ô liu đậm)":"Black Olive","Flame Scarlet (Đỏ cam)":"Flame Scarlet","Blackout":"Blackout","Cement (Xám xi măng)":"Cement","Humus (Cam đất/be)":"Humus","Ginger (Cam gừng)":"Ginger","Coyote (Nâu cát)":"Coyote","Black (Đen)":"Black","Granite Gray (Xám đá)":"Granite Gray","Acrid Green (Xanh xám)":"Acrid Green","Dark Olive Green (Xanh ô liu đậm)":"Dark Olive Green","New Dark Brush (Xanh rêu)":"New Dark Brush","Army Green (Xanh lính)":"Army Green","Stretch/chain/flame":"Stretch/chain/flame","Deep Olive/Cactus (Xanh ô liu/Vàng chanh)":"Deep Olive/Cactus","Mist/Cement (Kem/Xám)":"Mist/Cement","Uniform Gray (Xám)":"Uniform Gray","Mist (Kem nhạt)":"Mist","Team Navy (Xanh navy)":"Team Navy","Abyss (Xanh navy đậm)":"Abyss","Blackout (Đen, lưới xám)":"Blackout","Magma Orange (Cam)":"Magma Orange","Pitch Black (Đen xám)":"Pitch Black","Pebble/Mist (Be/Kem)":"Pebble/Mist","Ceramic White (Trắng ngà)":"Ceramic White","Soft Orange (Cam nhạt)":"Soft Orange","Frost (Xanh băng)":"Frost","Shadow/Black (Xám đen)":"Shadow/Black","Quần áo":"Clothing","Sản phẩm này đã hết hàng.":"This item is sold out.",
 "Liên hệ check size & đặt hàng":"Message us to check size & order","Sản phẩm này đang hết hàng. Nhắn BGR để kiểm tra size và đặt hàng.":"This item is sold out. Message BGR to check sizes and order."
 };
-const HEN={note:"When transferring, enter <b>the exact order code</b> above as the transfer memo. The code starts with the <b>letter O</b>, not the number 0.",foot:"<b>BGR</b>Authentic Oakley accessories<br><a class=\"fcontact\" href=\"https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr\" target=\"_blank\" rel=\"noopener noreferrer\">Contact us on Facebook</a><span class=\"cr\"><a href=\"#admin\" class=\"sec\" aria-label=\"Copyright\">©</a> 2026 BGR. All rights reserved.</span>"};
+const HEN={vnship:"<b>Ships within Vietnam only.</b> We can't deliver outside Vietnam. All prices are in VND (Vietnamese dong).",note:"When transferring, enter <b>the exact order code</b> above as the transfer memo. The code starts with the <b>letter O</b>, not the number 0.",foot:"<b>BGR</b>Authentic Oakley accessories<br><a class=\"fcontact\" href=\"https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr\" target=\"_blank\" rel=\"noopener noreferrer\">Contact us on Facebook</a><span class=\"cr\"><a href=\"#admin\" class=\"sec\" aria-label=\"Copyright\">©</a> 2026 BGR. All rights reserved.</span>"};
 const PEN={
 p1:{name:"Oakley 3-Tier Sunglasses Display Stand",bundle:"",
 desc:["Elevate the display of your eyewear collection with the purpose-built Oakley 3-tier sunglasses display stand. Its modern tiered structure saves space and shows off the aerodynamic lines of every pair.",
@@ -1317,7 +1319,7 @@ const pen=p=>(lang==="en"&&p&&PEN[p.id])||null;
 const pfull=p=>{ const e=pen(p); return e?e.name:p.name; };
 const pshort=p=>{ const e=pen(p); return (e?e.name:p.name.replace(/\s*Chính Hãng\s*/gi," ")).replace(/\s*\((Mã|SKU)?:?\s*[^)]*\d[^)]*\)/gi,"").replace(/\s+/g," ").trim(); };
 const tname=n=>{ if(lang==="en"){ const p=catalog.find(x=>x.name===n); if(p&&PEN[p.id]) return PEN[p.id].name; if(EN[n]) return EN[n]; } return n; };
-const fmt=n=>n.toLocaleString(lang==="en"?"en-US":"vi-VN")+"đ";
+const fmt=n=>lang==="en"?n.toLocaleString("en-US")+" VND":n.toLocaleString("vi-VN")+"đ";
 const num=v=>parseInt(String(v).replace(/\D/g,""),10)||0;
 const tlv=(id,v)=>id+String(v.length).padStart(2,"0")+v;
 const crc16=str=>{ let c=0xFFFF; for(let i=0;i<str.length;i++){ c^=str.charCodeAt(i)<<8; for(let j=0;j<8;j++) c=(c&0x8000)?((c<<1)^0x1021):(c<<1); c&=0xFFFF; } return c.toString(16).toUpperCase().padStart(4,"0"); };
@@ -1515,6 +1517,16 @@ $("v-cart").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
   };
 // Số điện thoại Việt Nam: bỏ khoảng trắng, dấu chấm, gạch; +84 đổi thành 0; phải đúng 10 chữ số bắt đầu bằng 0.
 const normPhone=v=>String(v||"").replace(/[\s.\-()]/g,"").replace(/^\+84/,"0"), PHONE_RE=/^0\d{9}$/;
+// Kiểm tra số điện thoại ngay khi gõ (cùng quy tắc với máy chủ): báo ngay số nước ngoài, ký tự lạ, quá 10 số; đủ số mà sai thì báo khi rời ô.
+const PH_VN="Shop chỉ giao trong Việt Nam. Vui lòng nhập số Việt Nam: 10 chữ số, bắt đầu bằng 0 hoặc +84.";
+const phoneLive=(final)=>{ const raw=$("k-phone").value.trim(), ph=normPhone(raw); let m="";
+  if(raw){ if(/[^\d\s.\-()+]/.test(raw)||/.\+/.test(raw)||(/^\+/.test(raw)&&!/^\+(8(4.*)?)?$/.test(raw.replace(/[\s.\-()]/g,"")))) m=PH_VN;
+    else if(/^\d/.test(ph)&&ph[0]!=="0") m=PH_VN;
+    else if(ph.replace(/\D/g,"").length>10) m="Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0";
+    else if(final&&!PHONE_RE.test(ph)) m="Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0"; }
+  $("ke-phone").textContent=m?tx(m):""; };
+$("k-phone").addEventListener("input",()=>phoneLive(false));
+$("k-phone").addEventListener("blur",()=>phoneLive(true));
 $("cf").onsubmit=async e=>{
   e.preventDefault();
   const n=$("k-name").value.trim(), ph=normPhone($("k-phone").value), note=$("k-note").value.trim().slice(0,300); let ok=true, a, aerr="";
