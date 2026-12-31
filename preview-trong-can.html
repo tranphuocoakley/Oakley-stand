@@ -435,7 +435,7 @@ kick();
       <small>Dịch vụ cắt tròng</small>
       <b>Cắt tròng cận Oakley Flak 2.0</b>
       <span>Mua kèm gọng Flak 2.0 XXL, hoặc chỉ đặt tròng cho gọng của bạn.</span>
-      <span class="lp" id="lnban-p">Tròng từ 1.300.000đ · Nhận hàng trong 21 ngày</span>
+      <span class="lp" id="lnban-p">Tròng từ 1.300.000đ · Nhận hàng tối đa 21 ngày</span>
       <i>Đặt tròng cận</i>
     </div>
   </a>
@@ -617,7 +617,7 @@ kick();
   <div class="card">
     <ul class="feat" style="margin:0">
       <li>Tròng kính chính hãng</li>
-      <li>Nhận hàng trong 21 ngày kể từ khi shop nhận tiền, đã gồm làm tròng và vận chuyển</li>
+      <li>Nhận hàng tối đa 21 ngày kể từ khi shop nhận tiền, đã gồm làm tròng và vận chuyển</li>
       <li>Thanh toán trước 100%, miễn phí vận chuyển</li>
     </ul>
     <details class="lndet"><summary>Bảo hành và hỗ trợ</summary>
@@ -724,7 +724,7 @@ const EN={
 "Toa có số dương (dấu +), có ADD hoặc PRISM thì":"If your prescription has plus (+) values, ADD or PRISM,",
 "trước khi đặt.":"before ordering.",
 "Tròng làm đúng độ bạn nhập. Nhập sai thì tròng không sửa được, bạn kiểm tra kỹ nhé.":"Lenses are made exactly to the numbers you enter. Wrong numbers can't be corrected afterwards, so please check carefully.",
-"Nhận hàng trong 21 ngày kể từ khi shop nhận tiền, đã gồm làm tròng và vận chuyển":"Delivered in 21 days from payment, including lens making and shipping",
+"Nhận hàng tối đa 21 ngày kể từ khi shop nhận tiền, đã gồm làm tròng và vận chuyển":"Delivered within 21 days from payment, including lens making and shipping",
 "Bảo hành và hỗ trợ":"Warranty and support",
 "Shop nhắn xác nhận với bạn qua Facebook hoặc số điện thoại trước khi làm tròng.":"The shop confirms with you by Facebook or phone before making the lenses.",
 "Bảo hành 6 tháng cho hư hỏng do vận chuyển, khi có video khui hàng.":"6-month warranty for shipping damage, with an unboxing video.",
@@ -1543,7 +1543,7 @@ const fillPay=o=>{
   $("p-lbl").textContent=tx("Số tiền cần chuyển");
   $("p-sub").textContent=tx("Quét mã QR để thanh toán 100%, miễn phí vận chuyển.");
   $("p-item").innerHTML=o.items.map(i=>esc(lang==="en"?tname(i.product_name):i.product_name.replace(/ Chính Hãng.*$/,""))+(i.variant!=="Mặc định"?" · "+esc(tx(i.variant)):"")+" × "+i.qty).join("<br>"); $("p-total").textContent=fmt(o.total);
-  $("p-ship").textContent=tx((o.items||[]).some(i=>i.lens||/^Tròng /.test(i.product_name||""))?"Nhận hàng trong 21 ngày kể từ khi xác nhận thanh toán, đã gồm làm tròng và vận chuyển.":"Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.");
+  $("p-ship").textContent=tx((o.items||[]).some(i=>i.lens||/^Tròng /.test(i.product_name||""))?"Nhận hàng tối đa 21 ngày kể từ khi xác nhận thanh toán, đã gồm làm tròng và vận chuyển.":"Giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán.");
   $("p-who").textContent=o.name+" · "+o.phone; $("p-addr").textContent=o.addr;
   const q=makeQR(o.deposit,o.code);
   $("p-qr").innerHTML=q?`<div style="text-align:center"><img alt="${esc(tx("Mã QR chuyển khoản"))}" src="${q}" style="width:min(300px,100%);height:auto;image-rendering:pixelated;background:#fff;border-radius:12px"><div class="sub" style="font-size:.85rem;margin:8px 0 0">${BANK.label} · ${BANK.acc} · ${BANK.name}<br>${tx("QR đã gắn sẵn số tiền và nội dung")} <b>${esc(o.code)}</b>. ${tx("Nếu app không tự điền, vui lòng nhập tay.")}</div></div>`:`<div class="qr"><div class="ph">${tx("Không tạo được mã QR")}</div></div>`;
@@ -1649,7 +1649,7 @@ const renderLens=()=>{
   lnModelMsg(); lnSum();
 };
 const lnModelMsg=()=>{ const s=lnSku($("ln-sku").value), m=lnModel(s); $("ln-model").innerHTML=!s?"":m?esc(tx("Mẫu gọng:"))+" <b>"+esc(m)+"</b>":'<span class="neg">'+esc(tx("Shop chưa nhận ra mã gọng này. Bạn kiểm tra lại mã in ở mặt trong càng kính, hoặc nhắn BGR."))+"</span>"; };
-const lnBan=()=>{ const lp=lnTypes().map(([,l])=>+l.price||0).filter(x=>x>0); if(lp.length) $("lnban-p").textContent=tx("Tròng từ {x} · Nhận hàng trong 21 ngày",{x:fmt(Math.min(...lp))}); };
+const lnBan=()=>{ const lp=lnTypes().map(([,l])=>+l.price||0).filter(x=>x>0); if(lp.length) $("lnban-p").textContent=tx("Tròng từ {x} · Nhận hàng tối đa 21 ngày",{x:fmt(Math.min(...lp))}); };
 const openLens=()=>{ show("lens"); if(lnPre){ LN.route="buy"; LN.fv=lnPre; lnPre=null; } $("ln-err").textContent=""; renderLens(); loadLens().then(()=>{ if(curView==="lens") renderLens(); }); };
 const lnCollect=()=>{ const E=[], fp=lnFrameP(), l={route:LN.route,type:LN.type}; let pid=null, vn=null;
   if(LN.route==="buy"){ const v=fp&&fp.variants.find(x=>x.name===LN.fv);
@@ -1716,7 +1716,7 @@ const renderTrack=o=>{
   const st=o.status, idx={cho:0,coc:1,dang:2,giao:3}[st];
   const steps=st==="huy"||st==="het"?`<div class="trk-cancel">${tx(st==="het"?"Đơn đã tự huỷ":"Đơn đã huỷ")}</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((sx,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${tx(sx)}</span></div>`).join("")}</div>`;
   const msg={cho:payOver?tx("BGR đang chờ xác nhận tiền cho đơn này. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và cập nhật trạng thái đơn. Nếu BGR chưa nhận được tiền, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.",{m:o.hold_min||HOLD_MIN}):tx("Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.",{kind:tx(o.pay==="full"?"thanh toán":"đặt cọc"),amt:fmt(o.deposit),code:esc(o.code)}),
-    coc:tx((o.items||[]).some(i=>/^Tròng /.test(i.product_name||""))?"BGR đã nhận được tiền. Đơn đang được chuẩn bị, bạn nhận hàng trong 21 ngày kể từ khi xác nhận thanh toán, đã gồm làm tròng và vận chuyển.":"BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán."),
+    coc:tx((o.items||[]).some(i=>/^Tròng /.test(i.product_name||""))?"BGR đã nhận được tiền. Đơn đang được chuẩn bị, bạn nhận hàng tối đa 21 ngày kể từ khi xác nhận thanh toán, đã gồm làm tròng và vận chuyển.":"BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán."),
     dang:tx(o.pay==="full"?"Đơn hàng đang trên đường giao đến bạn. Bạn đã thanh toán đủ, không cần trả thêm khi nhận hàng.":"Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng."),
     giao:tx("Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!"),
     huy:tx("Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé."),
