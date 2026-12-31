@@ -690,6 +690,8 @@ kick();
 const BANK={bin:"970423",acc:"00003928800",name:"DANG DIEM QUYNH",label:"TPBank"};
 const POLICY=["Giao tận nhà sau 10–14 ngày","<b>Thanh toán trước 100%, miễn phí vận chuyển</b>"];
 const PAY_MIN=5; // thời gian thanh toán trên trang: hết giờ thì đóng QR, hiện bảng cảm ơn
+// Đơn có tròng cận: mở QR 15 phút (theo lời chủ shop 31/12), không quá thời gian giữ đơn của máy chủ.
+const payMinOf=o=>(o&&(o.items||[]).some(i=>i.lens||/^Tròng /.test(i.product_name||"")))?Math.min(15,(o.hold_min||HOLD_MIN)):PAY_MIN;
 const HOLD_MIN=20; // dự phòng: thời gian giữ đơn thật do máy chủ trả về (hàm bgr_hold_minutes)
 
 // ===== TIẾNG ANH (EN) =====
@@ -1518,7 +1520,7 @@ const LAST_KEY="bgr_last_order_v1";
 const dropLast=()=>{ try{ localStorage.removeItem(LAST_KEY); }catch(e){} };
 const saveLast=(o,skew,end)=>{ const h=o.hold_min||HOLD_MIN; try{ localStorage.setItem(LAST_KEY,JSON.stringify({code:o.code,deposit:o.deposit,total:o.total,pay:o.pay,
   items:(o.items||[]).map(i=>({product_name:i.product_name,variant:i.variant,qty:i.qty})),name:o.name,phone:o.phone,addr:o.addr,hold_min:h,
-  payEnd:end,holdEnd:o.expires_at?Date.parse(o.expires_at):end+(h-PAY_MIN)*60000,skew})); }catch(e){} };
+  payEnd:end,holdEnd:o.expires_at?Date.parse(o.expires_at):end+(h-payMinOf(o))*60000,skew})); }catch(e){} };
 const loadLast=()=>{ let s=null; try{ s=JSON.parse(localStorage.getItem(LAST_KEY)||"null"); }catch(e){}
   const now=s?Date.now()+(+s.skew||0):0;
   if(!s||!/^O[0-9]{6}$/.test(s.code)||!(s.holdEnd>now)||s.holdEnd-now>60*60000||!(s.payEnd<=s.holdEnd)||!Array.isArray(s.items)){ dropLast(); return null; }
@@ -1529,8 +1531,8 @@ const restorePay=()=>{ const s=loadLast(); if(!s) return false;
 const showPay=(o,restored)=>{
   curOrder=o; fillPay(o);
   show("pay"); clearInterval(cdTimer);
-  const total=PAY_MIN*60, skew=restored?(+o.skew||0):o.server_now?Date.parse(o.server_now)-Date.now():0;
-  const end=restored?o.payEnd:o.expires_at?Date.parse(o.expires_at)-((o.hold_min||HOLD_MIN)-PAY_MIN)*60000:Date.now()+skew+total*1000;
+  const total=payMinOf(o)*60, skew=restored?(+o.skew||0):o.server_now?Date.parse(o.server_now)-Date.now():0;
+  const end=restored?o.payEnd:o.expires_at?Date.parse(o.expires_at)-((o.hold_min||HOLD_MIN)-payMinOf(o))*60000:Date.now()+skew+total*1000;
   if(!restored){ saveLast(o,skew,end); try{ history.replaceState(null,"","#pay"); }catch(e){} }
   const left=()=>Math.max(0,Math.ceil((end-(Date.now()+skew))/1000));
   const draw=t=>{ $("cd").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); $("cdBar").style.width=Math.min(100,t/total*100)+"%"; };
