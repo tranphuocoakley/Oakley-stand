@@ -432,7 +432,7 @@ kick();
       <small>Dịch vụ cắt tròng</small>
       <b>Cắt tròng cận Oakley Flak 2.0</b>
       <span>Tròng cận, loạn hoặc không độ. Mua kèm gọng Flak 2.0 XXL, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có.</span>
-      <span class="lp" id="lnban-p">Tròng cận / loạn 2.200.000đ</span>
+      <span class="lp" id="lnban-p">Tròng từ 1.300.000đ · Nhận hàng tối đa 21 ngày</span>
       <i>Đặt tròng cận</i>
     </div>
   </a>
@@ -562,16 +562,16 @@ kick();
   <h1 class="ptitle">Cắt tròng cận Oakley Flak 2.0</h1>
   <div class="card">
     <div class="lnhero"><img src="img/trong-can/flak2-1.jpg" alt="Oakley Flak 2.0"><img src="img/trong-can/flak2-2.jpg" alt="Oakley Flak 2.0" loading="lazy"><img src="img/trong-can/flak2-3.jpg" alt="Oakley Flak 2.0" loading="lazy"></div>
-    <p class="sub" style="margin:10px 0 0">Mua trọn bộ gọng và tròng, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có. Chọn tròng, nhập độ mắt nếu bạn có độ, vậy là xong.</p>
+    <p class="sub" style="margin:10px 0 0">Mua trọn bộ gọng và tròng, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có. Chọn tròng, nhập độ mắt nếu có, rồi bấm Mua ngay. Shop nhắn xác nhận với bạn trước khi làm tròng.</p>
   </div>
   <p class="sub" id="ln-load" hidden></p>
   <div id="ln-body" hidden>
   <div class="card">
     <h2>1. Chọn cách mua</h2>
     <div class="opts lnopts" id="ln-route"></div>
-    <div id="ln-frbox"><div class="lnsub">Chọn mã gọng Flak 2.0 XXL</div><div class="opts lnopts fr" id="ln-frames"></div></div>
+    <div id="ln-frbox"><div class="lnsub">Chọn mã gọng Flak 2.0 XXL</div><p class="sub" style="font-size:.82rem;margin:-2px 0 8px">Tên mã ghi màu gọng và màu tròng gốc. Tròng gốc được thay bằng tròng bạn chọn ở bước 2.</p><div class="opts lnopts fr" id="ln-frames"></div></div>
     <div id="ln-own" hidden>
-      <label for="ln-sku">Mã khung kính (SKU)</label>
+      <label for="ln-sku">Mã gọng (SKU)</label>
       <input id="ln-sku" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Ví dụ OO9188-7359">
       <p class="sub" style="font-size:.82rem;margin:6px 0 0">Mã in ở mặt trong càng kính, trên hộp hoặc hoá đơn. Bạn nhập mã, web tự nhận đúng mẫu gọng.</p>
       <div id="ln-model" role="status" aria-live="polite"></div>
@@ -581,7 +581,7 @@ kick();
     <h2>2. Chọn tròng</h2>
     <div class="opts lnopts" id="ln-type"></div>
     <div class="note" id="ln-base" style="margin-top:10px"></div>
-    <div class="lnsub">Thêm một lớp tròng (không bắt buộc, chọn 1)</div>
+    <div class="lnsub">Tuỳ chọn thêm (không bắt buộc, chỉ chọn 1)</div>
     <div class="opts lnopts" id="ln-extra"></div>
     <div id="ln-pzbox" hidden>
       <div class="lnsub">Chọn màu Prizm</div>
@@ -599,22 +599,23 @@ kick();
         <tr><td><b>Mắt trái</b><br><small>MT / OS</small></td><td><select id="ln-sL" aria-label="Độ cận mắt trái"></select></td><td><select id="ln-cL" aria-label="Độ loạn mắt trái"></select></td><td><input id="ln-aL" inputmode="numeric" maxlength="3" aria-label="Trục mắt trái" placeholder="0-180"></td></tr>
       </tbody>
     </table>
-    <p class="sub" style="font-size:.82rem;margin:8px 0 0">Bạn xem các số này trên toa kính hoặc phiếu đo mắt. Không bị loạn thì để 0.00, ô trục sẽ tự khoá. Toa có số dương (dấu +) hoặc trên 4 độ thì <a href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">nhắn BGR</a> để được tư vấn.</p>
-    <label for="ln-pd">Khoảng cách đồng tử (PD, mm) <span class="opt-l">(không bắt buộc)</span></label>
+    <p class="sub" style="font-size:.82rem;margin:8px 0 0">Bạn xem các số này trên toa kính hoặc phiếu đo mắt. Cận và loạn ghi dấu âm (−). Không bị loạn thì chọn 0.00, ô trục sẽ tự khoá. Toa có số dương (dấu +), có ADD (độ đọc sách), PRISM (lăng kính), hoặc trên 4 độ thì <a href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">nhắn BGR</a> để được tư vấn.</p>
+    <label for="ln-pd">Khoảng cách đồng tử nhìn xa (PD, mm) <span class="opt-l">(không bắt buộc)</span></label>
     <input id="ln-pd" maxlength="11" inputmode="decimal" placeholder="Ví dụ 63">
     <p class="sub" style="font-size:.82rem;margin:6px 0 0">PD là khoảng cách giữa hai con ngươi, thường ghi trên toa kính. Toa ghi riêng từng mắt thì nhập mắt phải trước, ví dụ 31/32. Chưa có thì cứ để trống, shop sẽ nhắn hỏi bạn.</p>
-    <div class="note" style="margin-top:10px"><b>Lưu ý:</b> tròng được làm đúng theo độ bạn nhập. Nếu bạn nhập sai độ, tròng đã làm không sửa lại được và bạn chịu phần này. Bạn kiểm tra kỹ độ trên toa kính trước khi đặt nhé. Shop sẽ nhắn hỏi lại hoặc tư vấn thêm cho bạn trước khi làm tròng.</div>
+    <div class="note" style="margin-top:10px"><b>Lưu ý:</b> tròng được làm đúng theo độ bạn nhập. Nếu bạn nhập sai độ, tròng đã làm không sửa lại được và bạn chịu phần này. Bạn kiểm tra kỹ độ trên toa kính trước khi đặt nhé.</div>
   </div>
   <div class="card">
     <ul class="feat" style="margin:0">
       <li>Nhận hàng tối đa 21 ngày sau khi shop xác nhận đã nhận tiền, đã gồm làm tròng và vận chuyển</li>
+      <li>Shop sẽ nhắn hỏi lại hoặc tư vấn thêm cho bạn trước khi làm tròng</li>
       <li>Thanh toán trước 100%, miễn phí vận chuyển</li>
     </ul>
   </div>
   </div>
   <div class="buybar" id="ln-bar" hidden>
     <div class="err" id="ln-err" role="alert"></div>
-    <div class="bb"><span>Tạm tính</span><b id="ln-sum"></b></div>
+    <div class="bb"><span>Tạm tính<small id="ln-brk" style="display:block;font-size:.74rem"></small></span><b id="ln-sum"></b></div>
     <div class="row2"><button class="btn ghost" id="ln-add" type="button">Thêm vào giỏ</button><button class="btn" id="ln-now" type="button">Mua ngay</button></div>
   </div>
 </section>
@@ -1319,7 +1320,7 @@ $("v-product").onclick=e=>{ const b=e.target.closest("button"); if(!b||!P) retur
     $("pv-msg").textContent=n?tx("Đã thêm {n} vào giỏ hàng",{n}):tx("Giỏ hàng đã có tối đa số lượng còn lại"); qty=1; refreshProduct(); } };
 
 // --- Giỏ hàng
-const cartTotals=()=>{ let total=0,dep=0,bad=false; cart.forEach(c=>{ if(c.lens){ const lp=lnPrice(c.lens); if(lp==null){ bad=true; return; } if(c.lens.route==="own"){ total+=lp; dep+=lp; return; } const p=findP(c.pid),v=p&&p.variants.find(x=>x.name===c.vn); if(!v||v.remaining<=0){ bad=true; return; } total+=vp(p,v)+lp; dep+=vp(p,v)+lp; return; } const p=findP(c.pid),v=p&&p.variants.find(x=>x.name===c.vn); if(!v||v.remaining<=0){ bad=true; return; } total+=vp(p,v)*c.qty; dep+=vd(p,v)*c.qty; }); return {total,dep,bad}; };
+const cartTotals=()=>{ let total=0,dep=0,bad=false; cart.forEach(c=>{ if(c.lens){ const lp=lnPrice(c.lens,c.pid); if(lp==null||lnOver(c)){ bad=true; return; } if(c.lens.route==="own"){ total+=lp; dep+=lp; return; } const p=findP(c.pid),v=p&&p.variants.find(x=>x.name===c.vn); if(!v||v.remaining<=0){ bad=true; return; } total+=vp(p,v)+lp; dep+=vp(p,v)+lp; return; } const p=findP(c.pid),v=p&&p.variants.find(x=>x.name===c.vn); if(!v||v.remaining<=0){ bad=true; return; } total+=vp(p,v)*c.qty; dep+=vd(p,v)*c.qty; }); return {total,dep,bad}; };
 // --- Địa chỉ: chọn tỉnh/thành và phường/xã (đơn vị hành chính mới, 2 cấp). Không tải được dữ liệu thì quay về ô nhập tay.
 let DV=null, dvLoad=null;
 const loadDV=()=>dvLoad||(dvLoad=Promise.resolve().then(()=>fetch("data/dvhc.json?v=1")).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
@@ -1439,29 +1440,34 @@ const lnSku=s=>String(s||"").toUpperCase().replace(/\s/g,"");
 const lnModel=s=>{ s=lnSku(s); if(!LENS||!LENS.skus||s.length>20||!/^[O0]{0,2}\d{4}[A-Z0-9()./-]*$/.test(s)) return ""; const d=s.match(/^[O0]{0,2}(\d{4})/)[1], m=LENS.skus[d]; if(!m) return ""; const af=d==="9271"||/\(A\)|^[O0]{0,2}\d{4}A|A$/.test(s); return m+(af&&d!=="9271"?" Asian Fit":""); };
 const lnCoats=()=>LENS?Object.entries(LENS.coats||{}).filter(([,c])=>!c.off).sort((a,b)=>(a[1].sort||0)-(b[1].sort||0)):[];
 const lnTypes=()=>LENS?Object.entries(LENS.lenses||{}).filter(([,l])=>!l.off):[];
-const lnPrice=l=>{ if(!LENS||!l) return null; const lz=LENS.lenses&&LENS.lenses[l.type]; if(!lz||lz.off) return null; let p=+lz.price||0; if(l.extra){ const c=LENS.coats&&LENS.coats[l.extra]; if(!c||c.off) return null; if(l.extra==="prizm"&&!lnPZ(l.prizm)) return null; p+=+(c[l.type]||0); } return p; };
+const lnPrice=(l,pid)=>{ if(!LENS||!l) return null; if(l.route==="buy"&&pid&&!(LENS.frames&&LENS.frames[pid])) return null; if(l.route==="own"&&!lnModel(l.sku)) return null;
+  if(l.type==="rx"&&l.rx){ const m=+(LENS.max||4); if(["R","L"].some(e=>!l.rx[e]||+l.rx[e].s< -m||+l.rx[e].c< -m)) return null; }
+  const lz=LENS.lenses&&LENS.lenses[l.type]; if(!lz||lz.off) return null; let p=+lz.price||0; if(l.extra){ const c=LENS.coats&&LENS.coats[l.extra]; if(!c||c.off) return null; if(l.extra==="prizm"&&!lnPZ(l.prizm)) return null; p+=+(c[l.type]||0); } return p; };
 const lnPZ=id=>((LENS&&LENS.prizm)||[]).find(z=>z.id===id);
 const lnXName=l=>!l.extra?"":l.extra==="prizm"&&lnPZ(l.prizm)?lnPZ(l.prizm).name:((LENS&&LENS.coats[l.extra])||{}).name||"";
 const lnRxTxt=l=>{ if(l.type!=="rx"||!l.rx||!l.rx.R||!l.rx.L) return ""; const e=(n,x)=>n+": "+x.s+(+x.c?" / "+x.c+" x "+x.a:""); return e(tx("Mắt phải"),l.rx.R)+" · "+e(tx("Mắt trái"),l.rx.L)+(l.pd?" · PD "+l.pd:""); };
 const lnDesc=c=>{ const l=c.lens, lz=LENS&&LENS.lenses[l.type], out=[];
   out.push(l.route==="own"?tx("Gọng của bạn")+": "+l.sku+(lnModel(l.sku)?" ("+lnModel(l.sku)+")":""):tx("Mã gọng")+": "+tx(c.vn));
   out.push([lz?lz.name:"",lnXName(l)].filter(Boolean).join(" · ")); const r=lnRxTxt(l); if(r) out.push(r); return out; };
-const lnRow=(c,i)=>{ const p=c.pid&&findP(c.pid), v=p&&p.variants.find(x=>x.name===c.vn), lp=lnPrice(c.lens), pz=c.lens.extra==="prizm"&&lnPZ(c.lens.prizm);
+const lnOver=c=>{ if(!c.pid) return false; const p=findP(c.pid), v=p&&p.variants.find(x=>x.name===c.vn); return !!v&&inCartQty(c.pid,c.vn)>v.remaining; };
+const lnRow=(c,i)=>{ const p=c.pid&&findP(c.pid), v=p&&p.variants.find(x=>x.name===c.vn), lp=lnPrice(c.lens,c.pid), pz=c.lens.extra==="prizm"&&lnPZ(c.lens.prizm);
   const img=(v&&v.images[0])||(pz&&pz.img)||"img/trong-can/flak2-1.jpg", out=c.lens.route==="buy"&&v&&v.remaining<=0, tot=lp==null?null:lp+(v?vp(p,v):0);
   const t=c.lens.route==="own"?tx("Tròng cho gọng Flak 2.0 của bạn"):pshort(p)+" + "+tx("tròng");
-  return `<div class="crow"><img alt="" src="${esc(img)}"><div class="ct"><b>${esc(t)}</b>${lnDesc(c).map(x=>`<span>${esc(x)}</span>`).join("")}<span><b style="display:inline;font-size:.86rem">${tot==null?esc(tx(LENS?"Lựa chọn tròng này không còn, bạn xoá và chọn lại nhé":"Đang tải giá...")):fmt(tot)}</b></span>${out?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':""}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; };
+  return `<div class="crow"><img alt="" src="${esc(img)}"><div class="ct"><b>${esc(t)}</b>${lnDesc(c).map(x=>`<span>${esc(x)}</span>`).join("")}<span><b style="display:inline;font-size:.86rem">${tot==null?esc(tx(LENS?"Lựa chọn tròng này không còn, bạn xoá và chọn lại nhé":lnLoad?"Đang tải giá...":"Chưa tải được giá tròng. Bạn tải lại trang, hoặc xoá dòng này để đặt các món khác.")):fmt(tot)}</b></span>${out?'<span class="neg">'+tx("Hết hàng, vui lòng xoá khỏi giỏ")+'</span>':lnOver(c)?'<span class="neg">'+esc(tx("Mã gọng này chỉ còn {n}, giỏ đang có nhiều hơn. Bạn xoá bớt một dòng nhé.",{n:v.remaining}))+'</span>':""}</div><button type="button" class="mini" data-cx="${i}">${tx("Xoá")}</button></div>`; };
 const lnSteps=()=>{ const m=+((LENS&&LENS.max)||4), a=[]; for(let k=0;k<=m*4;k++) a.push(k?(-k/4).toFixed(2):"0.00"); return a; };
 const lnFill=()=>{ if(lnFilled||!LENS) return; lnFilled=true; const st=lnSteps(), over=`<option value="over">${esc(tx("Trên {m} độ",{m:LENS.max||4}))}</option>`;
   ["R","L"].forEach(e=>{ $("ln-s"+e).innerHTML=`<option value="">${esc(tx("Chọn"))}</option>`+st.map(x=>`<option>${x}</option>`).join("")+over;
     $("ln-c"+e).innerHTML=`<option value="">${esc(tx("Chọn"))}</option>`+st.map(x=>`<option>${x}</option>`).join("")+over; $("ln-c"+e).value=""; }); lnAxis(); };
 const lnAxis=()=>["R","L"].forEach(e=>{ const c=$("ln-c"+e).value, on=c!==""&&c!=="0.00"&&c!=="over"; $("ln-a"+e).disabled=!on; if(!on) $("ln-a"+e).value=""; });
 const lnSum=()=>{ const fp=lnFrameP(), v=LN.route==="buy"&&fp&&fp.variants.find(x=>x.name===LN.fv), l={type:LN.type,extra:LN.extra,prizm:LN.pz||(((LENS&&LENS.prizm)||[])[0]||{}).id};
-  const lp=lnPrice(l); $("ln-sum").textContent=lp==null?"":fmt(lp+(v?vp(fp,v):0))+(LN.route==="buy"&&!v?" "+tx("(chưa gồm gọng)"):""); };
+  const lp=lnPrice(l); $("ln-sum").textContent=lp==null?"":fmt(lp+(v?vp(fp,v):0))+(LN.route==="buy"&&!v?" "+tx("(chưa gồm gọng)"):"");
+  const lz=LENS&&LENS.lenses[LN.type], co=LN.extra&&LENS&&LENS.coats[LN.extra], parts=[]; if(v) parts.push(tx("Gọng")+" "+fmt(vp(fp,v))); if(lz) parts.push(tx("Tròng")+" "+fmt(+lz.price||0)); if(co&&+(co[LN.type]||0)) parts.push(tx(co.name.replace(/ \(.*\)$/,""))+" "+fmt(+co[LN.type]));
+  $("ln-brk").textContent=parts.length>1?parts.join(" + "):""; };
 const renderLens=()=>{
   $("ln-bar").hidden=curView!=="lens"||!LENS;
   if(!LENS){ $("ln-body").hidden=true; $("ln-load").hidden=false; $("ln-load").textContent=tx(lnLoad?"Đang tải...":"Chưa tải được bảng giá tròng. Bạn tải lại trang hoặc nhắn BGR nhé."); return; }
   $("ln-body").hidden=false; $("ln-load").hidden=true; lnFill();
-  const fp=lnFrameP(); if(!fp&&LN.route==="buy") LN.route="own";
+  const fp=lnFrameP(); if(!fp&&LN.route==="buy"&&catalog.length) LN.route="own";
   if(!lnTypes().some(([k])=>k===LN.type)) LN.type=(lnTypes()[0]||[""])[0];
   if(LN.extra&&!lnCoats().some(([k])=>k===LN.extra)) LN.extra="";
   const R=[["buy","Gọng và tròng","Mua kính Flak 2.0 XXL kèm tròng theo độ của bạn. Giá gọng tuỳ theo mã gọng."],["own","Chỉ đặt tròng","Bạn đã có gọng Flak 2.0. Shop gửi tròng đã cắt sẵn, bạn tự lắp hoặc nhờ tiệm kính gần nhà lắp giúp."]].filter(r=>r[0]!=="buy"||fp);
@@ -1483,7 +1489,7 @@ const openLens=()=>{ show("lens"); if(lnPre){ LN.route="buy"; LN.fv=lnPre; lnPre
 const lnCollect=()=>{ const E=[], fp=lnFrameP(), l={route:LN.route,type:LN.type}; let pid=null, vn=null;
   if(LN.route==="buy"){ const v=fp&&fp.variants.find(x=>x.name===LN.fv);
     if(!v) E.push(tx("Vui lòng chọn mã gọng")); else if(v.remaining-inCartQty(fp.id,v.name)<=0) E.push(tx("Mã gọng này đã hết hàng, vui lòng chọn mã khác")); else { pid=fp.id; vn=v.name; } }
-  else { const s=lnSku($("ln-sku").value); if(!s) E.push(tx("Vui lòng nhập mã khung kính (SKU)")); else if(!lnModel(s)) E.push(tx("Shop chưa nhận ra mã gọng này. Bạn kiểm tra lại mã in ở mặt trong càng kính, hoặc nhắn BGR.")); else l.sku=s; }
+  else { const s=lnSku($("ln-sku").value); if(!s) E.push(tx("Vui lòng nhập mã gọng (SKU)")); else if(!lnModel(s)) E.push(tx("Shop chưa nhận ra mã gọng này. Bạn kiểm tra lại mã in ở mặt trong càng kính, hoặc nhắn BGR.")); else l.sku=s; }
   if(!LN.type) E.push(tx("Vui lòng chọn loại tròng"));
   if(LN.extra){ l.extra=LN.extra; if(LN.extra==="prizm"){ if(!lnPZ(LN.pz)) E.push(tx("Vui lòng chọn màu Prizm")); else l.prizm=LN.pz; } }
   if(LN.type==="rx"){ l.rx={}; let over=false;
@@ -1491,7 +1497,7 @@ const lnCollect=()=>{ const E=[], fp=lnFrameP(), l={route:LN.route,type:LN.type}
       if(s==="over"||c==="over"){ over=true; return; }
       if(s===""){ E.push(tx("Vui lòng chọn độ cận {n}",{n:tx(n)})); return; }
       if(c===""){ E.push(tx("Vui lòng chọn độ loạn {n}, không loạn thì chọn 0.00",{n:tx(n)})); return; }
-      if(+c<0&&!(/^\d{1,3}$/.test(a)&&+a>=0&&+a<=180)){ E.push(tx("Trục {n} cần là số từ 1 đến 180",{n:tx(n)})); return; }
+      if(+c<0&&!(/^\d{1,3}$/.test(a)&&+a>=0&&+a<=180)){ E.push(tx("Trục {n} cần là số từ 0 đến 180",{n:tx(n)})); return; }
       l.rx[e]={s,c,a:+c<0?String(+a===0?180:+a):""}; });
     if(l.rx.R&&l.rx.L&&[l.rx.R,l.rx.L].every(x=>+x.s===0&&+x.c===0)) E.push(tx("Cả hai mắt đều 0.00. Nếu mắt bạn không có độ, bạn chọn Tròng không độ nhé."));
     if(over) E.push(tx("Độ trên {m} cần shop tư vấn riêng, bạn nhắn BGR nhé.",{m:LENS.max||4}));
@@ -1507,7 +1513,7 @@ $("v-lens").onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.bu
   else if(b.dataset.lx!==undefined){ LN.extra=b.dataset.lx; if(LN.extra!=="prizm") LN.pz=""; renderLens(); }
   else if(b.dataset.lz!==undefined){ LN.pz=b.dataset.lz; renderLens(); }
   else if(b.id==="ln-add"||b.id==="ln-now"){ if(b.dataset.busy) return; const {E,item}=lnCollect();
-    if(E.length){ $("ln-err").classList.add("bad"); $("ln-err").style.color=""; $("ln-err").innerHTML=E.map(esc).join("<br>"); return; }
+    if(E.length){ $("ln-err").classList.add("bad"); $("ln-err").style.color=""; $("ln-err").innerHTML=esc(E[0])+(E.length>1?" "+esc(tx("(còn {n} mục cần sửa)",{n:E.length-1})):""); return; }
     item.k=Date.now()+"-"+Math.random().toString(36).slice(2,7); cart.push(item); saveCart();
     ["ln-add","ln-now"].forEach(id=>{ $(id).dataset.busy="1"; $(id).disabled=true; }); setTimeout(()=>["ln-add","ln-now"].forEach(id=>{ delete $(id).dataset.busy; $(id).disabled=false; }),1200);
     if(b.id==="ln-now"){ go("cart"); return; }
@@ -1517,9 +1523,9 @@ $("ln-sku").oninput=()=>{ lnModelMsg(); $("ln-err").textContent=""; };
 $("pv-lens").onclick=()=>{ if(P&&P.variants[vi]) lnPre=P.variants[vi].name; };
 // Trang quản lý: độ kính trong đơn
 const lnRxAdm=l=>!l.rx?"Không độ":["R","L"].map(e=>{ const x=l.rx[e]||{}; return (e==="R"?"Mắt phải":"Mắt trái")+": SPH "+x.s+" CYL "+x.c+(x.a?" AXIS "+x.a:""); }).join(" · ");
-const lnAdm=i=>{ const l=i.lens; if(!l) return ""; return `<br><span style="font-size:.8rem">${esc(lnRxAdm(l)+(l.type==="rx"?" · PD "+(l.pd||"chưa có"):""))}</span>`; };
+const lnAdm=i=>{ const l=i.lens; if(!l) return ""; return `<br><span style="font-size:.8rem">${esc(lnRxAdm(l)+(l.type==="rx"?" · PD "+(l.pd||"CHƯA CÓ, hỏi khách trước khi làm tròng"):""))}</span>`; };
 const lnCopy=async b=>{ const o=orders.find(x=>x.code===b.dataset.rx); if(!o) return;
-  const t=["Đơn "+o.code+" · "+o.name+" · "+o.phone].concat(o.items.filter(i=>i.lens).map(i=>{ const l=i.lens; return [short(i.product_name)+" · "+i.variant, l.base||"", l.rx?["R","L"].map(e=>{ const x=l.rx[e]||{}; return (e==="R"?"Mắt phải":"Mắt trái")+": SPH "+x.s+" CYL "+x.c+(x.a?" AXIS "+x.a:""); }).join("\n"):"Không độ", l.type==="rx"?"PD: "+(l.pd||"chưa có"):""].filter(Boolean).join("\n"); })).concat(o.note?["Ghi chú: "+o.note]:[]).join("\n\n");
+  const t=["Đơn "+o.code+" · "+o.name+" · "+o.phone].concat(o.items.filter(i=>i.lens).map(i=>{ const l=i.lens; return [short(i.product_name)+" · "+i.variant, l.base||"", l.rx?["R","L"].map(e=>{ const x=l.rx[e]||{}; return (e==="R"?"Mắt phải":"Mắt trái")+": SPH "+x.s+" CYL "+x.c+(x.a?" AXIS "+x.a:""); }).join("\n"):"Không độ", l.type==="rx"?"PD: "+(l.pd||"CHƯA CÓ, hỏi khách trước khi làm tròng"):""].filter(Boolean).join("\n"); })).concat(o.note?["Ghi chú: "+o.note]:[]).join("\n\n");
   try{ await navigator.clipboard.writeText(t); b.textContent="Đã chép"; }catch(x){ window.prompt("Chép độ kính:",t); } setTimeout(()=>{ b.textContent="Chép độ"; },2000); };
 
 const route=()=>{
@@ -1752,7 +1758,7 @@ applyStatic(); renderLsw();
 // Tải lại trang khi đang ở màn QR / cảm ơn: mở lại ngay, không chờ tải danh sách sản phẩm.
 const bootPay=location.hash==="#pay"&&restorePay(); if(!bootPay) loadLast();
 fetchCatalog().then(()=>{ if(!bootPay) route(); });
-loadLens().then(()=>{ const rx=LENS&&LENS.lenses&&LENS.lenses.rx; if(rx&&!rx.off) $("lnban-p").textContent=tx(rx.name)+" "+fmt(+rx.price||0); if(curView==="product"&&P) refreshProduct(); if(curView==="cart") renderCart(); if(curView==="lens") renderLens(); });
+loadLens().then(()=>{ const lp=lnTypes().map(([,l])=>+l.price||0).filter(x=>x>0); if(lp.length) $("lnban-p").textContent=tx("Tròng từ {x} · Nhận hàng tối đa 21 ngày",{x:fmt(Math.min(...lp))}); if(curView==="product"&&P) refreshProduct(); if(curView==="cart") renderCart(); if(curView==="lens") renderLens(); });
 </script>
 </body>
 </html>
