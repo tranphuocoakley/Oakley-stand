@@ -569,7 +569,7 @@ kick();
   <div class="card">
     <h2>1. Chọn cách mua</h2>
     <div class="opts lnopts" id="ln-route"></div>
-    <div id="ln-frbox"><div class="lnsub">Chọn mã gọng Flak 2.0 XXL</div><p class="sub" style="font-size:.82rem;margin:-2px 0 8px">Tên mã ghi màu gọng và màu tròng gốc. Tròng gốc được thay bằng tròng bạn chọn ở bước 2.</p><div class="opts lnopts fr" id="ln-frames"></div></div>
+    <div id="ln-frbox"><div class="lnsub">Chọn mã gọng Flak 2.0 XXL</div><p class="sub" style="font-size:.82rem;margin:-2px 0 8px">Tên mã ghi màu gọng và màu tròng gốc. Tròng gốc được thay bằng tròng bạn chọn ở bước 2, và shop gửi lại cặp tròng gốc cho bạn.</p><div class="opts lnopts fr" id="ln-frames"></div></div>
     <div id="ln-own" hidden>
       <label for="ln-sku">Mã gọng (SKU)</label>
       <input id="ln-sku" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Ví dụ OO9188-7359">
@@ -1471,7 +1471,7 @@ const renderLens=()=>{
   const fp=lnFrameP(); if(!fp&&LN.route==="buy"&&catalog.length) LN.route="own";
   if(!lnTypes().some(([k])=>k===LN.type)) LN.type=(lnTypes()[0]||[""])[0];
   if(LN.extra&&!lnCoats().some(([k])=>k===LN.extra)) LN.extra="";
-  const R=[["buy","Gọng và tròng","Mua kính Flak 2.0 XXL kèm tròng theo độ của bạn. Giá gọng tuỳ theo mã gọng."],["own","Chỉ đặt tròng","Bạn đã có gọng Flak 2.0. Shop gửi tròng đã cắt sẵn, bạn tự lắp hoặc nhờ tiệm kính gần nhà lắp giúp."]].filter(r=>r[0]!=="buy"||fp);
+  const R=[["buy","Gọng và tròng","Mua kính Flak 2.0 XXL kèm tròng theo độ của bạn, shop gửi lại cặp tròng gốc. Giá gọng tuỳ theo mã gọng."],["own","Chỉ đặt tròng","Bạn đã có gọng Flak 2.0. Shop gửi tròng đã cắt sẵn, bạn tự lắp hoặc nhờ tiệm kính gần nhà lắp giúp."]].filter(r=>r[0]!=="buy"||fp);
   $("ln-route").innerHTML=R.map(r=>`<button type="button" data-lr="${r[0]}" aria-pressed="${LN.route===r[0]}">${esc(tx(r[1]))}<em>${esc(tx(r[2]))}</em></button>`).join("");
   $("ln-frbox").hidden=LN.route!=="buy"; $("ln-own").hidden=LN.route!=="own";
   if(fp&&LN.route==="buy") $("ln-frames").innerHTML=fp.variants.map(v=>{ const left=v.remaining-inCartQty(fp.id,v.name), img=v.images[0]||fp.images[0]||"";
