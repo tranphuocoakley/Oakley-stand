@@ -139,6 +139,14 @@ select.fsel:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:v
 .tot b{font-family:var(--fd);font-size:1.45rem;font-weight:700}
 
 /* ---- cắt tròng cận ---- */
+.lnban{display:flex;align-items:stretch;background:#fff;color:var(--ink);text-decoration:none;border-radius:20px;overflow:hidden;margin:12px 0 0;border-left:6px solid var(--acc);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.lnban img{flex:0 0 38%;width:38%;object-fit:cover;background:var(--soft)}
+.lnban .lb{flex:1;min-width:0;padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.lnban small{font-size:.74rem;font-weight:600;color:var(--acc-d);text-transform:uppercase;letter-spacing:.04em}
+.lnban b{font-family:var(--fd);font-size:1.55rem;line-height:1.02;font-weight:700}
+.lnban span{font-size:.86rem;color:var(--mut);line-height:1.45}
+.lnban .lp{color:var(--ink);font-weight:600}
+.lnban i{font-style:normal;align-self:flex-start;margin-top:4px;background:var(--acc);color:#fff;font-weight:600;font-size:.9rem;padding:10px 18px;border-radius:999px}
 #v-lens{padding-bottom:150px}
 #v-lens .card h2{font-size:1.15rem;margin:0 0 10px}
 .lnhero{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 4px;scrollbar-width:none}
@@ -410,14 +418,24 @@ kick();
 <section id="v-home">
   <div class="hs" id="hs" aria-roledescription="carousel" aria-label="Sản phẩm nổi bật">
     <div class="hs-track" id="hs-track">
-      <a class="hs-s" href="#sp-hop-metal-vault-07-255"><img src="img/metal-vault-1.jpg" alt="" fetchpriority="high"><div class="cap"><b>Hộp Metal Vault</b><span>Vỏ kim loại cứng, lót nhung bên trong</span><i>Xem ngay</i></div></a>
-      <a class="hs-s" href="#trong-can"><img src="img/trong-can/flak2-1.jpg" alt="" loading="lazy"><div class="cap"><b>Cắt tròng cận Flak 2.0</b><span>Tròng cận, loạn hoặc không độ</span><i>Xem ngay</i></div></a>
+      <a class="hs-s" href="#trong-can"><img src="img/trong-can/flak2-1.jpg" alt="" fetchpriority="high"><div class="cap"><b>Cắt tròng cận Flak 2.0</b><span>Tròng cận, loạn hoặc không độ</span><i>Đặt tròng cận</i></div></a>
+      <a class="hs-s" href="#sp-hop-metal-vault-07-255"><img src="img/metal-vault-1.jpg" alt="" loading="lazy"><div class="cap"><b>Hộp Metal Vault</b><span>Vỏ kim loại cứng, lót nhung bên trong</span><i>Xem ngay</i></div></a>
       <a class="hs-s" href="#sp-balo-deo-cheo-oakley-latitude-sling-pack-fos901806"><img src="img/latitude-black-1.jpg" alt="" loading="lazy"><div class="cap"><b>Túi Latitude Sling Pack</b><span>Đeo chéo 12L, 2 màu</span><i>Xem ngay</i></div></a>
       <a class="hs-s" href="#sp-giay-oakley-factory-team-ibex-fof100666-44p"><img src="img/ibex-camelia-1.jpg" alt="" loading="lazy"><div class="cap"><b>Giày Factory Team Ibex</b><span>Phiên bản giới hạn, ra mắt 2024</span><i>Xem ngay</i></div></a>
       <a class="hs-s" href="#sp-mu-luoi-trai-oakley-trucker-ellipse-fos900005-04c"><img src="img/trucker-1.jpg" alt="" loading="lazy"><div class="cap"><b>Mũ Trucker Ellipse</b><span>Logo Ellipse đỏ, lưng lưới thoáng</span><i>Xem ngay</i></div></a>
     </div>
     <div class="hs-dots" id="hs-dots"></div>
   </div>
+  <a class="lnban" href="#trong-can">
+    <img src="img/trong-can/flak2-2.jpg" alt="Oakley Flak 2.0 cắt tròng cận" loading="lazy">
+    <div class="lb">
+      <small>Dịch vụ cắt tròng</small>
+      <b>Cắt tròng cận Oakley Flak 2.0</b>
+      <span>Tròng cận, loạn hoặc không độ. Mua kèm gọng Flak 2.0 XXL, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có.</span>
+      <span class="lp" id="lnban-p">Tròng cận / loạn 2.200.000đ</span>
+      <i>Đặt tròng cận</i>
+    </div>
+  </a>
   <div class="hero2">
     <h1>Phụ kiện Oakley<br>chính hãng</h1>
     <p>Kệ trưng bày, hộp đựng kính, mũ và phụ kiện. Đặt online, thanh toán bằng mã QR.</p>
@@ -1734,7 +1752,7 @@ applyStatic(); renderLsw();
 // Tải lại trang khi đang ở màn QR / cảm ơn: mở lại ngay, không chờ tải danh sách sản phẩm.
 const bootPay=location.hash==="#pay"&&restorePay(); if(!bootPay) loadLast();
 fetchCatalog().then(()=>{ if(!bootPay) route(); });
-loadLens().then(()=>{ if(curView==="product"&&P) refreshProduct(); if(curView==="cart") renderCart(); if(curView==="lens") renderLens(); });
+loadLens().then(()=>{ const rx=LENS&&LENS.lenses&&LENS.lenses.rx; if(rx&&!rx.off) $("lnban-p").textContent=tx(rx.name)+" "+fmt(+rx.price||0); if(curView==="product"&&P) refreshProduct(); if(curView==="cart") renderCart(); if(curView==="lens") renderLens(); });
 </script>
 </body>
 </html>
