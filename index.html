@@ -139,6 +139,8 @@ select.fsel:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:v
 .tot b{font-family:var(--fd);font-size:1.45rem;font-weight:700}
 
 /* ---- cắt tròng cận ---- */
+.lndet{margin-top:10px;font-size:.84rem;color:var(--mut)}.lndet summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0}.lndet p,.lndet li{margin:4px 0 0}.lndet ul:not(.feat){margin:4px 0 0;padding-left:18px}
+#ln-pzd{margin-top:8px}
 .lnban{display:flex;align-items:stretch;background:#fff;color:var(--ink);text-decoration:none;border-radius:20px;overflow:hidden;margin:12px 0 0;border-left:6px solid var(--acc);box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .lnban img{flex:0 0 38%;width:38%;object-fit:cover;background:var(--soft)}
 .lnban .lb{flex:1;min-width:0;padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px}
@@ -431,7 +433,7 @@ kick();
     <div class="lb">
       <small>Dịch vụ cắt tròng</small>
       <b>Cắt tròng cận Oakley Flak 2.0</b>
-      <span>Tròng cận, loạn hoặc không độ. Mua kèm gọng Flak 2.0 XXL, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có.</span>
+      <span>Mua kèm gọng Flak 2.0 XXL, hoặc chỉ đặt tròng cho gọng của bạn.</span>
       <span class="lp" id="lnban-p">Tròng từ 1.300.000đ · Nhận hàng tối đa 21 ngày</span>
       <i>Đặt tròng cận</i>
     </div>
@@ -562,18 +564,18 @@ kick();
   <h1 class="ptitle">Cắt tròng cận Oakley Flak 2.0</h1>
   <div class="card">
     <div class="lnhero"><img src="img/trong-can/flak2-1.jpg" alt="Oakley Flak 2.0"><img src="img/trong-can/flak2-2.jpg" alt="Oakley Flak 2.0" loading="lazy"><img src="img/trong-can/flak2-3.jpg" alt="Oakley Flak 2.0" loading="lazy"></div>
-    <p class="sub" style="margin:10px 0 0">Mua trọn bộ gọng và tròng, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có. Chọn tròng, nhập độ mắt nếu có, rồi bấm Mua ngay. Shop nhắn xác nhận với bạn trước khi làm tròng.</p>
+    <p class="sub" style="margin:10px 0 0">Mua gọng kèm tròng, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có.</p>
   </div>
   <p class="sub" id="ln-load" hidden></p>
   <div id="ln-body" hidden>
   <div class="card">
     <h2>1. Chọn cách mua</h2>
     <div class="opts lnopts" id="ln-route"></div>
-    <div id="ln-frbox"><div class="lnsub">Chọn mã gọng Flak 2.0 XXL</div><p class="sub" style="font-size:.82rem;margin:-2px 0 8px">Tên mã ghi màu gọng và màu tròng gốc. Tròng gốc được thay bằng tròng bạn chọn ở bước 2, và shop gửi lại cặp tròng gốc cho bạn.</p><div class="opts lnopts fr" id="ln-frames"></div></div>
+    <div id="ln-frbox"><div class="lnsub">Chọn mã gọng Flak 2.0 XXL</div><p class="sub" style="font-size:.82rem;margin:-2px 0 8px">Tròng gốc được thay bằng tròng bạn chọn, shop gửi lại cặp tròng gốc.</p><div class="opts lnopts fr" id="ln-frames"></div></div>
     <div id="ln-own" hidden>
       <label for="ln-sku">Mã gọng (SKU)</label>
       <input id="ln-sku" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Ví dụ OO9188-7359">
-      <p class="sub" style="font-size:.82rem;margin:6px 0 0">Mã in ở mặt trong càng kính, trên hộp hoặc hoá đơn. Bạn nhập mã, web tự nhận đúng mẫu gọng.</p>
+      <p class="sub" style="font-size:.82rem;margin:6px 0 0">Mã in ở mặt trong càng kính, trên hộp hoặc hoá đơn.</p>
       <div id="ln-model" role="status" aria-live="polite"></div>
     </div>
   </div>
@@ -581,13 +583,13 @@ kick();
     <h2>2. Chọn tròng</h2>
     <div class="opts lnopts" id="ln-type"></div>
     <div class="note" id="ln-base" style="margin-top:10px"></div>
-    <div class="lnsub">Tuỳ chọn thêm (không bắt buộc, chỉ chọn 1)</div><p class="sub" style="font-size:.82rem;margin:-2px 0 8px">Mỗi bộ tròng chỉ chọn được 1 lớp. Chọn Prizm hoặc Photochromic thì không kèm lớp chống bám vân tay.</p>
+    <div class="lnsub">Thêm 1 lớp (không bắt buộc)</div>
     <div class="opts lnopts" id="ln-extra"></div>
     <div id="ln-pzbox" hidden>
       <div class="lnsub">Chọn màu Prizm</div>
-      <img src="img/trong-can/prizm-tat-ca.jpg" alt="Các màu tròng Prizm shop đang có" style="width:100%;border-radius:12px;display:block" loading="lazy">
-      <div class="note" id="ln-pznote" style="margin:8px 0"><b>Lưu ý của shop:</b> tròng Prizm vẫn làm được cận, loạn, nhưng hiệu ứng màu sẽ giảm khoảng 30% so với tròng không độ.</div>
+            <div class="note" id="ln-pznote" style="margin:0 0 8px">Tròng Prizm có độ: màu nhạt hơn khoảng 30% so với tròng không độ.</div>
       <div class="opts lnopts pz" id="ln-pz"></div>
+      <div class="note" id="ln-pzd" hidden></div>
     </div>
   </div>
   <div class="card" id="ln-rxcard">
@@ -599,21 +601,31 @@ kick();
         <tr><td><b>Mắt trái</b><br><small>MT / OS</small></td><td><select id="ln-sL" aria-label="Độ cận mắt trái"></select></td><td><select id="ln-cL" aria-label="Độ loạn mắt trái"></select></td><td><input id="ln-aL" inputmode="numeric" maxlength="3" aria-label="Trục mắt trái" placeholder="0-180"></td></tr>
       </tbody>
     </table>
-    <p class="sub" style="font-size:.82rem;margin:8px 0 0">Bạn xem các số này trên toa kính hoặc phiếu đo mắt. Cận và loạn ghi dấu âm (−). Không bị loạn thì chọn 0.00, ô trục sẽ tự khoá. Toa có số dương (dấu +), có ADD (độ đọc sách), PRISM (lăng kính), hoặc cận trên 4 độ, loạn trên 3 độ thì <a href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">nhắn BGR</a> để được tư vấn.</p>
-    <label for="ln-pd">Khoảng cách đồng tử nhìn xa (PD, mm) <span class="opt-l">(không bắt buộc)</span></label>
+    <p class="sub" style="font-size:.82rem;margin:8px 0 0">Xem số trên toa kính. Không loạn thì chọn 0.00.</p>
+    <label for="ln-pd">PD (mm) <span class="opt-l">(không bắt buộc)</span></label>
     <input id="ln-pd" maxlength="11" inputmode="decimal" placeholder="Ví dụ 63">
-    <p class="sub" style="font-size:.82rem;margin:6px 0 0">PD là khoảng cách giữa hai con ngươi, thường ghi trên toa kính. Toa ghi riêng từng mắt thì nhập mắt phải trước, ví dụ 31/32. Chưa có thì cứ để trống, shop sẽ nhắn hỏi bạn.</p>
-    <div class="note" style="margin-top:10px"><b>Lưu ý:</b> tròng được làm đúng theo độ bạn nhập. Nếu bạn nhập sai độ, tròng đã làm không sửa lại được và bạn chịu phần này. Bạn kiểm tra kỹ độ trên toa kính trước khi đặt nhé.</div>
+    <details class="lndet"><summary>Hướng dẫn đọc toa kính</summary>
+      <ul>
+        <li>Cận và loạn ghi dấu âm (−).</li>
+        <li>PD là khoảng cách giữa hai con ngươi. Toa ghi riêng từng mắt thì nhập mắt phải trước, ví dụ 31/32. Chưa có thì để trống, shop sẽ hỏi bạn.</li>
+        <li>Toa có số dương (dấu +), có ADD hoặc PRISM thì <a href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">nhắn BGR</a> trước khi đặt.</li>
+      </ul>
+    </details>
+    <div class="note" style="margin-top:10px">Tròng làm đúng độ bạn nhập. Nhập sai thì tròng không sửa được, bạn kiểm tra kỹ nhé.</div>
   </div>
   <div class="card">
     <ul class="feat" style="margin:0">
       <li>Tròng kính chính hãng</li>
-      <li>Nhận hàng tối đa 21 ngày sau khi shop xác nhận đã nhận tiền, đã gồm làm tròng và vận chuyển</li>
-      <li>Shop sẽ nhắn hỏi lại hoặc tư vấn thêm cho bạn trước khi làm tròng, qua Facebook hoặc số điện thoại bạn để lại</li>
-      <li>Bảo hành 6 tháng cho các trường hợp hư hỏng do vận chuyển, khi có video khui hàng</li>
-      <li>Shop hỗ trợ lắp tròng cho nhiều loại gọng. Gọng khác Flak 2.0 thì bạn nhắn BGR để được tư vấn</li>
+      <li>Nhận hàng tối đa 21 ngày kể từ khi shop nhận tiền, đã gồm làm tròng và vận chuyển</li>
       <li>Thanh toán trước 100%, miễn phí vận chuyển</li>
     </ul>
+    <details class="lndet"><summary>Bảo hành và hỗ trợ</summary>
+      <ul class="feat" style="margin:4px 0 0">
+        <li>Shop nhắn xác nhận với bạn qua Facebook hoặc số điện thoại trước khi làm tròng.</li>
+        <li>Bảo hành 6 tháng cho hư hỏng do vận chuyển, khi có video khui hàng.</li>
+        <li>Shop lắp tròng cho nhiều loại gọng. Gọng khác Flak 2.0 thì bạn nhắn BGR.</li>
+      </ul>
+    </details>
   </div>
   </div>
   <div class="buybar" id="ln-bar" hidden>
@@ -696,6 +708,31 @@ const HOLD_MIN=20; // dự phòng: thời gian giữ đơn thật do máy chủ 
 
 // ===== TIẾNG ANH (EN) =====
 const EN={
+"Mua kèm gọng Flak 2.0 XXL, hoặc chỉ đặt tròng cho gọng của bạn.":"Buy with a Flak 2.0 XXL frame, or order lenses only for your own frame.",
+"Tròng từ {x} · Nhận hàng trong 21 ngày":"Lenses from {x} · Delivered in 21 days",
+"Mua gọng kèm tròng, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có.":"Buy a frame with lenses, or order lenses only for the Flak 2.0 frame you already have.",
+"Tròng gốc được thay bằng tròng bạn chọn, shop gửi lại cặp tròng gốc.":"The original lenses are replaced with the ones you choose, and the shop sends the original pair back.",
+"Mã in ở mặt trong càng kính, trên hộp hoặc hoá đơn.":"Printed inside the temple, on the box or on the receipt.",
+"Thêm 1 lớp (không bắt buộc)":"Add one layer (optional)",
+"Tròng Prizm có độ: màu nhạt hơn khoảng 30% so với tròng không độ.":"Prescription Prizm lenses: colours are about 30% weaker than non-prescription ones.",
+"Xem số trên toa kính. Không loạn thì chọn 0.00.":"Copy the numbers from your prescription. No astigmatism? Choose 0.00.",
+"PD (mm)":"PD (mm)",
+"Hướng dẫn đọc toa kính":"How to read your prescription",
+"Cận và loạn ghi dấu âm (−).":"SPH and CYL are written with a minus sign (−).",
+"PD là khoảng cách giữa hai con ngươi. Toa ghi riêng từng mắt thì nhập mắt phải trước, ví dụ 31/32. Chưa có thì để trống, shop sẽ hỏi bạn.":"PD is the distance between your pupils. If it is given per eye, enter the right eye first, for example 31/32. If you don't have it, leave it empty and the shop will ask you.",
+"Toa có số dương (dấu +), có ADD hoặc PRISM thì":"If your prescription has plus (+) values, ADD or PRISM,",
+"trước khi đặt.":"before ordering.",
+"Tròng làm đúng độ bạn nhập. Nhập sai thì tròng không sửa được, bạn kiểm tra kỹ nhé.":"Lenses are made exactly to the numbers you enter. Wrong numbers can't be corrected afterwards, so please check carefully.",
+"Nhận hàng tối đa 21 ngày kể từ khi shop nhận tiền, đã gồm làm tròng và vận chuyển":"Delivered within 21 days from payment, including lens making and shipping",
+"Bảo hành và hỗ trợ":"Warranty and support",
+"Shop nhắn xác nhận với bạn qua Facebook hoặc số điện thoại trước khi làm tròng.":"The shop confirms with you by Facebook or phone before making the lenses.",
+"Bảo hành 6 tháng cho hư hỏng do vận chuyển, khi có video khui hàng.":"6-month warranty for shipping damage, with an unboxing video.",
+"Shop lắp tròng cho nhiều loại gọng. Gọng khác Flak 2.0 thì bạn nhắn BGR.":"The shop fits lenses to many frames. For frames other than Flak 2.0, message BGR.",
+"Flak 2.0 XXL, giá theo mã gọng":"Flak 2.0 XXL, price by frame code",
+"Cho gọng Flak 2.0 bạn đang có":"For the Flak 2.0 frame you already have",
+"Thêm 1 lớp":"Add one layer",
+"Nhận hàng trong 21 ngày kể từ khi xác nhận thanh toán, đã gồm làm tròng và vận chuyển.":"Delivered in 21 days after payment is confirmed, including lens making and shipping.",
+"BGR đã nhận được tiền. Đơn đang được chuẩn bị, bạn nhận hàng trong 21 ngày kể từ khi xác nhận thanh toán, đã gồm làm tròng và vận chuyển.":"BGR has received your payment. Your order is being prepared and will arrive in 21 days after payment is confirmed, including lens making and shipping.",
 "Cắt tròng cận Flak 2.0":"Prescription lenses for Flak 2.0",
 "Tròng cận, loạn hoặc không độ":"Prescription or non-prescription lenses",
 "Đặt tròng cận":"Order prescription lenses",
@@ -1595,17 +1632,18 @@ const renderLens=()=>{
   const fp=lnFrameP(); if(!fp&&LN.route==="buy"&&catalog.length) LN.route="own";
   if(!lnTypes().some(([k])=>k===LN.type)) LN.type=(lnTypes()[0]||[""])[0];
   if(LN.extra&&!lnCoats().some(([k])=>k===LN.extra)) LN.extra="";
-  const R=[["buy","Gọng và tròng","Mua kính Flak 2.0 XXL kèm tròng theo độ của bạn, shop gửi lại cặp tròng gốc. Giá gọng tuỳ theo mã gọng."],["own","Chỉ đặt tròng","Bạn đã có gọng Flak 2.0. Shop gửi tròng đã cắt sẵn, bạn tự lắp hoặc nhờ tiệm kính gần nhà lắp giúp."]].filter(r=>r[0]!=="buy"||fp);
+  const R=[["buy","Gọng và tròng","Flak 2.0 XXL, giá theo mã gọng"],["own","Chỉ đặt tròng","Cho gọng Flak 2.0 bạn đang có"]].filter(r=>r[0]!=="buy"||fp);
   $("ln-route").innerHTML=R.map(r=>`<button type="button" data-lr="${r[0]}" aria-pressed="${LN.route===r[0]}">${esc(tx(r[1]))}<em>${esc(tx(r[2]))}</em></button>`).join("");
   $("ln-frbox").hidden=LN.route!=="buy"; $("ln-own").hidden=LN.route!=="own";
   if(fp&&LN.route==="buy") $("ln-frames").innerHTML=fp.variants.map(v=>{ const left=v.remaining-inCartQty(fp.id,v.name), img=v.images[0]||fp.images[0]||"";
     return `<button type="button" data-fv="${esc(v.name)}" aria-pressed="${LN.fv===v.name}"${left>0?"":" disabled"}>${img?`<img alt="" src="${esc(img)}" loading="lazy">`:""}${esc(tx(v.name))}<span class="pr">${fmt(vp(fp,v))}</span><em>${left>0?(left<=2?tx("Chỉ còn {n}",{n:left}):tx("Còn {n}",{n:left})):tx("Hết hàng")}</em></button>`; }).join("");
-  $("ln-type").innerHTML=lnTypes().map(([k,l])=>`<button type="button" data-lt="${esc(k)}" aria-pressed="${LN.type===k}">${esc(tx(l.name))}<span class="pr">${fmt(+l.price||0)}</span><em>${esc(tx(l.d||""))}</em></button>`).join("");
+  $("ln-type").innerHTML=lnTypes().map(([k,l])=>`<button type="button" data-lt="${esc(k)}" aria-pressed="${LN.type===k}">${esc(tx(l.name))}<span class="pr">${fmt(+l.price||0)}</span></button>`).join("");
   $("ln-base").innerHTML="<b>"+esc(tx("Tích hợp sẵn, miễn phí:"))+"</b> "+esc(tx(LENS.base||""));
   $("ln-base").hidden=!LENS.base;
-  $("ln-extra").innerHTML=`<button type="button" data-lx="" aria-pressed="${!LN.extra}">${esc(tx("Không thêm"))}<em>${esc(tx("Chỉ dùng lớp tích hợp sẵn"))}</em></button>`+lnCoats().map(([k,c])=>{ const pr=+(c[LN.type]||0); return `<button type="button" data-lx="${esc(k)}" aria-pressed="${LN.extra===k}">${esc(tx(c.name))}<span class="pr">${pr?"+"+fmt(pr):esc(tx("Miễn phí"))}</span><em>${esc(tx(c.d||""))}</em></button>`; }).join("");
+  $("ln-extra").innerHTML=`<button type="button" data-lx="" aria-pressed="${!LN.extra}">${esc(tx("Không thêm"))}</button>`+lnCoats().map(([k,c])=>{ const pr=+(c[LN.type]||0); return `<button type="button" data-lx="${esc(k)}" aria-pressed="${LN.extra===k}">${esc(tx(c.name))}<span class="pr">${pr?"+"+fmt(pr):esc(tx("Miễn phí"))}</span></button>`; }).join("");
   $("ln-pzbox").hidden=LN.extra!=="prizm"; $("ln-pznote").hidden=LN.type!=="rx";
-  $("ln-pz").innerHTML=(LENS.prizm||[]).map(z=>`<button type="button" data-lz="${esc(z.id)}" aria-pressed="${LN.pz===z.id}">${z.img?`<img alt="" src="${esc(z.img)}" loading="lazy">`:""}${esc(tx(z.name))}<em>${esc(tx(z.d||""))}</em></button>`).join("");
+  $("ln-pz").innerHTML=(LENS.prizm||[]).map(z=>`<button type="button" data-lz="${esc(z.id)}" aria-pressed="${LN.pz===z.id}">${z.img?`<img alt="" src="${esc(z.img)}" loading="lazy">`:""}${esc(tx(z.name))}</button>`).join("");
+  { const z=lnPZ(LN.pz); $("ln-pzd").hidden=!(z&&z.d); $("ln-pzd").textContent=z&&z.d?tx(z.d):""; }
   $("ln-rxcard").hidden=LN.type!=="rx";
   lnModelMsg(); lnSum();
 };
