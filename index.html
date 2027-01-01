@@ -142,6 +142,9 @@ select.fsel:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:v
 /* ---- cắt tròng cận ---- */
 .lndet{margin-top:10px;font-size:.84rem;color:var(--mut)}.lndet summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0}.lndet p,.lndet li{margin:4px 0 0}.lndet ul:not(.feat){margin:4px 0 0;padding-left:18px}
 #ln-pzd{margin-top:8px}
+#ln-over{margin-top:10px;background:#FFF3E0}
+#ln-ask{grid-column:1/-1}
+#ln-req .err{min-height:0}
 .lnban{display:flex;align-items:stretch;background:#fff;color:var(--ink);text-decoration:none;border-radius:20px;overflow:hidden;margin:12px 0 0;border-left:6px solid var(--acc);box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .lnban img{flex:0 0 38%;width:38%;object-fit:cover;background:var(--soft)}
 .lnban .lb{flex:1;min-width:0;padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px}
@@ -604,6 +607,7 @@ kick();
       </tbody>
     </table>
     <p class="sub" style="font-size:.82rem;margin:8px 0 0">Xem số trên toa kính. Không loạn thì chọn 0.00.</p>
+    <div class="note" id="ln-over" hidden><b>Độ này cần shop tư vấn riêng.</b> Bạn cứ chọn tròng và lớp như bình thường, rồi bấm <b>Liên hệ shop</b> ở dưới để gửi thông số. Bạn chưa cần thanh toán.</div>
     <label for="ln-pd">PD (mm) <span class="opt-l">(không bắt buộc)</span></label>
     <input id="ln-pd" maxlength="11" inputmode="decimal" placeholder="Ví dụ 63">
     <details class="lndet"><summary>Hướng dẫn đọc toa kính</summary>
@@ -629,11 +633,27 @@ kick();
       </ul>
     </details>
   </div>
+  <div class="card" id="ln-req" hidden>
+    <h2>Gửi thông số cho shop</h2>
+    <div id="ln-reqf">
+      <p class="sub" style="font-size:.84rem;margin:0 0 4px">Shop lưu lựa chọn tròng và độ mắt của bạn, rồi nhắn tư vấn qua Facebook hoặc số điện thoại.</p>
+      <label for="ln-rn">Họ và tên</label><input id="ln-rn" autocomplete="name" maxlength="100" placeholder="Nguyễn Văn A"><div class="err" id="ln-ren"></div>
+      <label for="ln-rp">Số điện thoại</label><input id="ln-rp" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="09xx xxx xxx"><div class="err" id="ln-rep"></div>
+      <label for="ln-rt">Ghi chú <span class="opt-l">(không bắt buộc)</span></label><input id="ln-rt" maxlength="300" placeholder="Ví dụ độ chính xác trên toa">
+      <div class="err" id="ln-rer" role="alert"></div>
+      <button class="btn" id="ln-send" type="button" style="width:100%;margin-top:10px">Gửi thông số</button>
+    </div>
+    <div id="ln-reqd" hidden>
+      <p style="margin:0 0 6px">Shop đã nhận thông số của bạn. Mã yêu cầu: <b id="ln-rcode" style="color:var(--gold)"></b></p>
+      <p class="sub" style="font-size:.84rem;margin:0 0 10px">Shop sẽ nhắn tư vấn cho bạn qua Facebook hoặc số điện thoại. Bạn cũng có thể nhắn BGR ngay.</p>
+      <a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Nhắn BGR qua Facebook</a>
+    </div>
+  </div>
   </div>
   <div class="buybar" id="ln-bar" hidden>
     <div class="err" id="ln-err" role="alert"></div>
     <div class="bb"><span>Tạm tính<small id="ln-brk" style="display:block;font-size:.74rem"></small></span><b id="ln-sum"></b></div>
-    <div class="row2"><button class="btn ghost" id="ln-add" type="button">Thêm vào giỏ</button><button class="btn" id="ln-now" type="button">Mua ngay</button></div>
+    <div class="row2"><button class="btn ghost" id="ln-add" type="button">Thêm vào giỏ</button><button class="btn" id="ln-now" type="button">Mua ngay</button><button class="btn" id="ln-ask" type="button" hidden>Liên hệ shop</button></div>
   </div>
 </section>
 
@@ -710,6 +730,21 @@ const HOLD_MIN=20; // dự phòng: thời gian giữ đơn thật do máy chủ 
 
 // ===== TIẾNG ANH (EN) =====
 const EN={
+"Độ này cần shop tư vấn riêng.":"This prescription needs advice from the shop.",
+"Bạn cứ chọn tròng và lớp như bình thường, rồi bấm":"Choose your lenses and layer as usual, then press",
+"Liên hệ shop":"Contact the shop",
+"ở dưới để gửi thông số. Bạn chưa cần thanh toán.":"below to send your details. No payment is needed yet.",
+"Gửi thông số cho shop":"Send your details to the shop",
+"Shop lưu lựa chọn tròng và độ mắt của bạn, rồi nhắn tư vấn qua Facebook hoặc số điện thoại.":"The shop saves your lens choices and prescription, then contacts you by Facebook or phone.",
+"Ghi chú":"Note",
+"Ví dụ độ chính xác trên toa":"For example the exact values on your prescription",
+"Gửi thông số":"Send details",
+"Shop đã nhận thông số của bạn. Mã yêu cầu:":"The shop has received your details. Request code:",
+"Shop sẽ nhắn tư vấn cho bạn qua Facebook hoặc số điện thoại. Bạn cũng có thể nhắn BGR ngay.":"The shop will contact you by Facebook or phone. You can also message BGR now.",
+"Nhắn BGR qua Facebook":"Message BGR on Facebook",
+"Số điện thoại này đã gửi nhiều yêu cầu hôm nay. Bạn nhắn BGR qua Facebook giúp nhé.":"This phone number has sent several requests today. Please message BGR on Facebook.",
+"Shop đang tư vấn":"The shop is advising you",
+"Shop đã nhận thông số tròng của bạn và sẽ nhắn tư vấn qua Facebook hoặc số điện thoại. Bạn chưa cần thanh toán.":"The shop has received your lens details and will contact you by Facebook or phone. No payment is needed yet.",
 "Mua kèm gọng Flak 2.0 XXL, hoặc chỉ đặt tròng cho gọng của bạn.":"Buy with a Flak 2.0 XXL frame, or order lenses only for your own frame.",
 "Tròng từ {x} · Nhận hàng trong 21 ngày":"Lenses from {x} · Delivered in 21 days",
 "Mua gọng kèm tròng, hoặc chỉ đặt tròng cho gọng Flak 2.0 bạn đang có.":"Buy a frame with lenses, or order lenses only for the Flak 2.0 frame you already have.",
@@ -1657,24 +1692,27 @@ const renderLens=()=>{
   $("ln-pz").innerHTML=(LENS.prizm||[]).map(z=>`<button type="button" data-lz="${esc(z.id)}" aria-pressed="${LN.pz===z.id}">${z.img?`<img alt="" src="${esc(z.img)}" loading="lazy">`:""}${esc(tx(z.name))}</button>`).join("");
   { const z=lnPZ(LN.pz); $("ln-pzd").hidden=!(z&&z.d); $("ln-pzd").textContent=z&&z.d?tx(z.d):""; }
   $("ln-rxcard").hidden=LN.type!=="rx";
-  lnModelMsg(); lnSum();
+  lnModelMsg(); lnSum(); lnOverUI();
 };
+const lnIsOver=()=>LN.type==="rx"&&["sR","cR","sL","cL"].some(k=>$("ln-"+k).value==="over");
+const lnOverUI=()=>{ const o=lnIsOver(); $("ln-over").hidden=!o; $("ln-add").hidden=o; $("ln-now").hidden=o; $("ln-ask").hidden=!o; if(!o){ $("ln-req").hidden=true; $("ln-reqf").hidden=false; $("ln-reqd").hidden=true; } };
 const lnModelMsg=()=>{ const s=lnSku($("ln-sku").value), m=lnModel(s); $("ln-model").innerHTML=!s?"":m?esc(tx("Mẫu gọng:"))+" <b>"+esc(m)+"</b>":'<span class="neg">'+esc(tx("Shop chưa nhận ra mã gọng này. Bạn kiểm tra lại mã in ở mặt trong càng kính, hoặc nhắn BGR."))+"</span>"; };
 const lnBan=()=>{ const lp=lnTypes().map(([,l])=>+l.price||0).filter(x=>x>0); if(lp.length) $("lnban-p").textContent=tx("Tròng từ {x} · Nhận hàng tối đa 21 ngày",{x:fmt(Math.min(...lp))}); };
 const openLens=()=>{ show("lens"); if(lnPre){ LN.route="buy"; LN.fv=lnPre; lnPre=null; } $("ln-err").textContent=""; renderLens(); loadLens().then(()=>{ if(curView==="lens") renderLens(); }); };
-const lnCollect=()=>{ const E=[], fp=lnFrameP(), l={route:LN.route,type:LN.type}; let pid=null, vn=null;
+const lnCollect=ask=>{ const E=[], fp=lnFrameP(), l={route:LN.route,type:LN.type}; let pid=null, vn=null;
   if(LN.route==="buy"){ const v=fp&&fp.variants.find(x=>x.name===LN.fv);
-    if(!v) E.push(tx("Vui lòng chọn mã gọng")); else if(v.remaining-inCartQty(fp.id,v.name)<=0) E.push(tx("Mã gọng này đã hết hàng, vui lòng chọn mã khác")); else { pid=fp.id; vn=v.name; } }
+    if(!v) E.push(tx("Vui lòng chọn mã gọng")); else if(!ask&&v.remaining-inCartQty(fp.id,v.name)<=0) E.push(tx("Mã gọng này đã hết hàng, vui lòng chọn mã khác")); else { pid=fp.id; vn=v.name; } }
   else { const s=lnSku($("ln-sku").value); if(!s) E.push(tx("Vui lòng nhập mã gọng (SKU)")); else if(!lnModel(s)) E.push(tx("Shop chưa nhận ra mã gọng này. Bạn kiểm tra lại mã in ở mặt trong càng kính, hoặc nhắn BGR.")); else l.sku=s; }
   if(!LN.type) E.push(tx("Vui lòng chọn loại tròng"));
   if(LN.extra){ l.extra=LN.extra; if(LN.extra==="prizm"){ if(!lnPZ(LN.pz)) E.push(tx("Vui lòng chọn màu Prizm")); else l.prizm=LN.pz; } }
   if(LN.type==="rx"){ l.rx={}; let over=false;
     [["R","mắt phải"],["L","mắt trái"]].forEach(([e,n])=>{ const s=$("ln-s"+e).value, c=$("ln-c"+e).value, a=$("ln-a"+e).value.trim();
-      if(s==="over"||c==="over"){ over=true; return; }
+      if(!ask&&(s==="over"||c==="over")){ over=true; return; }
       if(s===""){ E.push(tx("Vui lòng chọn độ cận {n}",{n:tx(n)})); return; }
       if(c===""){ E.push(tx("Vui lòng chọn độ loạn {n}, không loạn thì chọn 0.00",{n:tx(n)})); return; }
-      if(+c<0&&!(/^\d{1,3}$/.test(a)&&+a>=0&&+a<=180)){ E.push(tx("Trục {n} cần là số từ 0 đến 180",{n:tx(n)})); return; }
-      l.rx[e]={s,c,a:+c<0?String(+a===0?180:+a):""}; });
+      const cn=c!=="over"&&+c<0;
+      if(cn&&!(/^\d{1,3}$/.test(a)&&+a>=0&&+a<=180)){ E.push(tx("Trục {n} cần là số từ 0 đến 180",{n:tx(n)})); return; }
+      l.rx[e]={s,c,a:cn?String(+a===0?180:+a):""}; });
     if(l.rx.R&&l.rx.L&&[l.rx.R,l.rx.L].every(x=>+x.s===0&&+x.c===0)) E.push(tx("Cả hai mắt đều 0.00. Nếu mắt bạn không có độ, bạn chọn Tròng không độ nhé."));
     if(over) E.push(tx("Cận trên {m} độ hoặc loạn trên {c} độ cần shop tư vấn riêng, bạn nhắn BGR nhé.",{m:LENS.max||4,c:LENS.maxCyl||LENS.max||4}));
     const pd=$("ln-pd").value.trim().replace(/,/g,".");
@@ -1688,20 +1726,37 @@ $("v-lens").onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.bu
   else if(b.dataset.lt!==undefined){ LN.type=b.dataset.lt; renderLens(); }
   else if(b.dataset.lx!==undefined){ LN.extra=b.dataset.lx; if(LN.extra!=="prizm") LN.pz=""; renderLens(); }
   else if(b.dataset.lz!==undefined){ LN.pz=b.dataset.lz; renderLens(); }
+  else if(b.id==="ln-ask"){ const {E}=lnCollect(true);
+    if(E.length){ $("ln-err").classList.add("bad"); $("ln-err").style.color=""; $("ln-err").innerHTML=esc(E[0])+(E.length>1?" "+esc(tx("(còn {n} mục cần sửa)",{n:E.length-1})):""); return; }
+    $("ln-req").hidden=false; $("ln-reqf").hidden=false; $("ln-reqd").hidden=true; $("ln-rer").textContent="";
+    try{ $("ln-req").scrollIntoView({behavior:"smooth",block:"start"}); }catch(x){} setTimeout(()=>{ try{ $("ln-rn").focus({preventScroll:true}); }catch(x){} },400); }
+  else if(b.id==="ln-send"){ lnSend(); }
   else if(b.id==="ln-add"||b.id==="ln-now"){ if(b.dataset.busy) return; const {E,item}=lnCollect();
     if(E.length){ $("ln-err").classList.add("bad"); $("ln-err").style.color=""; $("ln-err").innerHTML=esc(E[0])+(E.length>1?" "+esc(tx("(còn {n} mục cần sửa)",{n:E.length-1})):""); return; }
     item.k=Date.now()+"-"+Math.random().toString(36).slice(2,7); cart.push(item); saveCart();
     ["ln-add","ln-now"].forEach(id=>{ $(id).dataset.busy="1"; $(id).disabled=true; }); setTimeout(()=>["ln-add","ln-now"].forEach(id=>{ delete $(id).dataset.busy; $(id).disabled=false; }),1200);
     if(b.id==="ln-now"){ go("cart"); return; }
     $("ln-err").classList.remove("bad"); $("ln-err").style.color="var(--ok)"; $("ln-err").textContent=tx("Đã thêm vào giỏ hàng"); renderLens(); } };
-["R","L"].forEach(e=>{ $("ln-c"+e).onchange=()=>{ lnAxis(); $("ln-err").textContent=""; }; $("ln-s"+e).onchange=()=>{ $("ln-err").textContent=""; }; });
+["R","L"].forEach(e=>{ $("ln-c"+e).onchange=()=>{ lnAxis(); $("ln-err").textContent=""; lnOverUI(); }; $("ln-s"+e).onchange=()=>{ $("ln-err").textContent=""; lnOverUI(); }; });
+const lnSend=async()=>{ const b=$("ln-send"); if(b.disabled) return; const n=$("ln-rn").value.trim(), ph=normPhone($("ln-rp").value), note=$("ln-rt").value.trim().slice(0,300); let ok=true;
+  $("ln-ren").textContent=n.length<2?(ok=false,tx("Vui lòng nhập họ tên")):"";
+  $("ln-rep").textContent=PHONE_RE.test(ph)?"":(ok=false,tx("Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 0"));
+  $("ln-rer").textContent=""; if(!ok) return;
+  const {E,item}=lnCollect(true);
+  if(E.length||!lnIsOver()){ $("ln-rer").textContent=E.length?E[0]:tx("Có lỗi, vui lòng thử lại."); return; }
+  b.disabled=true; b.textContent=tx("Đang gửi...");
+  const r=await sb.rpc("place_lens_request",{p_item:{product_id:item.pid,variant:item.vn,lens:item.lens},p_name:n,p_phone:ph,p_note:note||null});
+  b.disabled=false; b.textContent=tx("Gửi thông số");
+  if(r.error||!r.data){ $("ln-rer").textContent=r.error&&String(r.error.message).includes("too_many")?tx("Số điện thoại này đã gửi nhiều yêu cầu hôm nay. Bạn nhắn BGR qua Facebook giúp nhé."):tx("Có lỗi, vui lòng thử lại."); return; }
+  $("ln-rcode").textContent=r.data.code; $("ln-reqf").hidden=true; $("ln-reqd").hidden=false; };
 $("ln-sku").oninput=()=>{ lnModelMsg(); $("ln-err").textContent=""; };
 $("pv-lens").onclick=()=>{ if(P&&P.variants[vi]) lnPre=P.variants[vi].name; };
 // Trang quản lý: độ kính trong đơn
-const lnRxAdm=l=>!l.rx?"Không độ":["R","L"].map(e=>{ const x=l.rx[e]||{}; return (e==="R"?"Mắt phải":"Mắt trái")+": SPH "+x.s+" CYL "+x.c+(x.a?" AXIS "+x.a:""); }).join(" · ");
+const rxv=v=>v==="over"?"TRÊN MỨC (cần tư vấn)":v;
+const lnRxAdm=l=>!l.rx?"Không độ":(l.over?"CẦN TƯ VẤN · ":"")+["R","L"].map(e=>{ const x=l.rx[e]||{}; return (e==="R"?"Mắt phải":"Mắt trái")+": SPH "+rxv(x.s)+" CYL "+rxv(x.c)+(x.a?" AXIS "+x.a:""); }).join(" · ");
 const lnAdm=i=>{ const l=i.lens; if(!l) return ""; return `<br><span style="font-size:.8rem">${esc(lnRxAdm(l)+(l.type==="rx"?" · PD "+(l.pd||"CHƯA CÓ, hỏi khách trước khi làm tròng"):""))}</span>`; };
 const lnCopy=async b=>{ const o=orders.find(x=>x.code===b.dataset.rx); if(!o) return;
-  const t=["Đơn "+o.code+" · "+o.name+" · "+o.phone].concat(o.items.filter(i=>i.lens).map(i=>{ const l=i.lens; return [short(i.product_name)+" · "+i.variant, l.base||"", l.rx?["R","L"].map(e=>{ const x=l.rx[e]||{}; return (e==="R"?"Mắt phải":"Mắt trái")+": SPH "+x.s+" CYL "+x.c+(x.a?" AXIS "+x.a:""); }).join("\n"):"Không độ", l.type==="rx"?"PD: "+(l.pd||"CHƯA CÓ, hỏi khách trước khi làm tròng"):""].filter(Boolean).join("\n"); })).concat(o.note?["Ghi chú: "+o.note]:[]).join("\n\n");
+  const t=["Đơn "+o.code+" · "+o.name+" · "+o.phone].concat(o.items.filter(i=>i.lens).map(i=>{ const l=i.lens; return [short(i.product_name)+" · "+i.variant, l.base||"", l.rx?["R","L"].map(e=>{ const x=l.rx[e]||{}; return (e==="R"?"Mắt phải":"Mắt trái")+": SPH "+rxv(x.s)+" CYL "+rxv(x.c)+(x.a?" AXIS "+x.a:""); }).join("\n"):"Không độ", l.type==="rx"?"PD: "+(l.pd||"CHƯA CÓ, hỏi khách trước khi làm tròng"):""].filter(Boolean).join("\n"); })).concat(o.note?["Ghi chú: "+o.note]:[]).join("\n\n");
   try{ await navigator.clipboard.writeText(t); b.textContent="Đã chép"; }catch(x){ window.prompt("Chép độ kính:",t); } setTimeout(()=>{ b.textContent="Chép độ"; },2000); };
 
 const route=()=>{
@@ -1716,7 +1771,7 @@ const route=()=>{
 };
 
 // ===== TRA CỨU ĐƠN =====
-const TST={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ do quá hạn thanh toán"};
+const TST={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ do quá hạn thanh toán",tuvan:"Shop đang tư vấn"};
 const normCode=c=>{ c=String(c||"").trim().toUpperCase().replace(/\s+/g,""); return /^[0-9]{6}$/.test(c)?"O"+c:c; };
 const fmtDate=d=>{ try{ return new Date(d).toLocaleDateString(lang==="en"?"en-GB":"vi-VN"); }catch(e){ return ""; } };
 const renderTrack=o=>{
@@ -1725,11 +1780,12 @@ const renderTrack=o=>{
   // Trang tra cứu không bao giờ hiện mã QR hay số tiền cần chuyển. Đơn chờ chuyển khoản: báo BGR đang chờ xác nhận tiền.
   const payOver=o.status==="cho";
   const st=o.status, idx={cho:0,coc:1,dang:2,giao:3}[st];
-  const steps=st==="huy"||st==="het"?`<div class="trk-cancel">${tx(st==="het"?"Đơn đã tự huỷ":"Đơn đã huỷ")}</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((sx,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${tx(sx)}</span></div>`).join("")}</div>`;
+  const steps=st==="tuvan"?"":st==="huy"||st==="het"?`<div class="trk-cancel">${tx(st==="het"?"Đơn đã tự huỷ":"Đơn đã huỷ")}</div>`:`<div class="trk-steps">${["Đã đặt hàng","Đã nhận tiền","Đang giao","Đã giao"].map((sx,i)=>`<div class="${i<=idx?"on":""}"><i>${i<=idx?"✓":i+1}</i><span>${tx(sx)}</span></div>`).join("")}</div>`;
   const msg={cho:payOver?tx("BGR đang chờ xác nhận tiền cho đơn này. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và cập nhật trạng thái đơn. Nếu BGR chưa nhận được tiền, đơn sẽ tự huỷ sau {m} phút kể từ lúc đặt.",{m:o.hold_min||HOLD_MIN}):tx("Chưa nhận được tiền {kind}. Vui lòng chuyển khoản <b>{amt}</b> và ghi đúng mã đơn <b>{code}</b> vào nội dung chuyển khoản.",{kind:tx(o.pay==="full"?"thanh toán":"đặt cọc"),amt:fmt(o.deposit),code:esc(o.code)}),
     coc:tx((o.items||[]).some(i=>/^Tròng /.test(i.product_name||""))?"BGR đã nhận được tiền. Đơn đang được chuẩn bị, bạn nhận hàng tối đa 21 ngày kể từ khi xác nhận thanh toán, đã gồm làm tròng và vận chuyển.":"BGR đã nhận được tiền. Đơn đang được chuẩn bị, giao tận nhà sau 10–14 ngày kể từ khi xác nhận thanh toán."),
     dang:tx(o.pay==="full"?"Đơn hàng đang trên đường giao đến bạn. Bạn đã thanh toán đủ, không cần trả thêm khi nhận hàng.":"Đơn hàng đang trên đường giao đến bạn. Bạn vui lòng chuẩn bị số tiền còn lại để thanh toán khi nhận hàng."),
     giao:tx("Đơn hàng đã được giao. Cảm ơn bạn đã tin dùng BGR!"),
+    tuvan:tx("Shop đã nhận thông số tròng của bạn và sẽ nhắn tư vấn qua Facebook hoặc số điện thoại. Bạn chưa cần thanh toán."),
     huy:tx("Đơn hàng này đã bị huỷ. Cần hỗ trợ, bạn liên hệ BGR qua Facebook nhé."),
     het:tx("Đơn đã tự huỷ vì sau {m} phút BGR chưa nhận được tiền, nên hàng đã được nhả cho khách khác. Nếu bạn đã chuyển khoản, BGR sẽ kiểm tra và khôi phục đơn, hoặc bạn liên hệ BGR qua Facebook nhé.",{m:o.hold_min||HOLD_MIN})}[st]||"";
   const lines=(o.items||[]).map(i=>`<div class="row"><span>${esc(tname(i.product_name))}<br><small>${esc(tx(i.variant))} × ${i.qty}</small></span><b>${fmt(i.unit_price*i.qty)}</b></div>`).join("");
@@ -1739,8 +1795,8 @@ const renderTrack=o=>{
     <div class="row"><span>${tx("Người nhận")}</span><b>${esc(o.name)}</b></div>
     ${steps}<div class="trk-msg ${st}">${msg}</div>${qr}
     <div style="margin-top:8px">${lines}</div>
-    <div class="row tot"><span>${tx("Tổng đơn")}</span><b>${fmt(o.total)}</b></div>
-    ${st==="huy"||st==="het"||payOver?"":`<div class="row"><span>${tx("Đã thanh toán")}</span><b>${fmt(o.deposit)}</b></div>`}
+    <div class="row tot"><span>${tx(st==="tuvan"?"Tạm tính":"Tổng đơn")}</span><b>${fmt(o.total)}</b></div>
+    ${st==="huy"||st==="het"||st==="tuvan"||payOver?"":`<div class="row"><span>${tx("Đã thanh toán")}</span><b>${fmt(o.deposit)}</b></div>`}
     <a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://www.facebook.com/share/1KBJ86ZTdG/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">${tx("Nhắn tin cho BGR")}</a></div>`;
 };
 const openTrack=code=>{ go("track"); setTimeout(()=>{ $("tk-code").value=code||""; $("tk-res").innerHTML=""; $("tk-err").textContent=""; lastTrack=null; },0); };
@@ -1763,8 +1819,9 @@ window.addEventListener("hashchange",route);
 
 // ===== ADMIN =====
 let authed=false,orders=[],products=[],costs={o:0,s:0,r:26000},sumRange="30",sumProd="all",cur="VND",ed=null;
-const STATUS={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ (quá hạn thanh toán)"};
+const STATUS={cho:"Chờ chuyển khoản",coc:"Đã nhận tiền",dang:"Đang giao",giao:"Đã giao",huy:"Đã huỷ",het:"Tự huỷ (quá hạn thanh toán)",tuvan:"Cần tư vấn (độ vượt mức)"};
 const OFF=s=>s==="huy"||s==="het";
+const NOREV=s=>OFF(s)||s==="tuvan";
 const adminEnter=async()=>{ const s=await sb.auth.getSession(); authed=!!(s.data&&s.data.session); $("login").hidden=authed; $("panel").hidden=!authed; if(authed) loadAdmin(); };
 $("go").onclick=async()=>{ const r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}); if(r.error){ $("e-pw").textContent="Sai email hoặc mật khẩu"; return; } $("e-pw").textContent=""; adminEnter(); };
 $("pw").onkeydown=e=>{ if(e.key==="Enter") $("go").click(); };
@@ -1783,7 +1840,7 @@ Array.from(document.querySelectorAll("#tabs button")).forEach(b=>b.onclick=()=>{
 
 // --- Đơn hàng
 const qtyOf=o=>o.items.reduce((a,i)=>a+i.qty,0);
-const remainingOf=(p,v)=>v.stock-orders.reduce((a,o)=>a+(OFF(o.status)?0:o.items.reduce((b,i)=>b+(i.product_id===p.id&&i.variant===v.name?i.qty:0),0)),0);
+const remainingOf=(p,v)=>v.stock-orders.reduce((a,o)=>a+(NOREV(o.status)?0:o.items.reduce((b,i)=>b+(i.product_id===p.id&&i.variant===v.name?i.qty:0),0)),0);
 const short=n=>n.replace(/ Chính Hãng.*$/,"").replace(/ \(mẫu\)/,"");
 function renderOrders(){
   const q=$("search").value.trim().toLowerCase();
@@ -1792,12 +1849,12 @@ function renderOrders(){
   $("empty").hidden=list.length>0; if(!list.length) $("empty").textContent="Chưa có đơn nào.";
   $("tb").innerHTML=list.map(o=>`<tr><td><b>${esc(o.code)}</b><br><span class="sub" style="font-size:.75rem">${new Date(o.at).toLocaleString("vi-VN")}</span></td>
     <td>${esc(o.name)}<br>${esc(o.phone)}<br><span class="sub" style="font-size:.8rem">${esc(o.addr)}</span>${o.note?`<br><span style="font-size:.8rem;white-space:pre-wrap"><b>Ghi chú:</b> ${esc(o.note)}</span>`:""}</td>
-    <td>${o.items.map(i=>esc(short(i.product_name))+(i.variant!=="Mặc định"?" · "+esc(i.variant):"")+" × "+i.qty+lnAdm(i)).join("<br>")}<br><b>${fmt(o.total)}</b><br><span class="sub" style="font-size:.8rem">${o.pay==="full"?"Trả đủ ":"Cọc "}${fmt(o.deposit)}</span></td>
-    <td><select data-s="${esc(o.code)}">${Object.keys(STATUS).map(k=>`<option value="${k}"${k===o.status?" selected":""}>${STATUS[k]}</option>`).join("")}</select></td>
+    <td>${o.items.map(i=>esc(short(i.product_name))+(i.variant!=="Mặc định"?" · "+esc(i.variant):"")+" × "+i.qty+lnAdm(i)).join("<br>")}<br><b>${fmt(o.total)}</b><br><span class="sub" style="font-size:.8rem">${o.status==="tuvan"?"Chưa thanh toán":(o.pay==="full"?"Trả đủ ":"Cọc ")+fmt(o.deposit)}</span></td>
+    <td><select data-s="${esc(o.code)}">${Object.keys(STATUS).filter(k=>o.status!=="tuvan"||(k!=="cho"&&k!=="het")).map(k=>`<option value="${k}"${k===o.status?" selected":""}>${STATUS[k]}</option>`).join("")}</select></td>
     <td>${o.items.some(i=>i.lens)?`<button class="mini" data-rx="${esc(o.code)}" style="margin-bottom:6px">Chép độ</button><br>`:""}<button class="mini" data-d="${esc(o.code)}">Xoá</button></td></tr>`).join("");
 }
 $("search").oninput=renderOrders;
-$("tb").onchange=async e=>{ const c=e.target.dataset.s; if(!c) return; await sb.from("orders").update({status:e.target.value}).eq("code",c); await loadAdmin(); fetchCatalog(); };
+$("tb").onchange=async e=>{ const c=e.target.dataset.s; if(!c) return; const o0=orders.find(x=>x.code===c), nv=e.target.value; await sb.from("orders").update(o0&&o0.status==="tuvan"&&["coc","dang","giao"].includes(nv)?{status:nv,deposit:o0.total}:{status:nv}).eq("code",c); await loadAdmin(); fetchCatalog(); };
 $("tb").onclick=async e=>{ if(e.target.dataset.rx){ lnCopy(e.target); return; } const c=e.target.dataset.d; if(!c) return;
   if(e.target.dataset.sure!=="1"){ e.target.dataset.sure="1"; e.target.textContent="Chắc chắn?"; return; }
   await sb.from("orders").delete().eq("code",c); await loadAdmin(); fetchCatalog(); };
@@ -1814,7 +1871,7 @@ const trow=c=>"<tr>"+c.map((x,i)=>"<td"+(i?' class="n"':"")+">"+x+"</td>").join(
 function fillProdSel(){ const keep=sumProd; $("prodSel").innerHTML='<option value="all">Tất cả sản phẩm</option>'+products.map(p=>`<option value="${esc(p.id)}">${esc(short(p.name))}</option>`).join(""); $("prodSel").value=products.some(p=>p.id===keep)?keep:"all"; sumProd=$("prodSel").value; }
 function renderSum(){
   if(!authed) return;
-  const L=orders.filter(inRange).filter(o=>sumProd==="all"||o.items.some(i=>i.product_id===sumProd)), A=L.filter(o=>!OFF(o.status));
+  const L=orders.filter(inRange).filter(o=>sumProd==="all"||o.items.some(i=>i.product_id===sumProd)), A=L.filter(o=>!NOREV(o.status));
   const R=[]; A.forEach(o=>o.items.forEach(i=>{ if(sumProd!=="all"&&i.product_id!==sumProd) return; const rev=i.unit_price*i.qty, f=o.total?rev/o.total:0;
     R.push({o,i,rev,f,goods:(i.unit_cost||0)*i.qty,other:costs.o*i.qty,ship:o.pay==="full"?costs.s*f:0}); }));
   const prof=r=>r.rev-r.goods-r.other-r.ship;
@@ -1822,7 +1879,7 @@ function renderSum(){
   const got=sumBy(R.filter(r=>r.o.status==="coc"||r.o.status==="dang"||r.o.status==="giao"),r=>r.o.deposit*r.f), wait=sumBy(R.filter(r=>r.o.status==="cho"),r=>r.o.deposit*r.f), cod=sumBy(R.filter(r=>(r.o.status==="coc"||r.o.status==="dang")&&r.o.pay==="coc"),r=>(r.o.total-r.o.deposit)*r.f);
   const k=(l,v,c,w)=>`<div${w?' class="wide"':""}><span>${l}</span><b${c?` class="${c}"`:""}>${v}</b></div>`;
   $("kpis").innerHTML=`<div class="big"><span>Lãi ước tính${rev?" · "+Math.round(profit/rev*100)+"% doanh thu":""}</span><b class="${profit<0?"neg":"pos"}">${money(profit)}</b></div>`+
-    k("Doanh thu",money(rev))+k("Tổng chi phí",money(cost))+k("Đơn · Số lượng",A.length+" đơn · "+qn)+k("Đơn đã huỷ",L.length-A.length)+
+    k("Doanh thu",money(rev))+k("Tổng chi phí",money(cost))+k("Đơn · Số lượng",A.length+" đơn · "+qn)+k("Đơn đã huỷ",L.filter(o=>OFF(o.status)).length)+
     k("Đã thu chuyển khoản",money(got),"pos")+k("Chờ chuyển khoản",money(wait))+k("Còn phải thu khi giao (COD)",money(cod),"",true);
   const grp=(arr,keyf)=>{ const m={}; arr.forEach(r=>{ const k2=keyf(r); (m[k2]=m[k2]||[]).push(r); }); return m; };
   $("t-prod").innerHTML=Object.entries(grp(R,r=>short(r.i.product_name))).map(([n,X])=>trow([esc(n),sumBy(X,r=>r.i.qty),money(sumBy(X,r=>r.rev)),money(sumBy(X,r=>r.goods+r.other)),money(sumBy(X,r=>r.rev-r.goods-r.other))])).join("")||trow(["—","","","",""]);
